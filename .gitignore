@@ -9,6 +9,9 @@ target/
 
 # ike:* goal reports
 ike꞉*.md
+
+# Extracted by ike-build-standards (asciidoctorconfig classifier)
+.asciidoctorconfig
 # BEGIN ike-managed
 # IKE local state (never committed)
 .ike/vcs-state

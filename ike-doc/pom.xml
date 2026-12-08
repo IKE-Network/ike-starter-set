@@ -36,7 +36,6 @@
 
     <properties>
         <pdf.source.document>ike-guide</pdf.source.document>
-        <koncept-asciidoc-extension.version>94</koncept-asciidoc-extension.version>
         <koncepts.yml>${project.basedir}/../ike-changeset/target/ike-koncepts.yml</koncepts.yml>
         <!-- Renderers on by default, as the ike-platform source sets them. Published
              ike-platform POMs from 185 on carry these flags baked to true
@@ -58,15 +57,6 @@
             <artifactId>ike-changeset</artifactId>
             <scope>provided</scope>
         </dependency>
-        <!-- Same unreleased-ike-docs pilot override as koncept-asciidoc-extension
-             above: the pattern-table row styles live in the shared docinfo, ahead
-             of the pinned ike-docs release. Drop both when the pin catches up. -->
-        <dependency>
-            <groupId>network.ike.docs</groupId>
-            <artifactId>ike-doc-resources</artifactId>
-            <version>${koncept-asciidoc-extension.version}</version>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
 
     <build>
@@ -75,22 +65,22 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
             </plugin>
+            <!-- The glossary's two attributes go to the doc-pipeline profile's
+                 idoc:asciidoc execution, which carries the Koncept extension. -->
             <plugin>
-                <groupId>org.asciidoctor</groupId>
-                <artifactId>asciidoctor-maven-plugin</artifactId>
-                <dependencies>
-                    <dependency>
-                        <groupId>network.ike.docs</groupId>
-                        <artifactId>koncept-asciidoc-extension</artifactId>
-                        <version>${koncept-asciidoc-extension.version}</version>
-                    </dependency>
-                </dependencies>
-                <configuration>
-                    <attributes>
-                        <koncept-definitions-file>${koncepts.yml}</koncept-definitions-file>
-                        <koncept-glossary-all/>
-                    </attributes>
-                </configuration>
+                <groupId>network.ike.docs</groupId>
+                <artifactId>ike-doc-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>asciidoc</id>
+                        <configuration>
+                            <attributes>
+                                <koncept-definitions-file>${koncepts.yml}</koncept-definitions-file>
+                                <koncept-glossary-all/>
+                            </attributes>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
