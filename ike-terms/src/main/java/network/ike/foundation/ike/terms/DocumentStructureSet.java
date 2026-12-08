@@ -166,7 +166,7 @@ final class DocumentStructureSet {
                         + " stamp in, so conversations can be carried or omitted as a unit. A journal never"
                         + " syncs with the knowledge base, so the module is a local module"
                         + " (IKE-Network/ike-issues#1313).")
-                .isA(set.conceptRef(DataKindSet.LOCAL_MODULE));
+                .isA(set.conceptRef(ReachSet.LOCAL_MODULE));
     }
 
     static String fqn(String name) {

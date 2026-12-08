@@ -424,15 +424,15 @@ final class ActionModelSet {
                 "Writes a group of local data that is not saved in a file to one file, so another"
                         + " knowledge base can import it. A conversation with the assistant is an example."
                         + " The file records the concepts, patterns and modules the data needs, and the"
-                        + " data's kind. Nothing in the knowledge base changes.",
+                        + " data's reach. Nothing in the knowledge base changes.",
                 "Do not perform this action yourself. Offer it for the conversation the person is having"
                         + " with you. A document saved in a file is never exported this way: its file is"
                         + " its record.");
         storageAction(set, inception, "Import from file", "File import input pattern",
                 "Reads a file written by Export to file into this knowledge base. Before anything is read"
                         + " in, three things are checked. Every concept, pattern and module the file needs"
-                        + " must be here. The kind of data recorded in the file must match the kind of its"
-                        + " modules here. The data must not be here already, unless the run replaces it."
+                        + " must be here. The reach of the data recorded in the file must match the reach"
+                        + " of its modules here. The data must not be here already, unless the run replaces it."
                         + " When a check fails, nothing is read in. The data is kept with the knowledge"
                         + " base's own records, so a rebuild of the knowledge base keeps it.",
                 "Do not perform this action yourself. Offer it for a file the person has named. Replacing"

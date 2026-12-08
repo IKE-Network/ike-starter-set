@@ -75,7 +75,7 @@ final class ChangeTrackingModelSet {
                         + " knowledge base changed, not knowledge. It is a local module, because its records"
                         + " belong to this knowledge base alone: they are written to its local change sets"
                         + " and never synced (IKE-Network/ike-issues#1313).")
-                .isA(set.conceptRef(DataKindSet.LOCAL_MODULE), set.conceptRef(fqn(model)));
+                .isA(set.conceptRef(ReachSet.LOCAL_MODULE), set.conceptRef(fqn(model)));
 
         concept(set, inception, "Change transaction", model,
                 "One transaction of changes to a knowledge base by one author: its name, its basis, what"

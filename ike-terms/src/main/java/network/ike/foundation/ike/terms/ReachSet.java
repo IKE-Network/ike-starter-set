@@ -24,34 +24,37 @@ import dev.ikm.tinkar.terms.EntityProxy;
 import java.util.UUID;
 
 /**
- * Declares the kinds of data a knowledge base holds, named by who else gets the data
- * (IKE-Network/ike-issues#1313; design {@code design-2026-11-22-knowledge-shared-local}, settled by
- * KEC on 2026-11-22): the module parents that decide them, and the document modules written under
- * them before each document had a module of its own.
+ * Declares the reaches of data in a knowledge base, named by who else gets the data
+ * (IKE-Network/ike-issues#1443, renamed from the kinds of data of IKE-Network/ike-issues#1313;
+ * settled by KEC on 2026-12-07): the module parents that decide them, and the document modules
+ * written under them before each document had a module of its own.
  *
- * <p><b>Kind by module.</b> A pattern's kind is the kind of the module its first version is
- * written under, read through the taxonomy with inheritance. A module that is a kind of
- * <em>Shared module</em>, at any depth, holds shared data, synced with the knowledge base in change
- * sets of its own. A module that is a kind of <em>Local module</em> holds local data, which never
- * syncs, such as a conversation journal. A <em>File module</em> is a local module whose data is
- * saved in a file outside the knowledge base, such as one document opened from a folder. Every
- * other module holds knowledge. Shared module and Local module are disjoint.
+ * <p><b>Reach by module.</b> Data reaches as far as the module it is written under, read through
+ * the taxonomy with inheritance. A module that is a kind of <em>Shared module</em>, at any depth,
+ * holds shared data, synced with the knowledge base in change sets of its own. A module that is a
+ * kind of <em>Local module</em> holds local data, which never syncs, such as a conversation
+ * journal. Every other module holds ubiquitous data, which is in every copy and every release of
+ * the knowledge base. Shared module and Local module are disjoint. A <em>File module</em> is a
+ * local module whose data is saved in a file outside the knowledge base, such as one document
+ * opened from a folder: being saved in a file is a property of local data, not a reach of its own.
  *
- * <p><b>What the kinds commit to.</b> Data refers only to data shared at least as widely: knowledge
- * never refers to shared or local data, and shared data never refers to local data. Shared and
- * local data are grouped in scopes closed under reference, written to change sets of their own
- * kind, and can be removed. tinkar-core names the three parents in its kernel bindings, so its
- * commit validator reads a module's kind without depending on this set.
+ * <p><b>What the reaches commit to.</b> Reach is an ordering, local, shared, ubiquitous, and data
+ * refers only to data whose reach is at least as wide as its own: ubiquitous data never refers to
+ * shared or local data, and shared data never refers to local data. Local data saved in a file and
+ * other local data do not refer to each other. Shared and local data are grouped in scopes closed
+ * under reference, written to change sets of their own, and can be removed. tinkar-core names the
+ * three parents in its kernel bindings, so its commit validator reads a module's reach without
+ * depending on this set.
  *
  * <p><b>Identities.</b> Local module and File module keep the identities of the Instance module and
- * the Ephemeral module of 2026-10-20, so data already written under them keeps its kind; only their
+ * the Ephemeral module of 2026-10-20, so data already written under them keeps its reach; only their
  * names and definitions changed. A reference to either must follow this set's composition, since a
  * reference to a declared identity resolves only once it is declared.
  *
  * <p>The Conversation journal module ({@link DocumentStructureSet}) and the Change tracking module
  * ({@link ChangeTrackingModelSet}) are kinds of Local module.
  */
-final class DataKindSet {
+final class ReachSet {
 
     /** The parent of every module of local data, which never syncs with the knowledge base. */
     static final String LOCAL_MODULE = fqn("Local module");
@@ -71,7 +74,7 @@ final class DataKindSet {
     private static final EntityProxy.Concept MODULE_SOLOR =
             EntityProxy.Concept.make("Module (SOLOR)", PublicIds.of("40d1c869-b509-32f8-b735-836eac577a67"));
 
-    private DataKindSet() {
+    private ReachSet() {
     }
 
     /**
@@ -90,7 +93,7 @@ final class DataKindSet {
                         + " journal or the records of how the knowledge base changed. A module that is a kind"
                         + " of this one, at any depth, is a local module. Its data is written to change sets"
                         + " of its own, one file per module, and is never published with the knowledge base."
-                        + " Knowledge and shared data never refer to it.")
+                        + " Ubiquitous and shared data never refer to it.")
                 .statedAxioms(leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(MODULE_SOLOR),
                         leb.DisjointWithAxiom(shared))));
         ConceptFacade local = set.conceptRef(LOCAL_MODULE);
@@ -108,11 +111,11 @@ final class DataKindSet {
         set.concept(SHARED_MODULE).at(inception)
                 .synonym("Shared module")
                 .definition("A module whose data is synced with the knowledge base but kept apart from its"
-                        + " knowledge, such as a set of documents a team works on together. A module that is"
-                        + " a kind of this one, at any depth, is a shared module. Its data is written to"
-                        + " change sets of its own, one file per module, so a document can be deleted or"
-                        + " made local without touching the knowledge. Knowledge never refers to it, and it"
-                        + " never refers to local data.")
+                        + " ubiquitous data, such as a set of documents a team works on together. A module"
+                        + " that is a kind of this one, at any depth, is a shared module. Its data is written"
+                        + " to change sets of its own, one file per module, so a document can be deleted or"
+                        + " made local without touching the ubiquitous data. Ubiquitous data never refers to"
+                        + " it, and it never refers to local data.")
                 .statedAxioms(leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(MODULE_SOLOR),
                         leb.DisjointWithAxiom(local))));
 
