@@ -114,6 +114,10 @@ final class ActionModelSet {
         concept(set, inception, "Complex concept name", "Action model",
                 "The name a run gives the complex concept it creates, written as the concept's fully"
                         + " qualified name and its regular name.");
+        concept(set, inception, "Concept set name", "Action model",
+                "A name a run gives a concept set. For a set the run makes, it is written as the"
+                        + " fully qualified name and the regular name of the concept that names the"
+                        + " set; for a set that is there already, as a further regular name.");
         concept(set, inception, "Block kind", "Action model",
                 "The kind of block a run adds to a document: a document paragraph or a document"
                         + " listing, named by the Document structure concept for it.");
@@ -204,6 +208,38 @@ final class ActionModelSet {
                 .definition("The input of an action that writes the tree of an ANF statement: the kind of"
                         + " action performed and the statement's tree. Its referenced component is the"
                         + " statement to edit, or the document block a new statement is added to.");
+
+        set.pattern(fqn("Concept set specification tree input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("Concept set specification tree")), record, KernelConcept.DITREE_FIELD)
+                .synonym("Concept set specification tree input pattern")
+                .definition("The input of an action that writes the tree of a concept set"
+                        + " specification: the kind of action performed and the specification's tree."
+                        + " Its referenced component is the specification to edit, or the concept"
+                        + " that names the set a new specification is added to.");
+
+        set.pattern(fqn("Concept set input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("Concept set name")), record, KernelConcept.STRING)
+                .field(set.conceptRef(fqn("Concept set specification tree")), record, KernelConcept.DITREE_FIELD)
+                .synonym("Concept set input pattern")
+                .definition("The input of an action that makes a concept set: the kind of action"
+                        + " performed, the set's name and the tree of its specification. Its"
+                        + " referenced component is Concept set, which the concept made is a kind of.");
+
+        set.pattern(fqn("Concept set name input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("Concept set name")), record, KernelConcept.STRING)
+                .synonym("Concept set name input pattern")
+                .definition("The input of an action that gives a concept set a further name: the kind"
+                        + " of action performed and the name. Its referenced component is the concept"
+                        + " that names the set.");
 
         set.pattern(fqn("Complex concept promotion input pattern")).at(inception)
                 .meaning(set.conceptRef(fqn("Action input")))
@@ -330,6 +366,58 @@ final class ActionModelSet {
                         + " is not a well-formed statement, saying which rule it breaks, and when an edit"
                         + " of the statement by someone else is pending. Report the version written; the"
                         + " person commits it.");
+        changeAction(set, inception, "Add concept set specification", "Concept set specification tree input pattern",
+                "Adds a concept set specification to the concept that names the set: writes a new"
+                        + " semantic of the concept set specification pattern, under the edit"
+                        + " coordinate, whose referenced component is the concept and whose tree is the"
+                        + " given one. The tree must be a well-formed specification: every vertex a"
+                        + " meaning the tree has, every child one its parent admits, and every"
+                        + " vertex's own rules kept. A concept has one specification, so a concept"
+                        + " that has one is edited.",
+                "Add a specification only to a concept the person has asked you to make a set of,"
+                        + " and name in it only concepts you have found in the knowledge base. Refuse"
+                        + " when the subject is not a concept, when the concept already has a"
+                        + " specification, and when the tree is not a well-formed specification,"
+                        + " saying which rule it breaks. Report the version written and how many"
+                        + " concepts the specification selects under the view; the person commits it.");
+        changeAction(set, inception, "Edit concept set specification", "Concept set specification tree input pattern",
+                "Replaces the tree of one concept set specification with a new tree: writes a new"
+                        + " version of the specification's semantic, under the edit coordinate, whose"
+                        + " tree is the new one. The new tree must be a well-formed specification, as"
+                        + " for adding one. A second edit by the same person replaces their pending"
+                        + " version rather than stacking on it.",
+                "Edit only a specification the person has asked to change. Keep the identity of"
+                        + " every vertex you do not change, so its history follows it. Refuse when the"
+                        + " new tree is not a well-formed specification, saying which rule it breaks,"
+                        + " and when an edit of the specification by someone else is pending. Report"
+                        + " the version written and how many concepts the specification selects under"
+                        + " the view; the person commits it.");
+        changeAction(set, inception, "Add concept set", "Concept set input pattern",
+                "Makes a concept set, as one uncommitted change: writes a new concept with the given"
+                        + " name, primitive and a kind of Concept set, and a concept set specification"
+                        + " on it whose tree is the given one. The name is the concept's fully"
+                        + " qualified name and its regular name. The tree must be a well-formed"
+                        + " specification, as for adding one to a concept that is there already. A"
+                        + " set that already has a specification is not made again; its specification"
+                        + " is edited.",
+                "Make a concept set only when the person asks for a set that has no concept yet,"
+                        + " and give it the name they gave. Name in the tree only concepts you have"
+                        + " found in the knowledge base. Refuse when the name is blank, when the name"
+                        + " is that of a concept that is not a concept set, when the set already has"
+                        + " a specification, and when the tree is not a well-formed specification,"
+                        + " saying which rule it breaks. Report the concept made and how many"
+                        + " concepts the specification selects under the view; the person commits"
+                        + " it.");
+        changeAction(set, inception, "Add concept set name", "Concept set name input pattern",
+                "Gives a concept set a further name: writes a new description of the concept that"
+                        + " names the set, a regular name acceptable in US English, under the edit"
+                        + " coordinate. The names the set already has stay as they are. A name added"
+                        + " to a set that is not yet published joins the change that makes the set,"
+                        + " so one commit publishes both.",
+                "Add a name only to a set the person has asked you to name, in their words. Refuse"
+                        + " when the subject is not a concept that names a set, when the name is"
+                        + " blank, and when the set already has that name. Report the description"
+                        + " written; the person commits it.");
         changeAction(set, inception, "Promote to complex concept", "Complex concept promotion input pattern",
                 "Promotes an ANF statement's composed topic to a complex concept, as one uncommitted"
                         + " change: writes a new concept in the Complex concepts module with the given name,"

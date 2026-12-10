@@ -125,6 +125,12 @@ final class KometBindings {
         bind(set, "cd4f4488-ca4c-5e44-904e-ca91b5399c6d", "EDIT_DOCUMENT_SENTENCE");
         bind(set, "35f59e27-9fef-52a9-b9cf-0baa0848e27f", "ADD_DOCUMENT_BLOCK");
         bind(set, "265acd37-710f-5cbb-9e33-a1a7650e5622", "DELETE_DOCUMENT_BLOCK");
+        // Writing a concept set specification (#1445), and the input both actions take.
+        bind(set, "0493e9f1-276d-5594-8cd7-3f80e0897403", "ADD_CONCEPT_SET_SPECIFICATION");
+        bind(set, "fdc8dad3-e9ed-5f90-be68-9e74d7157dc3", "EDIT_CONCEPT_SET_SPECIFICATION");
+        // Making a concept set by its name, and giving it a further name (#1445), and their inputs.
+        bind(set, "223a2a90-c1ce-54a7-b9b7-27910b2a0f14", "ADD_CONCEPT_SET");
+        bind(set, "6f91df98-6587-52c6-8ff1-fc69be9fd9d5", "ADD_CONCEPT_SET_NAME");
         // The storage actions and the read action that writes a file (#1313), and their inputs.
         bind(set, "f7f815c1-a9e1-53bf-937d-cf5785b77ce2", "REMOVE_FROM_KNOWLEDGE_BASE");
         bind(set, "8dcd9eeb-3849-58ab-8cc8-568a77d43e4b", "SHARE_DOCUMENT");
@@ -140,6 +146,9 @@ final class KometBindings {
         bind(set, "4f7e66dc-ecad-5e59-a684-480a07be21ed", "DOCUMENT_BLOCK_EDIT_INPUT_PATTERN");
         bind(set, "d500cc84-978b-543b-9011-0fefa0166507", "ANF_STATEMENT_TREE_INPUT_PATTERN");
         bind(set, "3891e739-23c3-51e3-b048-580330566298", "COMPLEX_CONCEPT_PROMOTION_INPUT_PATTERN");
+        bind(set, "0cdf0685-7e3a-5b8e-9b17-e91867221cf3", "CONCEPT_SET_SPECIFICATION_TREE_INPUT_PATTERN");
+        bind(set, "08f6cc61-4755-5863-9eaf-1f5cbe652a79", "CONCEPT_SET_INPUT_PATTERN");
+        bind(set, "04271e37-6005-5780-bd40-24d04e612fde", "CONCEPT_SET_NAME_INPUT_PATTERN");
         bind(set, "0c165219-451c-5597-beb8-a2d404e67742", "DOCUMENT_BLOCK_INSERTION_INPUT_PATTERN");
         bind(set, "8e47c5e8-9adc-510c-a368-e6b7a3530152", "DATA_GROUP_INPUT_PATTERN");
         bind(set, "11b3bbab-e57e-527b-b5ae-7d22cb09dff2", "FILE_EXPORT_INPUT_PATTERN");

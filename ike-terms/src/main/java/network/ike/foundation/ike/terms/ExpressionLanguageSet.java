@@ -167,6 +167,26 @@ final class ExpressionLanguageSet {
     }
 
     /**
+     * Binds one ECL spelling to an operator that a later section declares, with its name in the
+     * ECL dialect: the same three semantics this section writes for its own ECL constructs, so
+     * the gates read both alike.
+     *
+     * @param scope     the owning construct's active scope
+     * @param set       the knowledge set
+     * @param spelling  the spelling, exactly as ECL writes it
+     * @param preferred whether this spelling is ECL's preferred name for the owner
+     * @param owner     the owner's plain name, for descriptive semantic identities
+     * @return the scope, for chaining
+     */
+    static ConceptBuilder.ActiveScope eclOperator(ConceptBuilder.ActiveScope scope, KnowledgeSet set,
+            String spelling, boolean preferred, String owner) {
+        Logic ecl = new Logic("ECL", set.conceptRef("SNOMED CT Expression Constraint Language (IkeFoundation)"),
+                set.patternRef(ECL_DIALECT_PATTERN_FQN));
+        return keyword(scope, set, set.patternRef(KEYWORD_PATTERN_FQN), ecl, spelling,
+                set.conceptRef("Operator keyword (IkeFoundation)"), preferred, owner);
+    }
+
+    /**
      * Composes this section's declarations into the session.
      *
      * @param set the knowledge set (the session)

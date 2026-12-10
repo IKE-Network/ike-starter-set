@@ -211,6 +211,12 @@ public final class IkeSource implements KnowledgeSetSource {
         // and formula reuse DecisionTreeSet's derivation keys and its Derivation kind parent,
         // so it composes after that set.
         CalculatorSet.compose(Ike.SET);
+        // ConceptSetSpecificationSet declares a concept set specification as one tree in a concept
+        // set specification pattern (IKE-Network/ike-issues#1445, a member of the tree editor
+        // family of #1312): the root, the property keys, and the parts of ECL 2.3 that
+        // ExpressionLanguageSet left without a construct. It types them with that set's kinds
+        // and with the Nullary arity ElmNodeKindSet declares, so it composes after both.
+        ConceptSetSpecificationSet.compose(Ike.SET);
         // RuleModelSet declares the names every rule needs (dev-rules-as-knowledge,
         // IKE-Network/ike-issues#1391 and #1390): Rule model, Komet rule and Komet rule set, and
         // the Rule source pattern of the text of one rule set, with its meaning, its purpose and

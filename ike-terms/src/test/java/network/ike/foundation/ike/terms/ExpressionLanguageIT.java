@@ -28,6 +28,8 @@ import dev.ikm.tinkar.coordinate.language.calculator.LanguageCalculator;
 import dev.ikm.tinkar.coordinate.stamp.calculator.Latest;
 import dev.ikm.tinkar.coordinate.stamp.calculator.StampCalculator;
 import dev.ikm.tinkar.entity.EntityService;
+import dev.ikm.tinkar.entity.FieldDefinitionForEntity;
+import dev.ikm.tinkar.entity.PatternEntityVersion;
 import dev.ikm.tinkar.entity.SemanticEntityVersion;
 import dev.ikm.tinkar.entity.builder.KnowledgeSet;
 import dev.ikm.tinkar.entity.builder.generator.AxiomDecompiler;
@@ -481,7 +483,9 @@ class ExpressionLanguageIT {
         assertEquals(Set.of("<", "<<", ">", ">>", "AND", "OR", "MINUS", "^", ":",
                         "<=", ">=", "=", "{ }", "[ ]", ".",
                         "+HISTORY", "+HISTORY-MIN", "+HISTORY-MOD", "+HISTORY-MAX",
-                        "{{ M }}", "^ [ ]"),
+                        "{{ M }}", "^ [ ]",
+                        "*", "<!", "<<!", ">!", ">>!", "!!>", "!!<", "^R",
+                        "{{ C active }}", "{{ C moduleId }}", "{{ C effectiveTime }}"),
                 KEYWORDS.get(eclNid).keySet(), "ECL roster");
         assertEquals(Set.of("AND"), KEYWORDS.get(elNid).keySet(),
                 "EL++ has no surface syntax; its one keyword is the set's own rendering of its conjunction");
@@ -1031,6 +1035,130 @@ class ExpressionLanguageIT {
                     construct.getKey() + " is a taxonomy operator");
             assertNull(RELATIONS.get(constructNid), construct.getKey() + " claims no relation");
             assertEquals(constructNid, only(eclNid, construct.getValue()));
+        }
+    }
+
+    // ── ECL 2.3 and the concept set specification tree ───────────────────
+
+    @Test
+    @DisplayName("ECL 2.3's remaining operators are typed and bound: one level of the hierarchy takes a concept, the top, the bottom, the containing reference sets and the three filters take a concept set, and Any concept takes nothing")
+    void eclVersionTwoPointThreeIsTypedAndBound() {
+        long conceptKind = nid("Concept kind (IkeFoundation)");
+        long conceptSetKind = nid("Concept set kind (IkeFoundation)");
+        long unary = nid("Unary (IkeFoundation)");
+        long taxonomyOperator = EntityProxy.Concept.make("Taxonomy operator (SOLOR)",
+                PublicIds.of("e9252365-7a43-57ea-bf94-3f23bab4ef99")).nid();
+        Map<String, String> onAConcept = Map.of("Child of", "<!", "Child or self of", "<<!",
+                "Parent of", ">!", "Parent or self of", ">>!");
+        Map<String, String> onAConceptSet = Map.of("Top of concept set", "!!>", "Bottom of concept set", "!!<",
+                "Reference set containing any of", "^R", "Concept status filter", "{{ C active }}",
+                "Concept module filter", "{{ C moduleId }}", "Concept time filter", "{{ C effectiveTime }}");
+        Map<String, String> spellings = new HashMap<>(onAConcept);
+        spellings.putAll(onAConceptSet);
+        for (Map.Entry<String, String> construct : spellings.entrySet()) {
+            long constructNid = nid(construct.getKey() + " (IkeFoundation)");
+            long[] denotation = DENOTATIONS.get(constructNid);
+            assertNotNull(denotation, "Untyped " + construct.getKey());
+            assertEquals(onAConcept.containsKey(construct.getKey()) ? conceptKind : conceptSetKind, denotation[0],
+                    "What " + construct.getKey() + " takes");
+            assertEquals(conceptSetKind, denotation[1], construct.getKey() + " yields a concept set");
+            assertEquals(unary, denotation[2], construct.getKey() + " is unary");
+            assertTrue(latestIsAParents(constructNid).contains(taxonomyOperator),
+                    construct.getKey() + " is a taxonomy operator");
+            assertNull(RELATIONS.get(constructNid), construct.getKey() + " claims no relation");
+            assertEquals(constructNid, only(eclNid, construct.getValue()));
+        }
+        long anyConcept = nid("Any concept (IkeFoundation)");
+        long[] any = DENOTATIONS.get(anyConcept);
+        assertNotNull(any, "Untyped Any concept");
+        assertEquals(operandKindRootNid, any[0], "Any concept takes nothing, typed at the root");
+        assertEquals(conceptSetKind, any[1], "Any concept yields a concept set");
+        assertEquals(nid("Nullary (IkeFoundation)"), any[2], "Any concept is nullary");
+        assertEquals(anyConcept, only(eclNid, "*"));
+        assertEquals(nid("Measure multiplication (IkeFoundation)"), only(cqlNid, "*"),
+                "CQL's asterisk stays multiplication; the two logics do not share the spelling's meaning");
+        long[] immediateChild = RELATIONS.get(nid("Immediate child field constraint (IkeFoundation)"));
+        assertNotNull(immediateChild, "The immediate child field constraint claims its relation");
+        assertEquals(nid("Child of (IkeFoundation)"), immediateChild[0]);
+        assertEquals(logicalEquivalenceNid, immediateChild[1]);
+    }
+
+    @Test
+    @DisplayName("Every meaning a vertex of a concept set specification may have is a bound ECL construct that yields a concept set, or one of the tree's own parts, which ECL does not spell")
+    void everyConceptSetSpecificationVertexMeaningIsBoundOrOwn() {
+        long conceptSetKind = nid("Concept set kind (IkeFoundation)");
+        // Set AND, Set OR and Set difference are typed on sets of any kind: over concept
+        // sets they yield a concept set, the kind of the members coming from the operands.
+        long setKind = nid("Set kind (IkeFoundation)");
+        Set<Long> namedByEcl = new HashSet<>();
+        KEYWORDS.get(eclNid).values().forEach(namedByEcl::addAll);
+        Set<Long> namedByAnyLogic = new HashSet<>();
+        KEYWORDS.values().forEach(roster -> roster.values().forEach(namedByAnyLogic::addAll));
+
+        for (String bound : ConceptSetSpecificationSet.BOUND_VERTEX_MEANINGS) {
+            long meaning = nid(bound);
+            assertTrue(namedByEcl.contains(meaning), bound + " has no ECL spelling");
+            long[] denotation = DENOTATIONS.get(meaning);
+            assertNotNull(denotation, "Untyped vertex meaning " + bound);
+            assertTrue(denotation[1] == conceptSetKind || denotation[1] == setKind,
+                    bound + " yields neither a concept set nor a set of what its operands are: " + fqn(denotation[1]));
+        }
+        for (String own : ConceptSetSpecificationSet.OWN_VERTEX_MEANINGS) {
+            assertFalse(namedByAnyLogic.contains(nid(own)), own + " is the tree's own part, and a logic spells it");
+        }
+        assertFalse(namedByAnyLogic.contains(KernelConcept.CONCEPT_REFERENCE.nid()),
+                "Concept reference is the kernel's leaf, and a logic spells it");
+        Set<String> all = new HashSet<>(ConceptSetSpecificationSet.VERTEX_MEANINGS);
+        assertEquals(ConceptSetSpecificationSet.VERTEX_MEANINGS.size(), all.size(), "A vertex meaning is listed twice");
+        assertEquals(ConceptSetSpecificationSet.BOUND_VERTEX_MEANINGS.size()
+                        + ConceptSetSpecificationSet.OWN_VERTEX_MEANINGS.size(), all.size(),
+                "The vertex meanings are the bound constructs and the tree's own parts, and nothing else");
+
+        // The path filter is ours: typed like the three filters ECL has, and spelled by no logic.
+        long pathFilter = nid("Concept path filter (IkeFoundation)");
+        long[] path = DENOTATIONS.get(pathFilter);
+        assertNotNull(path, "Untyped Concept path filter");
+        assertEquals(conceptSetKind, path[0], "Concept path filter takes a concept set");
+        assertEquals(conceptSetKind, path[1], "Concept path filter yields a concept set");
+
+        // Every ECL operator that yields a concept set is a vertex meaning, the two member
+        // field constructs excepted: the tree does not have them yet.
+        Set<Long> meanings = new HashSet<>();
+        ConceptSetSpecificationSet.BOUND_VERTEX_MEANINGS.forEach(bound -> meanings.add(nid(bound)));
+        Set<Long> notYetInTheTree = Set.of(nid("Member field constraint (IkeFoundation)"),
+                nid("Member field projection (IkeFoundation)"));
+        for (long named : namedByEcl) {
+            long[] denotation = DENOTATIONS.get(named);
+            if (denotation != null && (denotation[1] == conceptSetKind || denotation[1] == setKind)
+                    && !notYetInTheTree.contains(named)) {
+                assertTrue(meanings.contains(named), fqn(named) + " is an ECL construct no vertex can mean");
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("The concept set specification pattern has one field, a tree, and the three property keys and three history profiles are where the adaptor layer looks for them")
+    void conceptSetSpecificationPatternHasOneTree() {
+        Latest<PatternEntityVersion> latest =
+                calculator.latest(set.patternRef(ConceptSetSpecificationSet.CONCEPT_SET_SPECIFICATION_PATTERN).nid());
+        assertTrue(latest.isPresent(), "The concept set specification pattern has a latest version");
+        List<FieldDefinitionForEntity> fields = new ArrayList<>();
+        latest.get().fieldDefinitions().forEach(fields::add);
+        assertEquals(1, fields.size(), "One field");
+        assertEquals(nid("Concept set specification tree (IkeFoundation)"), fields.get(0).meaningNid());
+        assertEquals(nid("Concept set specification structure (IkeFoundation)"), fields.get(0).purposeNid());
+        assertEquals(KernelConcept.DITREE_FIELD.nid(), fields.get(0).dataTypeNid());
+        assertEquals(nid("Concept set specification (IkeFoundation)"), latest.get().semanticMeaningNid());
+
+        long property = nid("Concept set specification property (IkeFoundation)");
+        for (String key : List.of("Least count", "Greatest count", "History profile")) {
+            assertTrue(latestIsAParents(nid(key + " (IkeFoundation)")).contains(property),
+                    key + " is a property key of the tree");
+        }
+        long profile = nid("History profile value (IkeFoundation)");
+        for (String value : List.of("Minimum", "Moderate", "Maximum")) {
+            assertTrue(latestIsAParents(nid(value + " history profile (IkeFoundation)")).contains(profile),
+                    value + " history profile is a history profile value");
         }
     }
 
