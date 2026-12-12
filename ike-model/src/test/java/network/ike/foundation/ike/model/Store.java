@@ -22,6 +22,7 @@ import dev.ikm.tinkar.common.service.ServiceKeys;
 import dev.ikm.tinkar.common.service.ServiceProperties;
 import dev.ikm.tinkar.coordinate.Calculators;
 import dev.ikm.tinkar.coordinate.stamp.calculator.StampCalculator;
+import dev.ikm.tinkar.terms.KernelConcept;
 import dev.ikm.tinkar.entity.builder.ActiveStamp;
 import dev.ikm.tinkar.entity.builder.Stamp;
 import network.ike.foundation.ike.terms.IkeSource;
@@ -61,13 +62,13 @@ final class Store {
     }
 
     /**
-     * A fresh active stamp, later than every stamp given before, on the inception stamp's author,
-     * module, and path.
+     * A fresh active stamp, later than every stamp given before, with the inception stamp's author
+     * and module, on the Development path: the starter set alone is on the Primordial path.
      *
      * @return the stamp
      */
     static synchronized Stamp nextStamp() {
         lastTime = Math.max(lastTime + 1, System.currentTimeMillis());
-        return new ActiveStamp(lastTime, IkeStamp.INCEPTION.stamp().author(), IkeStamp.INCEPTION.stamp().module(), IkeStamp.INCEPTION.stamp().path());
+        return new ActiveStamp(lastTime, IkeStamp.INCEPTION.stamp().author(), IkeStamp.INCEPTION.stamp().module(), KernelConcept.DEVELOPMENT_PATH);
     }
 }

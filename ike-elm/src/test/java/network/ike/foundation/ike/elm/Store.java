@@ -22,6 +22,7 @@ import dev.ikm.tinkar.common.service.ServiceKeys;
 import dev.ikm.tinkar.common.service.ServiceProperties;
 import dev.ikm.tinkar.coordinate.Calculators;
 import dev.ikm.tinkar.coordinate.stamp.calculator.StampCalculator;
+import dev.ikm.tinkar.terms.KernelConcept;
 import network.ike.foundation.ike.fixtures.Fixtures;
 import network.ike.foundation.ike.model.ModelImporter;
 import network.ike.foundation.ike.model.ModelInfoFile;
@@ -83,8 +84,8 @@ final class Store {
     }
 
     /**
-     * A fresh active stamp, later than every stamp given before, on the inception stamp's author,
-     * module, and path. The store keeps one version per stamp, so each import that should leave
+     * A fresh active stamp, later than every stamp given before, with the inception stamp's author
+     * and module, on the Development path: the starter set alone is on the Primordial path. The store keeps one version per stamp, so each import that should leave
      * its own mark takes one of these.
      *
      * @return the stamp
@@ -92,7 +93,7 @@ final class Store {
     static synchronized dev.ikm.tinkar.entity.builder.Stamp nextStamp() {
         lastTime = Math.max(lastTime + 1, System.currentTimeMillis());
         return new dev.ikm.tinkar.entity.builder.ActiveStamp(lastTime, IkeStamp.INCEPTION.stamp().author(),
-                IkeStamp.INCEPTION.stamp().module(), IkeStamp.INCEPTION.stamp().path());
+                IkeStamp.INCEPTION.stamp().module(), KernelConcept.DEVELOPMENT_PATH);
     }
 
     /**

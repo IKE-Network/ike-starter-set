@@ -96,9 +96,18 @@ public final class Ike {
      * stamps here, once, is what makes "one set of inception stamps" compiler-visible;
      * a further IKE stamp cannot appear without editing this class, and the fidelity
      * gate's stamp test would refuse it.
+     *
+     * <p>The path is the Primordial path, and the starter set is the only content there
+     * (KEC's ruling, 2026-12-12). Position on a path is computed by path origins: every
+     * other path originates, directly or through another path, from the Primordial path,
+     * so a view on any path, at any time, reads the starter set. On the Development path,
+     * where the stamps were until then, a view before Inception read none of it, and the
+     * reasoner could not run at a moment before 2026. Content a source brings for a
+     * component the starter set also declares is on a path nearer the view, so it is the
+     * one read, whatever its time.
      */
     public static final ActiveStamp INCEPTION = Stamp.active(PrimitiveData.INCEPTION_EPOCH,
-            IKE_COMMUNITY, MODULE, KernelConcept.DEVELOPMENT_PATH);
+            IKE_COMMUNITY, MODULE, KernelConcept.PRIMORDIAL_PATH);
 
     /**
      * The inception stamp's Defaults-and-templates-module counterpart, at the same
@@ -109,7 +118,7 @@ public final class Ike {
      */
     public static final ActiveStamp DEFAULTS_INCEPTION = Stamp.active(PrimitiveData.INCEPTION_EPOCH,
             IKE_COMMUNITY, DefaultsTemplateTerm.DEFAULTS_AND_TEMPLATES_MODULE,
-            KernelConcept.DEVELOPMENT_PATH);
+            KernelConcept.PRIMORDIAL_PATH);
 
     /**
      * The inception stamp's AsciiDoc-document-module counterpart, at the same declared
@@ -118,5 +127,5 @@ public final class Ike {
      * omit it as a unit (IKE-Network/ike-issues#468).
      */
     public static final ActiveStamp ASCIIDOC_INCEPTION = Stamp.active(PrimitiveData.INCEPTION_EPOCH,
-            IKE_COMMUNITY, ASCIIDOC_MODULE, KernelConcept.DEVELOPMENT_PATH);
+            IKE_COMMUNITY, ASCIIDOC_MODULE, KernelConcept.PRIMORDIAL_PATH);
 }

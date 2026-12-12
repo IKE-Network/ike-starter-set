@@ -22,6 +22,7 @@ import dev.ikm.tinkar.common.service.ServiceKeys;
 import dev.ikm.tinkar.common.service.ServiceProperties;
 import dev.ikm.tinkar.coordinate.Calculators;
 import dev.ikm.tinkar.coordinate.stamp.calculator.StampCalculator;
+import dev.ikm.tinkar.terms.KernelConcept;
 import dev.ikm.tinkar.entity.builder.ActiveStamp;
 import dev.ikm.tinkar.entity.builder.Stamp;
 import network.ike.foundation.ike.elm.ElmCatalog;
@@ -105,7 +106,7 @@ final class Store {
     /** A fresh active stamp, later than every stamp given before. */
     static synchronized Stamp nextStamp() {
         lastTime = Math.max(lastTime + 1, System.currentTimeMillis());
-        return new ActiveStamp(lastTime, IkeStamp.INCEPTION.stamp().author(), IkeStamp.INCEPTION.stamp().module(), IkeStamp.INCEPTION.stamp().path());
+        return new ActiveStamp(lastTime, IkeStamp.INCEPTION.stamp().author(), IkeStamp.INCEPTION.stamp().module(), KernelConcept.DEVELOPMENT_PATH);
     }
 
     static synchronized ElmCatalog catalog() throws Exception {

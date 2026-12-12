@@ -31,6 +31,11 @@ import dev.ikm.tinkar.coordinate.Calculators;
 import dev.ikm.tinkar.coordinate.language.calculator.LanguageCalculator;
 import dev.ikm.tinkar.coordinate.stamp.calculator.Latest;
 import dev.ikm.tinkar.coordinate.stamp.calculator.StampCalculator;
+import dev.ikm.tinkar.coordinate.stamp.calculator.StampCalculatorWithCache;
+import dev.ikm.tinkar.coordinate.stamp.StampCoordinateRecord;
+import dev.ikm.tinkar.coordinate.stamp.StampPositionRecord;
+import dev.ikm.tinkar.coordinate.stamp.StateSet;
+import dev.ikm.tinkar.common.id.LongIds;
 import dev.ikm.tinkar.entity.EntityHandle;
 import dev.ikm.tinkar.entity.EntityService;
 import dev.ikm.tinkar.entity.EntityVersion;
@@ -350,21 +355,17 @@ class FoundationFidelityIT {
      * than one distinct (simpleIsA, parents) shape — detected directly from the raw
      * version history (bypassing calculator "latest" resolution), before replay.
      * Excluded from {@link #isAParentsUnchanged()}: for exactly these components,
-     * {@code Calculators.Stamp.DevelopmentLatestActiveOnly()}'s "latest" resolution is
-     * observed to answer differently before vs. after replay, even though replay adds
-     * no new version to their axiom semantic (confirmed empirically — same version
-     * count before and after). The likely cause is a path-coordinate bootstrap
-     * characteristic: before replay, no stamp anywhere in this store is on
-     * {@code KernelConcept.DEVELOPMENT_PATH} (the raw starter data is entirely on
-     * Primordial path), so "latest on development" has no real cutoff to resolve
-     * against for a component whose own history spans more than one shape; after
-     * replay stamps ~407 new Development-path versions (this ledger's own inception
-     * stamps), a real cutoff exists for the first time and the true latest
-     * Primordial-path version becomes resolvable. This is a calculator/path-coordinate
-     * characteristic, not a defect in the #869 generator — nothing was silently
-     * generated wrong (no manifest note was dropped for these components; their axiom
-     * semantics gained no new version). Logged, not silently dropped; tracked as
-     * IKE-Network/ike-issues#875 for deeper investigation rather than fixed here.
+     * the calculator's "latest" resolution was observed to answer differently before
+     * vs. after replay, even though replay adds no new version to their axiom semantic
+     * (confirmed empirically — same version count before and after). In the baseline
+     * they are the 64 stated definitions with more than one version: four or five
+     * versions each, all on the Primordial path, from one authoring session on
+     * 27 June 2025. The baseline has no stated definition on the Development path.
+     * The cause was not found: this is a calculator characteristic, not a defect in
+     * the #869 generator — nothing was silently generated wrong (no manifest note was
+     * dropped for these components; their axiom semantics gained no new version).
+     * Logged, not silently dropped; tracked as IKE-Network/ike-issues#875 for deeper
+     * investigation rather than fixed here.
      */
     private static final Set<Long> HISTORICALLY_AMBIGUOUS_AXIOM_NIDS = new HashSet<>();
 
@@ -717,6 +718,17 @@ class FoundationFidelityIT {
         // The real, compiled, committed source — not a temp-dir stand-in.
         new IkeSource().compose().write();
 
+        // The starter set is on the Primordial path, at Inception, so there its versions are
+        // the latest: what it says is read on that path. The baseline also has 410 versions on
+        // the Development path, IKM's edits of June to August 2025. A view on the Development
+        // path reads those before anything on the Primordial path, whatever the times, and for
+        // 14 of the concepts this set renames it reads the baseline's fully qualified name.
+        // That is a store with both sets in it; a knowledge base built on this set alone has
+        // one version of each, and every path reads it.
+        calculator = StampCalculatorWithCache.getCalculator(StampCoordinateRecord.make(StateSet.ACTIVE,
+                StampPositionRecord.make(Long.MAX_VALUE, KernelConcept.PRIMORDIAL_PATH.nid()), LongIds.set.empty()));
+        languageCalculator = Calculators.Language.UsEnglishFullyQualifiedName(calculator.stampCoordinate());
+
         resolveDeliberateExceptions();
     }
 
@@ -1014,7 +1026,7 @@ class FoundationFidelityIT {
                 "the pair's declared time is the platform's named inception instant, which"
                         + " renders as the word \"Inception\" on every surface (KEC ruling,"
                         + " IKE-Network/ike-issues#894)");
-        assertTrue(Ike.INCEPTION.publicId().contains(UUID.fromString("45b13d09-7c50-5495-8460-aef66a2ae615")),
+        assertTrue(Ike.INCEPTION.publicId().contains(UUID.fromString("770cba9b-6970-5a98-8049-e82383905086")),
                 "the foundation inception tuple must derive the stamp identity the guide's"
                         + " badge-anatomy figure features — the tuple is part of the published"
                         + " knowledge-state");
