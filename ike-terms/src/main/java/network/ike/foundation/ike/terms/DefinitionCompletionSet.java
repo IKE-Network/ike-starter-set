@@ -192,6 +192,8 @@ final class DefinitionCompletionSet {
 
         // ── The semantic-version and semantic-chronicle fields ──────────
 
+        // Shown as "Semantic's field value", its regular name (IKE-Network/ike-issues#1468, row
+        // KC1; KEC 2026-12-12): the term Komet's pattern editor uses for a field's value.
         set.concept("Semantic field field").at(completion)
                 .definition("The field kind naming a semantic version's field-value slot:"
                         + " each value is one field the version actually carries, as"
@@ -212,5 +214,185 @@ final class DefinitionCompletionSet {
                 .definition("A component field whose value identifies the component a"
                         + " semantic is attached to — the field a semantic chronicle"
                         + " records for its attachment target.");
+
+        gapRegisterDefinitions(set, completion);
+    }
+
+    /**
+     * The first definitions of the December 2026 gap register (IKE-Network/ike-issues#1468, rows SS1
+     * and SS2): twenty concepts and twenty-nine patterns that had none. Each is resumed by its
+     * birth FQN and given its first definition. KEC accepted the drafts on 2026-12-12. Nine terms
+     * stay without a definition by his word: Interval Type, Temporal Axiom, El profile set
+     * operator and Inverse tree list, whose names do not say enough, and Property set Axioms, Data
+     * Property Set Axioms, Feature Role Type, Include Lower Bound and Include Upper Bound, each of
+     * which stands beside a term Komet's code uses in its place.
+     *
+     * <p>The forty-one definitions that only repeated the name (row SS3) are corrected in place at
+     * their section declarations, as the audit's other corrections were.
+     */
+    private static void gapRegisterDefinitions(KnowledgeSet set, ActiveStamp completion) {
+        set.concept("Field definition data type field").at(completion)
+                .definition("The field kind for the data type that one field definition of a pattern"
+                        + " declares: the kind of value the field takes, such as text, a whole number or"
+                        + " a component. The parent of the field kinds that are named for a data type.");
+        set.concept("Boolean field").at(completion)
+                .definition("A field whose declared data type is Boolean: its value is true or false.");
+        set.concept("Instant field").at(completion)
+                .definition("A field whose declared data type is an instant: its value is one point in"
+                        + " time. The parent of Time field.");
+        set.concept("Integer field").at(completion)
+                .definition("A field whose declared data type is an integer: its value is a whole"
+                        + " number.");
+        set.concept("String field").at(completion)
+                .definition("A field whose declared data type is a string: its value is text. The"
+                        + " parent of Public ID field.");
+        set.concept("Field definition meaning field").at(completion)
+                .definition("A concept field whose value is the meaning that one field definition of a"
+                        + " pattern declares: what a value in that field is about.");
+        set.concept("Field definition purpose field").at(completion)
+                .definition("A concept field whose value is the purpose that one field definition of a"
+                        + " pattern declares: why a value in that field is recorded.");
+        set.concept("Interval Set Axioms").at(completion)
+                .definition("Groups the terms an interval in a definition is written with: its two"
+                        + " bounds, whether each bound is open, and its unit of measure.");
+        set.concept("Interval role").at(completion)
+                .definition("An axiom that restricts a concept by a range of values. It has a role"
+                        + " type, a lower and an upper bound, a mark on each bound that says whether the"
+                        + " bound is open, and a unit of measure.");
+        set.concept("Interval Role Type").at(completion)
+                .definition("The key under which an interval role records its role type: the concept"
+                        + " that says what the interval is a range of.");
+        set.concept("Interval Lower Bound").at(completion)
+                .definition("The key under which an interval role records its lower bound, a decimal"
+                        + " number.");
+        set.concept("Interval Upper Bound").at(completion)
+                .definition("The key under which an interval role records its upper bound, a decimal"
+                        + " number.");
+        set.concept("Lower Bound Open").at(completion)
+                .definition("The key under which an interval role records whether its lower bound is"
+                        + " open: true when the bound itself is outside the interval, false when it is"
+                        + " within.");
+        set.concept("Upper Bound Open").at(completion)
+                .definition("The key under which an interval role records whether its upper bound is"
+                        + " open: true when the bound itself is outside the interval, false when it is"
+                        + " within.");
+        set.concept("Unit of Measure").at(completion)
+                .definition("The key under which an interval role records its unit: the concept for the"
+                        + " unit in which both bounds are given.");
+        set.concept("Interval property set").at(completion)
+                .definition("A set in a definition, directly beneath the definition root, that gathers"
+                        + " what the definition says of an interval property, as Property set does for"
+                        + " an object property and Data property set for a data property.");
+        set.concept("Implication set").at(completion)
+                .definition("A set in a definition whose members are implications between properties,"
+                        + " such as a chain of two properties that implies a third.");
+        set.concept("Default Data Concept").at(completion)
+                .definition("The concept a concept field starts with when no other default is given.");
+        set.concept("Primordial module").at(completion)
+                .definition("The first module: the module of a version that was made before any module"
+                        + " was chosen for it. Komet reads a change in this module as newly made.");
+        set.concept("Primordial path").at(completion)
+                .definition("The first path, which has no origin of its own. The starter set's own"
+                        + " versions are on it, so that a view on a path that begins from it reads them"
+                        + " at any time.");
+        set.pattern("Comment pattern").at(completion)
+                .definition("A comment on a component: one field of text, recorded to clarify the"
+                        + " component for those who edit it.");
+        set.pattern("Component Chronology Pattern").at(completion)
+                .definition("Describes any component as fields: its public id, and the set of its"
+                        + " versions. It is one of the patterns that describe a component's own form, so"
+                        + " that Komet can show and lay out a component's parts as it does a semantic's"
+                        + " fields.");
+        set.pattern("Component Version Pattern").at(completion)
+                .definition("Describes one version of any component as fields: the STAMP it was"
+                        + " committed with. One of the patterns that describe a component's own form.");
+        set.pattern("Concept field pattern").at(completion)
+                .definition("Describes a concept as fields: its public id, and the set of its versions."
+                        + " It is the concept's counterpart of the Component Chronology Pattern.");
+        set.pattern("Concept Version Pattern").at(completion)
+                .definition("Describes one version of a concept as fields: the STAMP it was committed"
+                        + " with.");
+        set.pattern("Pattern Chronology Pattern").at(completion)
+                .definition("Describes a pattern as fields: its public id, and the set of its versions.");
+        set.pattern("Pattern Version Pattern").at(completion)
+                .definition("Describes one version of a pattern as fields: its STAMP, the meaning and"
+                        + " the purpose it declares, and its field definitions.");
+        set.pattern("Semantic Chronology Pattern").at(completion)
+                .definition("Describes a semantic as fields: its public id, its pattern, the component"
+                        + " it refers to, and the set of its versions.");
+        set.pattern("Semantic version field pattern").at(completion)
+                .definition("Describes one version of a semantic as fields: its STAMP, and the set of"
+                        + " its field values.");
+        set.pattern("STAMP Chronology Pattern").at(completion)
+                .definition("Describes a STAMP as fields: its public id, and the set of its versions.");
+        set.pattern("STAMP version field pattern").at(completion)
+                .definition("Describes one version of a STAMP as fields: its status, time, author,"
+                        + " module and path.");
+        set.pattern("EL++ Stated Axioms Pattern").at(completion)
+                .definition("A concept's definition as its author stated it: one field, a tree of EL++"
+                        + " axioms.");
+        set.pattern("EL++ Inferred Axioms Pattern").at(completion)
+                .definition("A concept's definition as the reasoner inferred it from what was stated:"
+                        + " one field, a tree of EL++ axioms. It is written by the reasoner, never by"
+                        + " hand.");
+        set.pattern("OWL Axiom Syntax Pattern").at(completion)
+                .definition("A component's axioms written out as text in OWL syntax: one field of text.");
+        set.pattern("Construct Denotation Pattern (IkeFoundation)").at(completion)
+                .definition("What one construct of the expression language takes and what it gives: the"
+                        + " kind of its operands, the kind of its result, and how many operands it"
+                        + " takes.");
+        set.pattern("Literal Denotation Pattern (IkeFoundation)").at(completion)
+                .definition("What one literal of the expression language stands for: the kind of its"
+                        + " value, and the lower and the upper bound of that value.");
+        set.pattern("Construct Relation Pattern (IkeFoundation)").at(completion)
+                .definition("A claim that the construct the semantic refers to stands in a relation to"
+                        + " a core construct: the core construct, and the relation, which is logical"
+                        + " equivalence, definitional extension or conservative extension. The build"
+                        + " checks each claim.");
+        set.pattern("Expression Language Keyword Pattern (IkeFoundation)").at(completion)
+                .definition("One spelling, in one expression language, of a construct, a kind or a"
+                        + " literal: the language, the word as it is written, and its lexical role.");
+        set.pattern("ELM type position pattern (ELM)").at(completion)
+                .definition("One position of one kind of node in ELM's catalogue of nodes: the"
+                        + " position, the type of value it takes, the fewest and the most values the"
+                        + " schema allows, the schema's note on it, and whether it is kept as a property"
+                        + " or as an edge.");
+        set.pattern("Data Type Defaults Pattern (IkeFoundation)").at(completion)
+                .definition("A default value for each of the sixteen data types a field of a pattern"
+                        + " can have, one field for each type. Each default is a value that stands out,"
+                        + " so that a field left at its default is seen.");
+        set.pattern("Taxonomy Field Constraint Pattern (IkeFoundation)").at(completion)
+                .definition("Limits the values of one field of a pattern by the hierarchy: the field"
+                        + " that is limited, the kind of limit, and the concept the limit is measured"
+                        + " from.");
+        set.pattern("Value-set Field Constraint Pattern (IkeFoundation)").at(completion)
+                .definition("Limits the values of one field of a pattern to the members of a set: the"
+                        + " field that is limited, the pattern whose semantics are the set, the field of"
+                        + " that pattern a value is matched to, and how a value must match a member.");
+        set.pattern("Starter Set Author Roster Pattern (IkeFoundation)").at(completion)
+                .definition("An example of a set that a field's values can be limited to: the authors"
+                        + " of the starter set, one semantic for each, with the author and the author's"
+                        + " place in the order.");
+        set.pattern("Preferred Reviewer Pattern (IkeFoundation)").at(completion)
+                .definition("An example pattern: the reviewer preferred for a component, in one field"
+                        + " whose values are limited to the starter set's author roster. It shows a"
+                        + " Value-set Field Constraint Pattern at work.");
+        set.pattern("IKE base model component pattern").at(completion)
+                .definition("Marks a component as part of the IKE base model. It has no fields: that"
+                        + " the semantic is there is the membership.");
+        set.pattern("Komet base model component pattern").at(completion)
+                .definition("Marks a component as part of the Komet base model. It has no fields: that"
+                        + " the semantic is there is the membership.");
+        set.pattern("SOLOR concept assemblage (SOLOR)").at(completion)
+                .definition("Marks a concept as one of those a logic coordinate reasons over. It has no"
+                        + " fields: that the semantic is there is the membership. Komet's default logic"
+                        + " coordinate names this pattern. Solor Concepts Pattern has the same meaning.");
+        set.pattern("Solor Concepts Pattern (IkeFoundation)").at(completion)
+                .definition("Marks a concept as one of those a logic coordinate reasons over. It has no"
+                        + " fields. It has the same meaning as SOLOR concept assemblage, which is the"
+                        + " one Komet's default logic coordinate names.");
+        set.pattern("Version control path pattern").at(completion)
+                .definition("Marks a path concept as a path of version control. It has no fields: that"
+                        + " the semantic is there is the membership.");
     }
 }

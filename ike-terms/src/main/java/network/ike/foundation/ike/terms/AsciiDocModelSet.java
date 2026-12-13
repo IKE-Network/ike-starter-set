@@ -276,8 +276,8 @@ final class AsciiDocModelSet {
                 .isA(PATH_SOLOR, set.conceptRef(fqn("Git provenance model")));
         set.concept(fqn("Git provenance")).at(foundation)
                 .synonym("Git provenance")
-                .definition("Carrying git provenance: the purpose of the git source pattern and its"
-                        + " fields.")
+                .definition("Carrying git provenance: the purpose of the git source pattern, of the git"
+                        + " repository pattern, and of their fields.")
                 .isA(set.conceptRef(fqn("Git provenance model")));
         set.concept(fqn("Git source")).at(foundation)
                 .synonym("Git source")
@@ -302,6 +302,32 @@ final class AsciiDocModelSet {
                 .synonym("Git source pattern")
                 .definition("A document's git source: path and commit, one version per commit"
                         + " that changed the file.");
+
+        // The repository a document came from (IKE-Network/ike-issues#1468, row AC2; KEC approved
+        // "the Git repository concept" on 2026-10-20, as Komet's document plugin proposed it:
+        // IKE-Network/ike-issues#1307). The semantic is on the document, beside its git source.
+        set.concept(fqn("Git repository")).at(foundation)
+                .synonym("Git repository")
+                .definition("A git repository a document was materialized from, named by its remote"
+                        + " URL.")
+                .isA(set.conceptRef(fqn("Git provenance model")));
+        set.concept(fqn("Remote URL")).at(foundation)
+                .synonym("Remote URL")
+                .definition("The address git reports for the remote a repository was cloned from.")
+                .isA(set.conceptRef(fqn("Git provenance model")));
+        set.concept(fqn("Default branch")).at(foundation)
+                .synonym("Default branch")
+                .definition("The branch of a repository a document was read on.")
+                .isA(set.conceptRef(fqn("Git provenance model")));
+        set.pattern(fqn("Git repository pattern")).at(foundation)
+                .meaning(set.conceptRef(fqn("Git repository")))
+                .purpose(provenance)
+                .field(set.conceptRef(fqn("Remote URL")), provenance, KernelConcept.STRING)
+                .field(set.conceptRef(fqn("Default branch")), provenance, KernelConcept.STRING)
+                .synonym("Git repository pattern")
+                .definition("The git repository of the document it references: its remote URL and the"
+                        + " branch the document was read on. It is beside the document's git source,"
+                        + " which gives the path and the commit.");
     }
 
     private static String fqn(String name) {

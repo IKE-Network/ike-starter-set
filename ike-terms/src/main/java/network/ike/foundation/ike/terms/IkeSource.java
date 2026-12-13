@@ -143,6 +143,11 @@ public final class IkeSource implements KnowledgeSetSource {
         // definition pattern naming each action's input and result patterns and its model
         // instructions, and activate and inactivate as the first (dev-komet-actions).
         ActionModelSet.compose(Ike.SET);
+        // RulesEngineActionSet declares the actions Komet's rules engine offers, each a kind of
+        // Change action: thirty on a concept's definition, the four on the base models, and the two
+        // that make a concept or a pattern from a name, with the four input patterns they take
+        // (IKE-Network/ike-issues#1468, row AC5). It composes after the action model it extends.
+        RulesEngineActionSet.compose(Ike.SET);
         // SourceReleaseModelSet mints how a knowledge base records what it is made of: the source
         // release each import writes and the composition each assembly writes, whose patterns the
         // knowledge provider names by derived identity (IKE-Network/ike-issues#1304).
@@ -200,6 +205,11 @@ public final class IkeSource implements KnowledgeSetSource {
         // concept pattern (IKE-Network/ike-issues#1312); its prerequisites hold ANF statements by
         // value, so it composes after AnfStatementSet.
         ComplexConceptSet.compose(Ike.SET);
+        // ComplexConceptClauseSet declares the clause of a complex concept as one tree in a pattern
+        // of its own (IKE-Network/ike-issues#1468, row KC3): the terms Komet's complex clause
+        // plugin once wrote into each knowledge base. Its vertices mean constructs
+        // ExpressionLanguageSet declares.
+        ComplexConceptClauseSet.compose(Ike.SET);
         // DecisionTreeSet declares a decision tree as one tree in a decision tree pattern
         // (dev-decision-tree-blocks, under IKE-Network/ike-issues#806): the node and measure
         // kinds, the property keys, the measure semantics, the frames and the basis kinds. Its
@@ -211,6 +221,24 @@ public final class IkeSource implements KnowledgeSetSource {
         // and formula reuse DecisionTreeSet's derivation keys and its Derivation kind parent,
         // so it composes after that set.
         CalculatorSet.compose(Ike.SET);
+        // BenefitRiskSet declares the value tree and the effects table of a benefit-risk assessment,
+        // each as one tree in a pattern of its own (dev-benefit-risk-blocks;
+        // IKE-Network/ike-issues#1468, row BP2).
+        BenefitRiskSet.compose(Ike.SET);
+        // DeviceRecordSet declares the record of a device as one tree, and the filing of a finding
+        // against a hazard and a material as a semantic with fields (IKE-Network/ike-issues#1468,
+        // row BP2).
+        DeviceRecordSet.compose(Ike.SET);
+        // DecisionMethodSet declares a decision method and the record of applying one: seven
+        // patterns and the three outcomes of a criterion (dev-decision-method-blocks;
+        // IKE-Network/ike-issues#1468, rows DM1 to DM3).
+        DecisionMethodSet.compose(Ike.SET);
+        // BlockNotationSet declares block notation as one more logic, with its dialect: each block
+        // style and each line word is a keyword binding and a description on the concept it
+        // names, and ANF's rules for its parts are semantics (dev-block-notation;
+        // IKE-Network/ike-issues#1468, rows BN1 to BN7). Its bindings resume the concepts of the
+        // block models, so it composes after all of them.
+        BlockNotationSet.compose(Ike.SET);
         // ConceptSetSpecificationSet declares a concept set specification as one tree in a concept
         // set specification pattern (IKE-Network/ike-issues#1445, a member of the tree editor
         // family of #1312): the root, the property keys, and the parts of ECL 2.3 that
@@ -228,6 +256,10 @@ public final class IkeSource implements KnowledgeSetSource {
         // steps, and its two rule sets with their seven rules. Its rule sets and rules are kinds
         // of the two parents RuleModelSet declares, so it composes after that set.
         GuidedWorkflowModelSet.compose(Ike.SET);
+        // ZulipSet declares what Komet's Claude plugin offers for the component in focus: three
+        // actions, the three rules that offer them and their rule set (IKE-Network/ike-issues#1468,
+        // rows AC5 and AC6). Its rules are kinds of the parents RuleModelSet declares.
+        ZulipSet.compose(Ike.SET);
         KernelBindings.compose(Ike.SET);
         KometBindings.compose(Ike.SET);
         return Ike.SET;

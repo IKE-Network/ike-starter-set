@@ -125,6 +125,13 @@ final class KometBindings {
         bind(set, "cd4f4488-ca4c-5e44-904e-ca91b5399c6d", "EDIT_DOCUMENT_SENTENCE");
         bind(set, "35f59e27-9fef-52a9-b9cf-0baa0848e27f", "ADD_DOCUMENT_BLOCK");
         bind(set, "265acd37-710f-5cbb-9e33-a1a7650e5622", "DELETE_DOCUMENT_BLOCK");
+        // The navigate actions: the category a request from outside Komet is limited to
+        // (dev-komet-links), and the first action in it.
+        bind(set, "3fccca1d-3321-5c74-b663-405c5efc7063", "NAVIGATE_ACTION");
+        bind(set, "d0bcbede-c903-58ac-a4cc-e9bba50844d1", "OPEN_COMPONENT");
+        bind(set, "3fe482aa-1959-519c-9c5f-590122e889d0", "OPEN_DOCUMENT");
+        // The read action that makes a Komet link (dev-komet-links); a link cannot ask for it.
+        bind(set, "f98967ea-cfa9-5270-8acb-07d9272e83a4", "COPY_LINK");
         // Writing a concept set specification (#1445), and the input both actions take.
         bind(set, "0493e9f1-276d-5594-8cd7-3f80e0897403", "ADD_CONCEPT_SET_SPECIFICATION");
         bind(set, "fdc8dad3-e9ed-5f90-be68-9e74d7157dc3", "EDIT_CONCEPT_SET_SPECIFICATION");
@@ -154,6 +161,14 @@ final class KometBindings {
         bind(set, "11b3bbab-e57e-527b-b5ae-7d22cb09dff2", "FILE_EXPORT_INPUT_PATTERN");
         bind(set, "364689a9-a019-54ba-9628-91517795ec7c", "FILE_IMPORT_INPUT_PATTERN");
         bind(set, "c0f13898-fa2a-5b10-aa22-cf0885144af0", "VERSION_CHANGE_RESULT_PATTERN");
+        // The parts of a pattern and of a semantic that Komet's pattern editor names. It had six
+        // concepts of its own for them; it uses the set's (IKE-Network/ike-issues#1468, row KC1).
+        bind(set, "996d0023-a355-422f-a84d-16dda6ece1b0", "PATTERN_MEANING_FIELD");
+        bind(set, "352c821b-7a11-454c-a127-48ad3206573d", "PATTERN_PURPOSE_FIELD");
+        bind(set, "74dffbed-0bef-44a4-8ad6-8cff84fe47ae", "FIELD_DEFINITION_MEANING_FIELD");
+        bind(set, "93239959-50e6-4645-b5fc-6d47da92e666", "FIELD_DEFINITION_PURPOSE_FIELD");
+        bind(set, "02273b53-fce7-4cbe-921d-2cff67e81ad5", "FIELD_DEFINITION_DATA_TYPE_FIELD");
+        bind(set, "f6572c76-b5c0-41da-99c0-4344694e7e3c", "SEMANTIC_FIELD_FIELD");
     }
 
     private static void bind(KnowledgeSet set, String uuid, String constant) {

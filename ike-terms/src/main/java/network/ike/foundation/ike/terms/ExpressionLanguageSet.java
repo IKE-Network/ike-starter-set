@@ -187,6 +187,26 @@ final class ExpressionLanguageSet {
     }
 
     /**
+     * Binds one word of block notation to the concept it names, with its name in the block
+     * notation dialect: the same three semantics this section writes for a keyword of CQL, ECL
+     * or EL++ (IKE-Network/ike-issues#1468, rows BN3 and BN4).
+     *
+     * @param scope     the owning concept's active scope
+     * @param set       the knowledge set
+     * @param word      the word, exactly as a block writes it
+     * @param role      the lexical role: one of the five block notation roles
+     * @param preferred whether a program writes this word for the owner
+     * @param owner     the owner's plain name, for descriptive semantic identities
+     * @return the scope, for chaining
+     */
+    static ConceptBuilder.ActiveScope blockNotationWord(ConceptBuilder.ActiveScope scope, KnowledgeSet set,
+            String word, ConceptFacade role, boolean preferred, String owner) {
+        Logic notation = new Logic("Block notation", set.conceptRef(BlockNotationSet.LANGUAGE_FQN),
+                set.patternRef(BlockNotationSet.DIALECT_PATTERN_FQN));
+        return keyword(scope, set, set.patternRef(KEYWORD_PATTERN_FQN), notation, word, role, preferred, owner);
+    }
+
+    /**
      * Composes this section's declarations into the session.
      *
      * @param set the knowledge set (the session)
@@ -334,7 +354,9 @@ final class ExpressionLanguageSet {
                         + " what kind of thing the keyword's binding names. Also the meaning of the"
                         + " Expression Language Keyword Pattern's third field, whose value is one"
                         + " of its members: Operator keyword, Type keyword, Unit keyword, Literal"
-                        + " keyword, Function name, and Declaration keyword.")
+                        + " keyword, Function name, and Declaration keyword. Block notation has five"
+                        + " more: Block style word, Field word, Outline word, Joining word, and"
+                        + " Qualifier word.")
                 .isA(modelRoot);
         ConceptFacade lexicalRole = set.conceptRef("Lexical role (IkeFoundation)");
 
@@ -1715,6 +1737,18 @@ final class ExpressionLanguageSet {
                         + " resolution they are written to.")
                 .isA(modelRoot);
 
+        // Whether a thing was found (IKE-Network/ike-issues#1468, row MU1; KEC 2026-12-12: "Declare
+        // in starter set", and the name "Presence scale"). It carries no SNOMED CT identifier: how
+        // it corresponds to SNOMED CT's Presence (property) is for the SOLOR extension to say.
+        set.concept("Presence scale (IkeFoundation)").at(inception)
+                .synonym("Presence scale")
+                .synonym("Presence")
+                .definition("A measure semantic for whether a thing was found. A measure on it has one"
+                        + " of three values: Present, Absent, or Indeterminate when the determination"
+                        + " could not tell. Absent is 0 and Present is 1. It is the scale of a result"
+                        + " that answers whether, and never how much.")
+                .isA(modelRoot);
+
         set.concept("Time scale (IkeFoundation)").at(inception)
                 .synonym("Time scale")
                 .definition("A measure semantic for a position in time, counted from an origin in a"
@@ -2456,6 +2490,33 @@ final class ExpressionLanguageSet {
                 .isA(statementOperator)
                 .semantic(denotations, PublicIds.of(set.uuidFor("Denotation: Greatest selection")),
                         statementSetKind, statementSetKind, unary);
+
+        // The retrieve itself (IKE-Network/ike-issues#1468, row KC3; KEC 2026-12-12): the set had
+        // Statement set kind, "what a retrieve yields", and no construct for the retrieve. It takes
+        // the concept set the topic must be in and yields the statements a filter then narrows.
+        set.concept("Statement retrieval (IkeFoundation)").at(inception)
+                .synonym("Statement retrieval")
+                .definition("A statement operator that gives the statements on record for a subject"
+                        + " whose topic is in a concept set: the set a filter then narrows.")
+                .isA(statementOperator)
+                .semantic(denotations, PublicIds.of(set.uuidFor("Denotation: Statement retrieval")),
+                        conceptSetKind, statementSetKind, unary);
+
+        // ── Three literals beside Boolean literal and Float literal ─────
+        // "One literal per type" (KEC 2026-12-12, row KC3): what the clause editor writes into an
+        // expression, each beneath the kernel's Literal value.
+        set.concept("Integer literal (IkeFoundation)").at(inception)
+                .synonym("Integer literal")
+                .definition("A whole number written in an expression.")
+                .isA(KernelConcept.LITERAL_VALUE);
+        set.concept("Quantity literal (IkeFoundation)").at(inception)
+                .synonym("Quantity literal")
+                .definition("A number written in an expression together with its unit of measure.")
+                .isA(KernelConcept.LITERAL_VALUE);
+        set.concept("Code literal (IkeFoundation)").at(inception)
+                .synonym("Code literal")
+                .definition("A concept written in an expression by its code.")
+                .isA(KernelConcept.LITERAL_VALUE);
 
     }
 }

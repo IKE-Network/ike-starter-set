@@ -282,6 +282,9 @@ class FoundationFidelityIT {
      * Komet rule set; and, for the Rule source pattern, its meaning Rule source, its purpose Rule
      * execution, and its three fields Rule set text, Declared rules and Rules API version.
      * <p>
+     * Komet links (dev-komet-links, IKE-Network/ike-issues#1397) add 3 to {@code ActionModelSet}:
+     * Open component and Open document, the first navigate actions, and Copy link, the first read action.
+     * <p>
      * Removing, sharing, exporting and importing data (IKE-Network/ike-issues#1313) add 10 to
      * {@code ActionModelSet}: Storage action; Remove from knowledge base, Share document, Make
      * document local, Delete document, Export to file and Import from file; and the fields Acted on
@@ -303,8 +306,22 @@ class FoundationFidelityIT {
      * Edit concept set specification.
      * Naming a set (#1445, ruled 2026-12-10) adds 4: Concept set, the parent of the concepts made to
      * name a set; Concept set name; and the actions Add concept set and Add concept set name.
+     * The starter set gap batch (IKE-Network/ike-issues#1468) adds 209, by the set that declares
+     * them: {@code RulesEngineActionSet} 40 and {@code RuleModelSet} 17 (the actions Komet's rules
+     * offer, their inputs, and the rules and rule sets that had no concept); {@code ActionModelSet}
+     * 12 and {@code ZulipSet} 7 (actions for a document, a search and a post, with their inputs);
+     * {@code AsciiDocModelSet} 3 (the Git repository of a document); {@code DecisionMethodSet} 40
+     * (the decision method and the decision record); {@code BenefitRiskSet} 31 and
+     * {@code DeviceRecordSet} 20 (the value tree, the effects table, the device record and the
+     * filed finding as models of their own); {@code DecisionTreeSet} 6 (the graphlet model, US
+     * dollar, quality-adjusted life year and the counted basis); {@code BlockNotationSet} 17 (the
+     * notation of a document's blocks: its roles, kinds and the terms of its two patterns);
+     * {@code ComplexConceptClauseSet} 11 (the clause editor's model); and
+     * {@code ExpressionLanguageSet} 5 (the Presence scale, Statement retrieval, and the integer,
+     * quantity and code literals). The batch also stops restating one concept, Field value field
+     * ({@link #DELIBERATELY_NOT_RESTATED}), which is no addition.
      */
-    private static final long AUTHORED_CONTENT_CONCEPTS = 456 + 70 + 11 + 8 + 23 + 15 + 2 + 12 + 1 + 18 + 64 + 5 + 21 + 2 + 27 + 2 + 1 + 19 + 1 + 46 + 4 + 30 + 2 + 32 + 8 + 10 + 6 + 25 + 2 + 4;   // + the storage actions (#1313); + Not clinical and Text range (decision 9 revised); + Add document block, Delete document block, Block kind and Retraction (#806, #1300); + Nothing, the bottom concept (ClassificationModelSet); + the ANF statement set (64: 63 and Subject of record not applicable of 2026-11-06, #1312, #1339); + DataKindSet (5: the four of InstanceDataSet and Shared module of 2026-11-22) and DocumentVertexSet (21) (#1313); + Add ANF statement and Edit ANF statement (#1312); + ComplexConceptSet (#1312); + Promote to complex concept, Complex concept name, Complex concepts module (#1312); + DocumentSegmentSet (19) and Edit document sentence (1) (#1313); + DecisionTreeSet (46: 44, the Count cost measure of 2026-11-01 and Share of the subject group of 2026-11-06, #1339) (dev-decision-tree-blocks) + CalculatorSet (30) (dev-calculator-blocks); + GuidedWorkflowModelSet (32, #1390) and RuleModelSet (8: the three parents and the Rule source pattern's meaning, purpose and three fields, #1391); + AuthorResponsibilitySet (6, #1399); + ConceptSetSpecificationSet (25, #1445); + Add concept set specification and Edit concept set specification (#1445)
+    private static final long AUTHORED_CONTENT_CONCEPTS = 456 + 70 + 11 + 8 + 23 + 15 + 2 + 12 + 1 + 18 + 64 + 5 + 21 + 2 + 27 + 2 + 1 + 19 + 1 + 46 + 4 + 30 + 2 + 32 + 8 + 10 + 6 + 25 + 2 + 4 + 1 + 1 + 1 + 209;   // + Open component, Copy link and Open document (#1397); + the storage actions (#1313); + Not clinical and Text range (decision 9 revised); + Add document block, Delete document block, Block kind and Retraction (#806, #1300); + Nothing, the bottom concept (ClassificationModelSet); + the ANF statement set (64: 63 and Subject of record not applicable of 2026-11-06, #1312, #1339); + DataKindSet (5: the four of InstanceDataSet and Shared module of 2026-11-22) and DocumentVertexSet (21) (#1313); + Add ANF statement and Edit ANF statement (#1312); + ComplexConceptSet (#1312); + Promote to complex concept, Complex concept name, Complex concepts module (#1312); + DocumentSegmentSet (19) and Edit document sentence (1) (#1313); + DecisionTreeSet (46: 44, the Count cost measure of 2026-11-01 and Share of the subject group of 2026-11-06, #1339) (dev-decision-tree-blocks) + CalculatorSet (30) (dev-calculator-blocks); + GuidedWorkflowModelSet (32, #1390) and RuleModelSet (8: the three parents and the Rule source pattern's meaning, purpose and three fields, #1391); + AuthorResponsibilitySet (6, #1399); + ConceptSetSpecificationSet (25, #1445); + Add concept set specification and Edit concept set specification (#1445)
     /**
      * New patterns {@code ConstraintPatternSet} (4, IKE-Network/ike-issues#880 as
      * refactored by IKE-Network/ike-issues#890 — the never-created Concept Field
@@ -328,8 +345,14 @@ class FoundationFidelityIT {
      * model, requirement, class, element, context, relationship, and conversion records, the class
      * mark, and the FHIR, QDM, QUICK, QI-Core, and US Core dialect patterns); and {@code ElmNodeKindSet} 2
      * (#1116: the Model Class Bridge Pattern and the Model Element Reading Pattern).
+     * The starter set gap batch (IKE-Network/ike-issues#1468) adds 25: {@code DecisionMethodSet} 7,
+     * {@code ActionModelSet} 4, {@code RulesEngineActionSet} 4, {@code BlockNotationSet} 3 (the
+     * notation's dialect, the words a block reads and the rule of a field), {@code BenefitRiskSet}
+     * 2 and {@code DeviceRecordSet} 2 (a pattern for each block that was kept as a decision tree),
+     * and one each in {@code AsciiDocModelSet} (the Git repository pattern), {@code DecisionTreeSet}
+     * (the graphlet model pattern) and {@code ComplexConceptClauseSet} (the clause pattern).
      */
-    private static final long AUTHORED_CONTENT_PATTERNS = 36 + 12 + 1 + 3 + 2 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2 + 1 + 3 + 1 + 1 + 1 + 2;   // + the Data group, File export and File import input patterns (#1313); + the Document block insertion input pattern (#806, #1300); + the Complex concept promotion input pattern (#1312); + the Complex concept pattern (ComplexConceptSet, #1312); + the ANF statement tree input pattern (#1312); + the Document vertex pattern, a template (DocumentVertexSet, #1313); + the ANF statement pattern (AnfStatementSet, #1312); + the Release, Assembly and Export registration patterns (#1304); + the Change transaction pattern (ChangeTrackingModelSet, #1308); + the Inferred equivalence pattern (ClassificationModelSet); + the Document block edit input pattern (#1306); + the Source release and Knowledge base composition patterns (SourceReleaseModelSet, #1304); + the Action definition, Component action input and Version change result patterns (dev-komet-actions); + the AsciiDoc document attributes, block and eight reference patterns, git source and affirmation (#468); + the adopted journal manifest pattern, the block pattern having moved to DocumentStructureSet (#844); the affirmation pattern became the Annotation pattern (#1300); + the Decision tree pattern (DecisionTreeSet, dev-decision-tree-blocks); + the Calculator pattern (CalculatorSet, dev-calculator-blocks); + the Workflow definition pattern and the Step definition pattern (GuidedWorkflowModelSet, #1390); + the Rule source pattern (RuleModelSet, #1391); + the Responsible person pattern (AuthorResponsibilitySet, #1399); + the Concept set specification pattern (ConceptSetSpecificationSet, #1445); + the Concept set specification tree input pattern (#1445)
+    private static final long AUTHORED_CONTENT_PATTERNS = 36 + 12 + 1 + 3 + 2 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2 + 1 + 3 + 1 + 1 + 1 + 2 + 25;   // + the Data group, File export and File import input patterns (#1313); + the Document block insertion input pattern (#806, #1300); + the Complex concept promotion input pattern (#1312); + the Complex concept pattern (ComplexConceptSet, #1312); + the ANF statement tree input pattern (#1312); + the Document vertex pattern, a template (DocumentVertexSet, #1313); + the ANF statement pattern (AnfStatementSet, #1312); + the Release, Assembly and Export registration patterns (#1304); + the Change transaction pattern (ChangeTrackingModelSet, #1308); + the Inferred equivalence pattern (ClassificationModelSet); + the Document block edit input pattern (#1306); + the Source release and Knowledge base composition patterns (SourceReleaseModelSet, #1304); + the Action definition, Component action input and Version change result patterns (dev-komet-actions); + the AsciiDoc document attributes, block and eight reference patterns, git source and affirmation (#468); + the adopted journal manifest pattern, the block pattern having moved to DocumentStructureSet (#844); the affirmation pattern became the Annotation pattern (#1300); + the Decision tree pattern (DecisionTreeSet, dev-decision-tree-blocks); + the Calculator pattern (CalculatorSet, dev-calculator-blocks); + the Workflow definition pattern and the Step definition pattern (GuidedWorkflowModelSet, #1390); + the Rule source pattern (RuleModelSet, #1391); + the Responsible person pattern (AuthorResponsibilitySet, #1399); + the Concept set specification pattern (ConceptSetSpecificationSet, #1445); + the Concept set specification tree input pattern (#1445)
     /**
      * Concepts a catalog import mints, never authored by hand: {@code ElmNodeCatalogSet},
      * generated from HL7's ELM schemas at cqframework/clinical_quality_language v5.3.0 by
@@ -461,7 +484,9 @@ class FoundationFidelityIT {
      * second description of a stamp's fields beside the stamp version pattern the code
      * binds ({@code EntityBinding.Stamp.Version}); and the seven legacy user-preference and
      * user-interface concepts the baseline filed as kinds of {@code User} (or, for the tree
-     * table, as a model concept), once retired in place (IKE-Network/ike-issues#1124).
+     * table, as a model concept), once retired in place (IKE-Network/ike-issues#1124); and
+     * {@code Field value field}, which said the same as {@code Semantic field field} and had no
+     * definition (IKE-Network/ike-issues#1468, row KC1; KEC 2026-12-12).
      * {@link #notRestatedComponentsAreLeftToTheBaseline()} holds that the set adds nothing
      * to them and attaches nothing to them.
      */
@@ -473,7 +498,8 @@ class FoundationFidelityIT {
             UUID.fromString("c8fd4f1b-d842-5245-9a7d-a58dc0ac1c11"),  // Module for user (SOLOR)
             UUID.fromString("abcb0946-20e1-5483-8469-3e8fa0ce20c4"),  // Order for axiom attachments (SOLOR)
             UUID.fromString("5e77558d-97d0-52b6-adf0-d54beb97b3a6"),  // KOMET user list (SOLOR)
-            UUID.fromString("1655edd8-7b73-52c5-98b0-263d1ab3a90b")); // Concept details tree table (SOLOR)
+            UUID.fromString("1655edd8-7b73-52c5-98b0-263d1ab3a90b"),  // Concept details tree table (SOLOR)
+            UUID.fromString("7e4a96fc-0522-4d74-a7d1-ca74be3bc236")); // Field value field
     private static final Set<Long> DELIBERATELY_NOT_RESTATED_BY_NID = new HashSet<>();
 
     /**
@@ -954,7 +980,8 @@ class FoundationFidelityIT {
 
     @Test
     @DisplayName("Part of is a transitive role type: PropertySet(And(Role type, Transitive Feature))"
-            + " — the shape ElkSnomedDataBuilder reads (IKE-Network/ike-issues#950)")
+            + " — the shape ElkSnomedDataBuilder reads (IKE-Network/ike-issues#950) — and is stated"
+            + " beneath Role type, so the stated hierarchy has one root (IKE-Network/ike-issues#1234)")
     void partOfIsATransitiveRoleType() {
         long partOfNid = PrimitiveData.nid(PART_OF_UUID);
         List<DiTreeEntity> trees = latestStatedTrees(partOfNid);
@@ -964,7 +991,11 @@ class FoundationFidelityIT {
         List<EntityVertex> propertySets = childrenWithMeaning(tree, tree.root(), LogicalAxiomSemantic.PROPERTY_SET);
         assertEquals(1, propertySets.size(), "Part of must carry exactly one PropertySet");
         assertTrue(childrenWithMeaning(tree, tree.root(), LogicalAxiomSemantic.NECESSARY_SET).isEmpty(),
-                "Part of is a role type — its definition is property-shaped, not concept-shaped");
+                "Part of is a role type — its definition is property-shaped, not concept-shaped."
+                        + " The reasoner refuses a definition that is both: a necessary set beside the"
+                        + " property set fails the knowledge base's assembly. Role type, its super role,"
+                        + " is its parent in the stated hierarchy the assembly derives"
+                        + " (IKE-Network/ike-issues#1468, row IS1; IKE-Network/ike-issues#1234)");
         List<EntityVertex> ands = childrenWithMeaning(tree, propertySets.getFirst(), LogicalAxiomSemantic.AND);
         assertEquals(1, ands.size(), "expected one And under Part of's PropertySet");
 
@@ -1076,9 +1107,14 @@ class FoundationFidelityIT {
                 new TemporalEntityAggregator(0L, Long.MAX_VALUE)).compute();
         long[] conceptsAfter = {0};
         EntityService.get().forEachConceptEntity(concept -> conceptsAfter[0]++);
-        // A not-restated concept keeps only its baseline versions, which predate the window.
+        // A not-restated concept keeps only its baseline versions. The export takes a concept
+        // that has a version in its window, so one whose baseline versions all predate the
+        // window is left out, and one the baseline wrote inside the window is still taken.
         long notRestatedConcepts = DELIBERATELY_NOT_RESTATED_BY_NID.stream()
-                .filter(nid -> !EntityHandle.get(nid).isPattern()).count();
+                .filter(nid -> !EntityHandle.get(nid).isPattern())
+                .filter(nid -> EntityHandle.get(nid).expectConcept().versions().stream()
+                        .noneMatch(version -> ((dev.ikm.tinkar.entity.EntityVersion) version).stamp().time() >= 0L))
+                .count();
         assertTrue(summary.conceptCount() > 0, "export produced no concepts");
         assertEquals(conceptsAfter[0] - notRestatedConcepts, summary.conceptCount(),
                 "export's concept count must reconcile with the post-replay store, less the"

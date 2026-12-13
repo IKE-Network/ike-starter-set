@@ -15,6 +15,7 @@
  */
 package network.ike.foundation.ike.terms;
 
+import dev.ikm.tinkar.common.id.LongIdSet;
 import dev.ikm.tinkar.common.id.PublicIds;
 import dev.ikm.tinkar.terms.KernelConcept;
 import dev.ikm.tinkar.terms.KernelPattern;
@@ -42,13 +43,18 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -117,6 +123,25 @@ class ExpressionLanguageIT {
     /** Operand kind nid → the layer qualifier its instances' names begin with. */
     private static final Map<Long, String> QUALIFIERS = new HashMap<>();
 
+    // ── Block notation (IKE-Network/ike-issues#1468) ─────────────────────
+    private static long notationNid;
+
+    /** One keyword binding of block notation: the word, its lexical role, and the concept it names. */
+    private record NotationWord(String word, long roleNid, long conceptNid) {
+    }
+
+    /** The rule of one field or part: the kind of value, the parts it may appear beneath, and how often. */
+    private record FieldRule(long kindNid, Set<Long> beneath, int most) {
+    }
+
+    private static final List<NotationWord> NOTATION_WORDS = new ArrayList<>();
+    /** Block style concept nid → nids of the concepts that kind of block reads a word for. */
+    private static final Map<Long, Set<Long>> BLOCK_WORDS = new HashMap<>();
+    /** Field concept nid → its rule. */
+    private static final Map<Long, FieldRule> FIELD_RULES = new HashMap<>();
+    /** Pattern meaning nid → nids of the patterns with that meaning. */
+    private static final Map<Long, List<Long>> PATTERNS_BY_MEANING = new HashMap<>();
+
     @BeforeAll
     static void composeWriteAndRead() throws Exception {
         CachingService.clearAll();
@@ -163,6 +188,8 @@ class ExpressionLanguageIT {
         DIALECTS.put(cqlNid, set.patternRef(ExpressionLanguageSet.CQL_DIALECT_PATTERN_FQN));
         DIALECTS.put(eclNid, set.patternRef(ExpressionLanguageSet.ECL_DIALECT_PATTERN_FQN));
         DIALECTS.put(elNid, set.patternRef(ExpressionLanguageSet.EL_DIALECT_PATTERN_FQN));
+        notationNid = nid(BlockNotationSet.LANGUAGE_FQN);
+        DIALECTS.put(notationNid, set.patternRef(BlockNotationSet.DIALECT_PATTERN_FQN));
         genericAndNid = nid(ExpressionLanguageSet.GENERIC_AND_FQN);
         genericOrNid = nid(ExpressionLanguageSet.GENERIC_OR_FQN);
 
@@ -191,8 +218,35 @@ class ExpressionLanguageIT {
                     .add(semantic.referencedComponentNid());
             Long previousRole = ROLES.computeIfAbsent(language, ignored -> new HashMap<>())
                     .put(keyword, role);
+            if (language == notationNid) {
+                // A word of block notation has its role by the kind of block: input heads an
+                // outline line of a calculator and is a qualifier in a decision tree.
+                NOTATION_WORDS.add(new NotationWord(keyword, role, semantic.referencedComponentNid()));
+                return;
+            }
             assertTrue(previousRole == null || previousRole == role,
                     "Keyword '" + keyword + "' bound with two lexical roles in " + fqn(language));
+        });
+        EntityService.get().forEachSemanticOfPattern(
+                set.patternRef(BlockNotationSet.WORDS_PATTERN_FQN).nid(), semantic -> {
+                    Set<Long> read = new HashSet<>();
+                    ((LongIdSet) latestFields(semantic.nid()).get(0)).forEach(read::add);
+                    BLOCK_WORDS.put(semantic.referencedComponentNid(), read);
+                });
+        EntityService.get().forEachSemanticOfPattern(
+                set.patternRef(BlockNotationSet.RULE_PATTERN_FQN).nid(), semantic -> {
+                    ImmutableList<Object> fields = latestFields(semantic.nid());
+                    Set<Long> beneath = new HashSet<>();
+                    ((LongIdSet) fields.get(1)).forEach(beneath::add);
+                    FIELD_RULES.put(semantic.referencedComponentNid(),
+                            new FieldRule(nidOf(fields.get(0)), beneath, (Integer) fields.get(2)));
+                });
+        EntityService.get().forEachPatternEntity(pattern -> {
+            Latest<PatternEntityVersion> latest = calculator.latest(pattern.nid());
+            if (latest.isPresent()) {
+                PATTERNS_BY_MEANING.computeIfAbsent(latest.get().semanticMeaningNid(), ignored -> new ArrayList<>())
+                        .add(pattern.nid());
+            }
         });
         Set<Long> generics = Set.of(genericAndNid, genericOrNid);
         EntityService.get().forEachConceptEntity(concept -> {
@@ -408,6 +462,9 @@ class ExpressionLanguageIT {
         long bindings = 0;
         long unitOfTime = nid("Unit of time (IkeFoundation)");
         for (Map.Entry<Long, Map<String, List<Long>>> logic : KEYWORDS.entrySet()) {
+            if (logic.getKey() == notationNid) {
+                continue;   // block notation's five roles: blockNotationWordsNameWhatTheirRoleSays
+            }
             for (Map.Entry<String, List<Long>> keyword : logic.getValue().entrySet()) {
                 long role = ROLES.get(logic.getKey()).get(keyword.getKey());
                 for (long named : keyword.getValue()) {
@@ -438,6 +495,9 @@ class ExpressionLanguageIT {
     @DisplayName("One keyword names two constructs in one logic only when their operand kinds differ")
     void overloadsAreDistinguishedByKind() {
         for (Map.Entry<Long, Map<String, List<Long>>> logic : KEYWORDS.entrySet()) {
+            if (logic.getKey() == notationNid) {
+                continue;   // block notation tells two concepts apart by the kind of block: oneWordOneConceptInABlock
+            }
             for (Map.Entry<String, List<Long>> keyword : logic.getValue().entrySet()) {
                 List<Long> named = keyword.getValue();
                 if (named.size() < 2) {
@@ -485,11 +545,17 @@ class ExpressionLanguageIT {
                         "+HISTORY", "+HISTORY-MIN", "+HISTORY-MOD", "+HISTORY-MAX",
                         "{{ M }}", "^ [ ]",
                         "*", "<!", "<<!", ">!", ">>!", "!!>", "!!<", "^R",
-                        "{{ C active }}", "{{ C moduleId }}", "{{ C effectiveTime }}"),
+                        "{{ C active }}", "{{ C moduleId }}", "{{ C effectiveTime }}", "{{ C pathId }}"),
                 KEYWORDS.get(eclNid).keySet(), "ECL roster");
         assertEquals(Set.of("AND"), KEYWORDS.get(elNid).keySet(),
                 "EL++ has no surface syntax; its one keyword is the set's own rendering of its conjunction");
-        assertEquals(3, KEYWORDS.size(), "CQL, ECL, and EL++ are the only logics with bindings");
+        Set<String> notationRoster = new TreeSet<>();
+        for (BlockNotationSet.Block block : BlockNotationSet.BLOCKS) {
+            notationRoster.add(block.style());
+            block.words().forEach(word -> notationRoster.add(word.word()));
+        }
+        assertEquals(notationRoster, new TreeSet<>(KEYWORDS.get(notationNid).keySet()), "Block notation roster");
+        assertEquals(4, KEYWORDS.size(), "CQL, ECL, EL++ and block notation are the only logics with bindings");
     }
 
     @Test
@@ -1084,7 +1150,7 @@ class ExpressionLanguageIT {
     }
 
     @Test
-    @DisplayName("Every meaning a vertex of a concept set specification may have is a bound ECL construct that yields a concept set, or one of the tree's own parts, which ECL does not spell")
+    @DisplayName("Every meaning a vertex of a concept set specification may have is a construct with a spelling in ECL's form that yields a concept set, or the tree's own part, which no logic spells")
     void everyConceptSetSpecificationVertexMeaningIsBoundOrOwn() {
         long conceptSetKind = nid("Concept set kind (IkeFoundation)");
         // Set AND, Set OR and Set difference are typed on sets of any kind: over concept
@@ -1114,7 +1180,8 @@ class ExpressionLanguageIT {
                         + ConceptSetSpecificationSet.OWN_VERTEX_MEANINGS.size(), all.size(),
                 "The vertex meanings are the bound constructs and the tree's own parts, and nothing else");
 
-        // The path filter is ours: typed like the three filters ECL has, and spelled by no logic.
+        // The path filter is ours: typed like the three filters ECL has, and spelled in their form
+        // (IKE-Network/ike-issues#1468, row EX6).
         long pathFilter = nid("Concept path filter (IkeFoundation)");
         long[] path = DENOTATIONS.get(pathFilter);
         assertNotNull(path, "Untyped Concept path filter");
@@ -1281,5 +1348,197 @@ class ExpressionLanguageIT {
             assertEquals(bounds.get(cqlNot(a)), presenceNot(bounds.get(a)), "not(" + a + ")");
         }
         assertEquals(9, rows, "The obligation is nine rows per binary connective");
+    }
+    // ── Block notation (IKE-Network/ike-issues#1468, rows BN1 to BN9) ────
+
+    @Test
+    @DisplayName("A word of block notation names what its role says: a block style names the meaning of one pattern, and any other word names a concept some kind of block reads")
+    void blockNotationWordsNameWhatTheirRoleSays() {
+        long style = nid(BlockNotationSet.Role.STYLE.fqn());
+        Set<Long> lineRoles = Set.of(nid(BlockNotationSet.Role.FIELD.fqn()), nid(BlockNotationSet.Role.OUTLINE.fqn()),
+                nid(BlockNotationSet.Role.JOINING.fqn()), nid(BlockNotationSet.Role.QUALIFIER.fqn()));
+        Set<Long> read = new HashSet<>();
+        BLOCK_WORDS.values().forEach(read::addAll);
+        Set<Long> styled = new HashSet<>();
+        for (NotationWord word : NOTATION_WORDS) {
+            String where = "'" + word.word() + "' on " + fqn(word.conceptNid());
+            if (word.roleNid() == style) {
+                List<Long> patterns = PATTERNS_BY_MEANING.get(word.conceptNid());
+                assertNotNull(patterns, where + " is a block style, and its concept is the meaning of no pattern");
+                assertEquals(1, patterns.size(), where + " is a block style, and its concept is the meaning of more than one pattern");
+                assertNotNull(BLOCK_WORDS.get(word.conceptNid()), where + " is a block style with no words");
+                styled.add(word.conceptNid());
+            } else {
+                assertTrue(lineRoles.contains(word.roleNid()), where + " has a role that is not block notation's: " + fqn(word.roleNid()));
+                assertTrue(read.contains(word.conceptNid()), where + " is read by no kind of block");
+            }
+        }
+        assertEquals(BLOCK_WORDS.keySet(), styled, "Every kind of block that has words has a block style");
+        assertEquals(BlockNotationSet.BLOCKS.size(), styled.size(), "The kinds of block that have a pattern");
+    }
+
+    @Test
+    @DisplayName("Within one kind of block no word names two concepts, and every concept a block reads has a word")
+    void oneWordOneConceptInABlock() {
+        Map<Long, List<NotationWord>> wordsOf = new HashMap<>();
+        for (NotationWord word : NOTATION_WORDS) {
+            wordsOf.computeIfAbsent(word.conceptNid(), ignored -> new ArrayList<>()).add(word);
+        }
+        long style = nid(BlockNotationSet.Role.STYLE.fqn());
+        for (Map.Entry<Long, Set<Long>> block : BLOCK_WORDS.entrySet()) {
+            Map<String, Long> named = new HashMap<>();
+            for (long concept : block.getValue()) {
+                List<NotationWord> words = wordsOf.get(concept);
+                assertNotNull(words, fqn(concept) + " is read in " + fqn(block.getKey()) + " and has no word");
+                for (NotationWord word : words) {
+                    if (word.roleNid() == style) {
+                        continue;   // the style heads the block; it is not a word of a line
+                    }
+                    Long earlier = named.put(word.word(), concept);
+                    assertTrue(earlier == null || earlier == concept, "'" + word.word() + "' names both " + fqn(concept)
+                            + " and " + (earlier == null ? "" : fqn(earlier)) + " in " + fqn(block.getKey()));
+                }
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("ANF has a rule for each of its thirty-seven parts: an operand kind, parts that have rules themselves, and at most once or any number")
+    void anfFieldRulesAreWellFormed() {
+        assertEquals(37, FIELD_RULES.size(), "the parts of an ANF statement that have a rule");
+        long roots = 0;
+        for (Map.Entry<Long, FieldRule> rule : FIELD_RULES.entrySet()) {
+            String where = "the rule of " + fqn(rule.getKey());
+            long kind = rule.getValue().kindNid();
+            assertTrue(KINDS.contains(kind) || latestIsAParents(kind).contains(operandKindRootNid),
+                    where + " names " + fqn(kind) + ", not an operand kind");
+            for (long parent : rule.getValue().beneath()) {
+                assertNotNull(FIELD_RULES.get(parent), where + " is beneath " + fqn(parent) + ", which has no rule");
+            }
+            assertTrue(rule.getValue().most() == 0 || rule.getValue().most() == 1, where + " says at most " + rule.getValue().most());
+            if (rule.getValue().beneath().isEmpty()) {
+                roots++;
+            }
+        }
+        assertEquals(1, roots, "one part is beneath no other: the statement");
+        assertTrue(FIELD_RULES.get(nid("ANF statement (IkeFoundation)")).beneath().isEmpty());
+    }
+
+    @Test
+    @DisplayName("The notation file the module ships is the notation the set declares")
+    void committedNotationFileMatchesTheSet() throws Exception {
+        String generated = notationFile();
+        Path written = Path.of("target", "block-notation", BLOCK_NOTATION_FILE);
+        Files.createDirectories(written.getParent());
+        Files.writeString(written, generated, StandardCharsets.UTF_8);
+        String committedAt = "src/main/resources/network/ike/foundation/ike/terms/" + BLOCK_NOTATION_FILE;
+        String committed;
+        try (java.io.InputStream in = IkeSource.class.getResourceAsStream(BLOCK_NOTATION_FILE)) {
+            assertNotNull(in, "nothing commits the notation file; regenerate by copying " + written + " to " + committedAt);
+            committed = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        assertEquals(generated, committed, "the committed notation file has drifted from the set; regenerate by copying "
+                + written + " to " + committedAt);
+    }
+
+    private static final String BLOCK_NOTATION_FILE = "block-notation.json";
+
+    /**
+     * The notation as one file, for programs that open no knowledge base (row BN8): every block
+     * style with the pattern whose meaning it names, every word with its concept and its lexical
+     * role, and every field with the kind of value it takes and how many times it may appear.
+     * Read from the written store, in a fixed order, so the file changes only when the notation does.
+     */
+    private static String notationFile() {
+        long style = nid(BlockNotationSet.Role.STYLE.fqn());
+        Map<Long, List<NotationWord>> wordsOf = new HashMap<>();
+        Map<String, NotationWord> styles = new TreeMap<>();
+        for (NotationWord word : NOTATION_WORDS) {
+            if (word.roleNid() == style) {
+                styles.put(word.word(), word);
+            } else {
+                wordsOf.computeIfAbsent(word.conceptNid(), ignored -> new ArrayList<>()).add(word);
+            }
+        }
+        StringBuilder json = new StringBuilder();
+        json.append("{\n");
+        json.append("  \"notation\": ").append(quoted(withoutTag(fqn(notationNid)))).append(",\n");
+        json.append("  \"notationId\": ").append(quoted(uuid(notationNid))).append(",\n");
+        json.append("  \"styles\": [\n");
+        int styleIndex = 0;
+        for (NotationWord block : styles.values()) {
+            long pattern = PATTERNS_BY_MEANING.get(block.conceptNid()).get(0);
+            json.append("    {\n");
+            json.append("      \"style\": ").append(quoted(block.word())).append(",\n");
+            json.append("      \"meaning\": ").append(quoted(withoutTag(fqn(block.conceptNid())))).append(",\n");
+            json.append("      \"meaningId\": ").append(quoted(uuid(block.conceptNid()))).append(",\n");
+            json.append("      \"pattern\": ").append(quoted(withoutTag(PrimitiveData.text(pattern)))).append(",\n");
+            json.append("      \"patternId\": ").append(quoted(uuid(pattern))).append(",\n");
+            json.append("      \"words\": [\n");
+            List<NotationWord> words = new ArrayList<>();
+            for (long concept : BLOCK_WORDS.get(block.conceptNid())) {
+                words.addAll(wordsOf.getOrDefault(concept, List.of()));
+            }
+            words.sort(Comparator.comparing(NotationWord::word));
+            for (int i = 0; i < words.size(); i++) {
+                NotationWord word = words.get(i);
+                json.append("        {\"word\": ").append(quoted(word.word()))
+                        .append(", \"role\": ").append(quoted(withoutTag(fqn(word.roleNid()))))
+                        .append(", \"preferred\": ").append(preferredInNotation(word))
+                        .append(", \"concept\": ").append(quoted(withoutTag(fqn(word.conceptNid()))))
+                        .append(", \"conceptId\": ").append(quoted(uuid(word.conceptNid())));
+                FieldRule rule = FIELD_RULES.get(word.conceptNid());
+                if (rule != null) {
+                    List<String> beneath = new ArrayList<>();
+                    rule.beneath().forEach(parent -> beneath.add(quoted(withoutTag(fqn(parent)))));
+                    beneath.sort(null);
+                    json.append(", \"valueKind\": ").append(quoted(withoutTag(fqn(rule.kindNid()))))
+                            .append(", \"beneath\": [").append(String.join(", ", beneath)).append("]")
+                            .append(", \"most\": ").append(rule.most());
+                }
+                json.append(i + 1 < words.size() ? "},\n" : "}\n");
+            }
+            json.append("      ]\n");
+            json.append(++styleIndex < styles.size() ? "    },\n" : "    }\n");
+        }
+        json.append("  ],\n");
+        json.append("  \"parts\": [\n");
+        Map<String, Long> parts = new TreeMap<>();
+        FIELD_RULES.keySet().forEach(part -> parts.put(withoutTag(fqn(part)), part));
+        int partIndex = 0;
+        for (Map.Entry<String, Long> part : parts.entrySet()) {
+            FieldRule rule = FIELD_RULES.get(part.getValue());
+            List<String> beneath = new ArrayList<>();
+            rule.beneath().forEach(parent -> beneath.add(quoted(withoutTag(fqn(parent)))));
+            beneath.sort(null);
+            json.append("    {\"part\": ").append(quoted(part.getKey()))
+                    .append(", \"partId\": ").append(quoted(uuid(part.getValue())))
+                    .append(", \"valueKind\": ").append(quoted(withoutTag(fqn(rule.kindNid()))))
+                    .append(", \"beneath\": [").append(String.join(", ", beneath)).append("]")
+                    .append(", \"most\": ").append(rule.most())
+                    .append(++partIndex < parts.size() ? "},\n" : "}\n");
+        }
+        json.append("  ]\n");
+        json.append("}\n");
+        return json.toString();
+    }
+
+    private static boolean preferredInNotation(NotationWord word) {
+        PatternFacade dialect = DIALECTS.get(notationNid);
+        for (Name name : regularNamesOf(word.conceptNid())) {
+            if (name.text().equals(word.word())
+                    && acceptabilitiesOf(name.descriptionNid(), dialect).contains(KernelConcept.PREFERRED.nid())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String uuid(long nid) {
+        return PrimitiveData.publicId(nid).asUuidArray()[0].toString();
+    }
+
+    private static String quoted(String text) {
+        return '"' + text.replace("\\", "\\\\").replace("\"", "\\\"") + '"';
     }
 }

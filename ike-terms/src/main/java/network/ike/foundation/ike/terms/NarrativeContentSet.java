@@ -417,7 +417,7 @@ final class NarrativeContentSet {
                         that hold every version of a component rather than a single reference, and
                         k:StringField[] (parent of k:PublicIDField[]) for text-valued fields.
                         k:FieldDefinitionField[] and k:FieldDefinitionsSet[] name one field definition and the
-                        whole set of a pattern's field definitions, respectively, while k:FieldValueField[]
+                        whole set of a pattern's field definitions, respectively, while k:SemanticFieldField[]
                         names the field kind for an actual field *value* inside a semantic instance — the
                         same definition-versus-instance distinction that separates a pattern's own field
                         declarations from the values a semantic of it actually carries.""");

@@ -316,6 +316,12 @@ final class Section41 {
         // role transitive (ElkSnomedDataBuilder reads exactly this shape). Part→whole is
         // the one canonical direction — EL++ has no inverse roles, so has-part is never
         // minted. Registered in DELIBERATELY_PROPERTY_SHAPED.
+        // Role type, the super role the PropertySet names, is Part of's parent in the stated
+        // hierarchy: the knowledge base's assembly derives a role concept's stated parents from
+        // its super roles, so the hierarchy has one root (IKE-Network/ike-issues#1468, row IS1,
+        // which addresses #1234; KEC 2026-12-12: "Give Part of a parent"). Do not state the
+        // parent in a NecessarySet as well: the reasoner refuses a definition that is both a
+        // class's and a role's ("Expect class Concept was class RoleType").
         set.concept("Part of (SOLOR)", PublicIds.of(UUID.fromString("b4c3f6f9-6937-30fd-8412-d0c77f8a7f73"))).at(inception)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("e113e1e1-beca-4094-9681-5d9be32b1808")), KernelConcept.ENGLISH_LANGUAGE, "Part of (SOLOR)", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("3f8ead82-e795-46d1-b2c5-861006540a85")), KernelConcept.ENGLISH_LANGUAGE, "Part of", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
@@ -331,7 +337,7 @@ final class Section41 {
         set.concept("Definition root (SOLOR)", PublicIds.of(UUID.fromString("e7271c01-6ed4-5240-963f-34d1f24153b0"))).at(inception)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("47b18a9f-2225-42e2-903e-b404ddb7da6f")), KernelConcept.ENGLISH_LANGUAGE, "Definition root (SOLOR)", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("95958dcb-81d2-42b5-98a0-3bf06192f41a")), KernelConcept.ENGLISH_LANGUAGE, "Definition root", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
-                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("9531fd02-7674-45f5-b682-ca2a3a51f5f4")), KernelConcept.ENGLISH_LANGUAGE, "Definition root", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
+                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("9531fd02-7674-45f5-b682-ca2a3a51f5f4")), KernelConcept.ENGLISH_LANGUAGE, "The vertex at the root of a definition's tree: every set of axioms in the definition is beneath it.", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.IDENTIFIER_PATTERN, PublicIds.of(UUID.fromString("9762a4d9-a9ce-45a7-bd8e-dc6a7cb2be3f")), EntityProxy.Concept.make("Universally Unique Identifier (SOLOR)", PublicIds.of("845274b5-9644-3799-94c6-e0ea37e7d1a4")), "e7271c01-6ed4-5240-963f-34d1f24153b0")
                 .statedAxioms(PublicIds.of(UUID.fromString("47a048e5-d731-5961-a989-4f4088fa5ef2")), leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(set.conceptRef("Logical expression vertex (IkeFoundation)")))))
                 .semantic(KernelPattern.TINKAR_BASE_MODEL_COMPONENT_PATTERN, PublicIds.of(UUID.fromString("39200da6-8767-4f88-bc9b-5f4ae9cf8db4")))
@@ -428,7 +434,7 @@ final class Section41 {
         set.concept("Logical expression semantic (SOLOR)", PublicIds.of(UUID.fromString("d19306b1-4744-5028-a715-17ca4a4d657f"))).at(inception)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("e2a5e8ea-ec82-4236-89a9-cff292fc1225")), KernelConcept.ENGLISH_LANGUAGE, "Logical expression semantic (SOLOR)", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("63a7785c-9270-4028-855a-0faaa7c58324")), KernelConcept.ENGLISH_LANGUAGE, "Logical expression semantic", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
-                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("0f0262b2-61cd-4797-8316-6553201af838")), KernelConcept.ENGLISH_LANGUAGE, "Logical expression semantic", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
+                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("0f0262b2-61cd-4797-8316-6553201af838")), KernelConcept.ENGLISH_LANGUAGE, "The semantic type whose value is a logical expression: a definition, as a tree of axioms.", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.IDENTIFIER_PATTERN, PublicIds.of(UUID.fromString("5e781d0c-5e94-4810-aa6c-eae8290a4b87")), EntityProxy.Concept.make("Universally Unique Identifier (SOLOR)", PublicIds.of("845274b5-9644-3799-94c6-e0ea37e7d1a4")), "d19306b1-4744-5028-a715-17ca4a4d657f")
                 .statedAxioms(PublicIds.of(UUID.fromString("989a7a4b-fea8-5a0d-8b7f-62d49317aef2")), leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(EntityProxy.Concept.make("Semantic type (SOLOR)", PublicIds.of("3daac6c4-78c5-5271-9c63-6e28f80e0c52"))))))
                 .semantic(KernelPattern.TINKAR_BASE_MODEL_COMPONENT_PATTERN, PublicIds.of(UUID.fromString("83b4fd7e-bae8-4f09-bffd-90f7c8752edf")))
@@ -440,7 +446,7 @@ final class Section41 {
         set.concept("Component semantic (SOLOR)", PublicIds.of(UUID.fromString("127e7274-0b88-5519-a9db-85d4b9ce6a4a"))).at(inception)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("69512191-8bae-4d04-96ce-342d7507de03")), KernelConcept.ENGLISH_LANGUAGE, "Component semantic (SOLOR)", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("a4356a8f-1507-4732-8fde-119140ccdca2")), KernelConcept.ENGLISH_LANGUAGE, "Component Semantic", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
-                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("1d057ec5-29cb-4d4f-84e4-a25582bea512")), KernelConcept.ENGLISH_LANGUAGE, "Component semantic", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
+                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("1d057ec5-29cb-4d4f-84e4-a25582bea512")), KernelConcept.ENGLISH_LANGUAGE, "The semantic type whose value is a reference to one component.", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.IDENTIFIER_PATTERN, PublicIds.of(UUID.fromString("d7f5ee7c-29c8-479c-b6bc-59221e9eab95")), EntityProxy.Concept.make("Universally Unique Identifier (SOLOR)", PublicIds.of("845274b5-9644-3799-94c6-e0ea37e7d1a4")), "127e7274-0b88-5519-a9db-85d4b9ce6a4a")
                 .statedAxioms(PublicIds.of(UUID.fromString("94b7696e-01d7-5f28-a1f4-7340daea487d")), leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(EntityProxy.Concept.make("Semantic type (SOLOR)", PublicIds.of("3daac6c4-78c5-5271-9c63-6e28f80e0c52"))))))
                 .semantic(KernelPattern.TINKAR_BASE_MODEL_COMPONENT_PATTERN, PublicIds.of(UUID.fromString("33b0ff7c-b355-4035-a320-c8cfcb7116ee")))
@@ -500,7 +506,7 @@ final class Section41 {
         set.concept("Float substitution (SOLOR)", PublicIds.of(UUID.fromString("cf18fe25-bd21-586e-9da4-da6cb335fd12"))).at(inception)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("ebf281e6-c131-4c42-9f40-b060a1ca3f82")), KernelConcept.ENGLISH_LANGUAGE, "Float substitution (SOLOR)", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("a7c34ee5-ce24-49c1-b0fe-31c2334603b7")), KernelConcept.ENGLISH_LANGUAGE, "Float substitution", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
-                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("6a7aebf2-4c73-4fd3-bfb9-c6bacf596628")), KernelConcept.ENGLISH_LANGUAGE, "Float substitution", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
+                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("6a7aebf2-4c73-4fd3-bfb9-c6bacf596628")), KernelConcept.ENGLISH_LANGUAGE, "Replacing a placeholder in a field with a decimal number.", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.DEFINITION_DESCRIPTION_TYPE)
                 .semantic(KernelPattern.IDENTIFIER_PATTERN, PublicIds.of(UUID.fromString("e5049540-7099-4c5b-8899-997ce8d691fa")), EntityProxy.Concept.make("Universally Unique Identifier (SOLOR)", PublicIds.of("845274b5-9644-3799-94c6-e0ea37e7d1a4")), "cf18fe25-bd21-586e-9da4-da6cb335fd12")
                 .statedAxioms(PublicIds.of(UUID.fromString("4fcb8491-9a09-580b-8e57-86841657b067")), leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(EntityProxy.Concept.make("Field substitution (SOLOR)", PublicIds.of("8fdce1aa-ca82-5abc-8cfa-230c14688abc"))))))
                 .semantic(KernelPattern.TINKAR_BASE_MODEL_COMPONENT_PATTERN, PublicIds.of(UUID.fromString("a27d8540-179f-4cc1-a58c-95b5cb8ef167")))

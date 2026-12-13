@@ -42,6 +42,11 @@ import dev.ikm.tinkar.terms.KernelConcept;
  * or removed: the status of the version says that. KEC accepted these parts on 2026-11-17
  * (IKE-Network/ike-issues#1391).
  *
+ * <p><b>Komet's own rules.</b> The thirteen rules the rules engine compiles from code are
+ * concepts here, with the four rule sets they are written in (IKE-Network/ike-issues#1468, row
+ * AC6). The rules of the guided workflow are in {@link GuidedWorkflowModelSet}, and those of
+ * Komet's Claude plugin in {@link ZulipSet}.
+ *
  * <p><b>The fully qualified names are frozen</b> once a checkpoint carries them: every concept
  * takes the set's derived identity, {@code T5(d890e06f…, "<name> (IkeFoundation)")}.
  */
@@ -113,6 +118,87 @@ final class RuleModelSet {
                 .definition("The text of the rule set it references: the text as it was written, the"
                         + " rules the text declares, and the version of Komet's rules API it was"
                         + " written for.");
+
+        kometRules(set, inception);
+    }
+
+    /**
+     * Komet's own rules and rule sets (IKE-Network/ike-issues#1468, row AC6): the thirteen rules the
+     * rules engine compiles from code, and the four sets they are written in. A rule is named by
+     * the sentence of what it offers, and a rule set by what its rules are for, with the name
+     * Komet shows as its regular name. KEC accepted the names on 2026-12-12 ("Sentences, as
+     * drafted"). The name of a rule is how Komet finds its concept, so the label of each rule in
+     * code is this name.
+     */
+    private static void kometRules(KnowledgeSet set, ActiveStamp inception) {
+        ruleSet(set, inception, "Rules for a component in focus", "Component focus rules",
+                "A rule set that says what Komet offers for the component in focus: to inactivate an"
+                        + " active component, to activate an inactive one, and, for a concept, to add it"
+                        + " to a base model or take it out of one.");
+        rule(set, inception, "An active component can be inactivated",
+                "A Komet rule that offers Inactivate component when the component in focus is active.");
+        rule(set, inception, "An inactive component can be activated",
+                "A Komet rule that offers Activate component when the component in focus is inactive.");
+        rule(set, inception, "A concept can join or leave a base model",
+                "A Komet rule that offers, for the concept in focus and for each of the two base"
+                        + " models, to add the concept when it is not a member and to remove it when it"
+                        + " is.");
+        ruleSet(set, inception, "Rules for an axiom in focus", "Axiom focus rules",
+                "A rule set that says what Komet offers at the axiom of a definition in focus: to"
+                        + " remove it, to add sets at the definition root, to add members to a set or a"
+                        + " role group, and to change a role, an interval role or a feature.");
+        rule(set, inception, "An axiom other than the definition root can be removed",
+                "A Komet rule that offers Remove axiom on every axiom of a definition but its root.");
+        rule(set, inception, "Sets are added at the definition root",
+                "A Komet rule that offers, at the root of a definition, to add a sufficient set, a"
+                        + " property set, a data property set and an interval property set, and a"
+                        + " necessary set when the definition has none.");
+        rule(set, inception, "A necessary or sufficient set can change kind and gain members",
+                "A Komet rule that offers, on a necessary or a sufficient set, to change it to the"
+                        + " other kind and to add an is-a, a role, an interval role, a role group or a"
+                        + " feature.");
+        rule(set, inception, "An is-a can be replaced",
+                "A Komet rule that offers Change is-a on an is-a of a definition.");
+        rule(set, inception, "A role group can gain roles",
+                "A Komet rule that offers, on a role group, to add a role, an interval role or a"
+                        + " feature.");
+        rule(set, inception, "A role's type and restriction can be changed",
+                "A Komet rule that offers Change role type and Change role restriction on a role that"
+                        + " is not a role group.");
+        rule(set, inception, "An interval role's type, unit and bounds can be changed",
+                "A Komet rule that offers, on an interval role, to change its type and its unit of"
+                        + " measure, to set each bound, and to open or close each bound.");
+        rule(set, inception, "A feature's type, comparison and value can be changed",
+                "A Komet rule that offers, on a feature, to change its type and its comparison and to"
+                        + " set its value.");
+        ruleSet(set, inception, "Rules for making a new concept", "New concept rules",
+                "A rule set that says what Komet offers when a new concept is asked for with a name: to"
+                        + " make the concept from the text.");
+        rule(set, inception, "Text can be made into a new concept",
+                "A Komet rule that offers New concept from text when a new concept is asked for with a"
+                        + " name.");
+        ruleSet(set, inception, "Rules for making a new pattern", "New pattern rules",
+                "A rule set that says what Komet offers when a new pattern is asked for with a name: to"
+                        + " make the pattern from the text.");
+        rule(set, inception, "Text can be made into a new pattern",
+                "A Komet rule that offers New pattern from text when a new pattern is asked for with a"
+                        + " name.");
+    }
+
+    /** A rule set: a concept beneath Komet rule set, with the name Komet shows as its regular name. */
+    static void ruleSet(KnowledgeSet set, ActiveStamp stamp, String name, String shownAs, String definition) {
+        set.concept(fqn(name)).at(stamp)
+                .synonym(shownAs)
+                .definition(definition)
+                .isA(set.conceptRef(fqn("Komet rule set")));
+    }
+
+    /** A rule: a concept beneath Komet rule, named by the sentence of what it offers. */
+    static void rule(KnowledgeSet set, ActiveStamp stamp, String name, String definition) {
+        set.concept(fqn(name)).at(stamp)
+                .synonym(name)
+                .definition(definition)
+                .isA(set.conceptRef(fqn("Komet rule")));
     }
 
     static String fqn(String name) {

@@ -73,15 +73,16 @@ final class ConceptSetSpecificationSet {
     static final String CONCEPT_SET_SPECIFICATION_PATTERN = fqn("Concept set specification pattern");
 
     /**
-     * The tree's own parts that a vertex may mean: the root and the one filter ECL cannot write.
-     * The kernel's Concept reference is the third, and has no name in this set.
+     * The tree's own part that a vertex may mean: the root. The kernel's Concept reference is
+     * the second, and has no name in this set.
      */
     static final List<String> OWN_VERTEX_MEANINGS = List.of(
-            fqn("Concept set specification root"),
-            fqn("Concept path filter"));
+            fqn("Concept set specification root"));
 
     /**
-     * The ECL constructs a vertex may mean, each bound to the spelling ECL gives it. Member
+     * The constructs a vertex may mean, each bound to a spelling in ECL's form. ECL gives every
+     * spelling but one: Concept path filter is spelled {@code {{ C pathId }}}, which is ours, in
+     * the form ECL gives its three concept filters (IKE-Network/ike-issues#1468, row EX6). Member
      * field constraint and Member field projection are bound too and are not here: the tree
      * does not have them yet.
      */
@@ -109,7 +110,8 @@ final class ConceptSetSpecificationSet {
             fqn("Concept set history extension"),
             fqn("Concept status filter"),
             fqn("Concept module filter"),
-            fqn("Concept time filter"));
+            fqn("Concept time filter"),
+            fqn("Concept path filter"));
 
     /**
      * Every concept of this set a vertex of the tree may mean: the bound constructs and the
@@ -345,15 +347,18 @@ final class ConceptSetSpecificationSet {
                 .semantic(denotations, PublicIds.of(set.uuidFor("Denotation: Concept time filter")),
                         conceptSetKind, conceptSetKind, unary),
                 set, "{{ C effectiveTime }}", true, "Concept time filter");
-        operator(set, inception, "Concept path filter",
+        // ECL has no paths. The spelling is ours, in the form of ECL's three concept filters
+        // (IKE-Network/ike-issues#1468, row EX6; KEC 2026-12-12).
+        ExpressionLanguageSet.eclOperator(operator(set, inception, "Concept path filter",
                 "A taxonomy operator that keeps the members of a concept set whose version is on one"
                         + " of a given concept set of paths." + byTheView
                         + " The view sees its own path and every path that one inherits from, so"
-                        + " a path filter narrows to some of those. ECL has no paths, so no ECL"
-                        + " spelling is bound: where a specification with this filter is written"
-                        + " as text, the text is not standard ECL.")
+                        + " a path filter narrows to some of those. ECL has no paths: the spelling"
+                        + " \"{{ C pathId }}\" is ours, in the form ECL gives its concept filters, and"
+                        + " a specification written as text with this filter is not standard ECL.")
                 .semantic(denotations, PublicIds.of(set.uuidFor("Denotation: Concept path filter")),
-                        conceptSetKind, conceptSetKind, unary);
+                        conceptSetKind, conceptSetKind, unary),
+                set, "{{ C pathId }}", true, "Concept path filter");
     }
 
     static String fqn(String name) {

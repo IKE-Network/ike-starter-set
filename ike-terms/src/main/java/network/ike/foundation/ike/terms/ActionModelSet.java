@@ -31,7 +31,12 @@ import dev.ikm.tinkar.terms.KernelConcept;
  * action does: read, change, check, navigate. A kind of action is a concept beneath one of them,
  * defined for the clinicians and knowledge architects who use it. Activate and inactivate are
  * the first, as the smallest family the rules engine offers; editing a document block is the
- * first action with an input beyond its subject. The storage actions act on whole groups of data:
+ * first action with an input beyond its subject. {@code Open component} is the first navigate
+ * action: the assistant opens a window with it, and a request from outside Komet, such as a link
+ * (ike-lab-documents topic {@code dev-komet-links}), may ask for a navigate action and for no other.
+ * {@code Open document} is the second: it opens a stored document at a block. {@code Copy link} is
+ * the first read action: it makes such a link, and a link cannot ask for it.
+ * The storage actions act on whole groups of data:
  * they remove documents saved in files, share documents, make shared ones local, delete them, and
  * import data from a file; exporting such a group is the first read action with a file
  * (IKE-Network/ike-issues#1313).
@@ -119,8 +124,9 @@ final class ActionModelSet {
                         + " fully qualified name and the regular name of the concept that names the"
                         + " set; for a set that is there already, as a further regular name.");
         concept(set, inception, "Block kind", "Action model",
-                "The kind of block a run adds to a document: a document paragraph or a document"
-                        + " listing, named by the Document structure concept for it.");
+                "The kind of block a run adds to a document: a paragraph, a listing, a literal, an"
+                        + " admonition, an image, a structured open block or an include line, named by the"
+                        + " Document structure concept for it.");
         concept(set, inception, "Acted on together", "Action model",
                 "The other groups of data a run acts on in the same step as its subject. When a person"
                         + " removes a folder of documents, the subject is one document in the folder and"
@@ -135,6 +141,28 @@ final class ActionModelSet {
                 "Whether a run that brings data in removes the copy this knowledge base already has"
                         + " before it reads the file. It is true only when the person was asked and"
                         + " answered Replace.");
+        // What reading a document, moving a block and saving a set's members take
+        // (IKE-Network/ike-issues#1468, rows AC1, AC4 and EC18).
+        concept(set, inception, "First block", "Action model",
+                "The first block a run that reads a document shows, counted from 0 in document order."
+                        + " A long document is read a page at a time, and each page names the block the"
+                        + " next one starts at.");
+        concept(set, inception, "Most blocks", "Action model",
+                "The most blocks a run that reads a document shows on one page.");
+        concept(set, inception, "Outline only", "Action model",
+                "Whether a run that reads a document lists its blocks without their lines, for a quick"
+                        + " map of a long document.");
+        concept(set, inception, "Sought text", "Action model",
+                "The text a run looks for in the lines and block titles of a document, whatever its"
+                        + " letters' case.");
+        concept(set, inception, "Most matches", "Action model",
+                "The most matches a run that looks for a text reports.");
+        concept(set, inception, "Move up", "Action model",
+                "Whether a run moves its block up, to before the block above it. When it is false the"
+                        + " block moves down, to after the block below it.");
+        concept(set, inception, "Set saved to", "Action model",
+                "The concept that names the enumerated set a run saves members to. It is the concept"
+                        + " whose specification the members were worked out from, or another set.");
 
         // ── Results ──────────────────────────────────────────────────────────
         concept(set, inception, "Action result", "Action model",
@@ -285,6 +313,54 @@ final class ActionModelSet {
                         + " is kept under, Local module for data that never syncs with the knowledge"
                         + " base.");
 
+        // Reading a document, moving a block and saving a set's members
+        // (IKE-Network/ike-issues#1468, rows AC1, AC4 and EC18).
+        set.pattern(fqn("Document reading input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("First block")), record, KernelConcept.INTEGER_FIELD)
+                .field(set.conceptRef(fqn("Most blocks")), record, KernelConcept.INTEGER_FIELD)
+                .field(set.conceptRef(fqn("Outline only")), record, KernelConcept.BOOLEAN_FIELD)
+                .synonym("Document reading input pattern")
+                .definition("The input of an action that reads a document from the knowledge base: the"
+                        + " kind of action performed, the first block shown, the most blocks shown, and"
+                        + " whether the blocks are listed without their lines. Its referenced component"
+                        + " is the document.");
+
+        set.pattern(fqn("Document search input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("Sought text")), record, KernelConcept.STRING)
+                .field(set.conceptRef(fqn("Most matches")), record, KernelConcept.INTEGER_FIELD)
+                .synonym("Document search input pattern")
+                .definition("The input of an action that looks for a text in a document: the kind of"
+                        + " action performed, the text sought, and the most matches reported. Its"
+                        + " referenced component is the document.");
+
+        set.pattern(fqn("Document block move input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("Move up")), record, KernelConcept.BOOLEAN_FIELD)
+                .synonym("Document block move input pattern")
+                .definition("The input of an action that moves a block of a document among the blocks"
+                        + " beside it: the kind of action performed, and whether the block moves up or"
+                        + " down. Its referenced component is the block, which is the block's element"
+                        + " semantic.");
+
+        set.pattern(fqn("Concept set member save input pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Action input")))
+                .purpose(record)
+                .field(set.conceptRef(fqn("Performed action")), record, KernelConcept.CONCEPT_FIELD)
+                .field(set.conceptRef(fqn("Set saved to")), record, KernelConcept.CONCEPT_FIELD)
+                .synonym("Concept set member save input pattern")
+                .definition("The input of an action that saves the members of a concept set as an"
+                        + " enumerated set: the kind of action performed, and the set the members are"
+                        + " saved to. Its referenced component is the concept whose specification the"
+                        + " members were worked out from.");
+
         set.pattern(fqn("Version change result pattern")).at(inception)
                 .meaning(set.conceptRef(fqn("Action result")))
                 .purpose(record)
@@ -431,8 +507,9 @@ final class ActionModelSet {
                         + " promotion is one change. Report the new concept; the person finishes its"
                         + " expansion and commits it.");
         changeAction(set, inception, "Add document block", "Document block insertion input pattern",
-                "Adds a block to a document materialized from git: a new paragraph or listing after a"
-                        + " block whose members are lines, with the given text. Its lines and the block itself"
+                "Adds a block to a document materialized from git: a new paragraph, listing, literal,"
+                        + " admonition, image, structured open block or include line after a block whose"
+                        + " members are lines, with the given text. Its lines and the block itself"
                         + " land as provisional elements under the document's one pending edit, written into"
                         + " the parent block's members in place; the person's git commit of the file settles"
                         + " them, and the commit's own identities stand in theirs. The input's subject is the"
@@ -467,6 +544,93 @@ final class ActionModelSet {
                         + " a list or a section, and refuse when an edit of the document by someone else is"
                         + " pending. Report what changed; the edit stays uncommitted until the person commits"
                         + " the document in git.");
+
+        // ── Moving a block, saving a set's members, and reading a document ──────────
+        // (IKE-Network/ike-issues#1468, rows AC4, EC18 and AC1)
+        changeAction(set, inception, "Move document block", "Document block move input pattern",
+                "Moves a block of a document materialized from git one place up or down among the"
+                        + " blocks beside it: the block changes places with the one above or below it,"
+                        + " and its lines and every block inside it move with it. The move lands in the"
+                        + " document's one pending edit, and the person's git commit of the file settles"
+                        + " it.",
+                "Move only a block the person has asked to move, one place at a time. Refuse when the"
+                        + " block is the first beside its neighbors and is asked to move up, or the last"
+                        + " and is asked to move down, and when an edit of the document by someone else is"
+                        + " pending. Report where the block now is; the move stays uncommitted until the"
+                        + " person commits the document in git.");
+        changeAction(set, inception, "Save concept set members", "Concept set member save input pattern",
+                "Saves the members a concept set specification was worked out to have as an enumerated"
+                        + " set, as one uncommitted change: a pattern whose purpose is Set membership and"
+                        + " whose meaning is the concept that names the set, with a membership on each"
+                        + " member. A set that has members already is changed by the difference: a concept"
+                        + " that is now a member is given a membership, one that is no longer a member has"
+                        + " its membership retired, and every other membership stays as it is. A comment on"
+                        + " the pattern says which version of which specification the members were worked"
+                        + " out from, under which view, and when they were counted.",
+                "Save members only when the person has asked for it, and say first how many are added,"
+                        + " how many are retired and how many stay. Refuse when the specification or the"
+                        + " concept that names the set is not published, when the set's members have a"
+                        + " change waiting to be published, when the concept names more than one enumerated"
+                        + " set, and when the save would change nothing. Report what was saved; the person"
+                        + " commits it.");
+        readAction(set, inception, "Read document", "Document reading input pattern",
+                "Reads a document from the knowledge base, with no git and no working tree: its title"
+                        + " and commit, then its blocks in document order, each named by its path with its"
+                        + " kind, level, title and the lines it contains, and every line with the STAMP"
+                        + " that introduced it and its review marks. A long document is read a page at a"
+                        + " time. Nothing in the knowledge base changes.",
+                "Read a document before you say what it says, who wrote a part of it, or propose an"
+                        + " edit to it. Read on from the block the last page named when the document is"
+                        + " long. Nothing is written.");
+        readAction(set, inception, "Read document block", "Component action input pattern",
+                "Reads one block of a document from the knowledge base, with the full provenance of"
+                        + " every line: the STAMP that introduced it and its commit summary, the latest"
+                        + " version when it differs, each affirmation, refutation and comment with its"
+                        + " author, date and text, and the references on the line. Nothing in the knowledge"
+                        + " base changes.",
+                "Read a block before you propose an edit to it: its lines are the text an edit replaces."
+                        + " A block that contains other blocks is read block by block. Nothing is written.");
+        readAction(set, inception, "Find in document", "Document search input pattern",
+                "Looks for a text in the lines and block titles of a document in the knowledge base,"
+                        + " whatever its letters' case. Each match names the block, its kind and the line,"
+                        + " with the STAMP that introduced the line and its text. Nothing in the knowledge"
+                        + " base changes.",
+                "Look for where a document says something before you read the block around it. Refuse"
+                        + " when the text sought is blank. Nothing is written.");
+
+        navigateAction(set, inception, "Open component",
+                "Opens a concept, a pattern or a semantic in a new window of a journal, under a given"
+                        + " view, so the window shows the component as that view shows it. A concept or a"
+                        + " pattern opens in its standard window, and a semantic in the window for a"
+                        + " semantic. Opening writes nothing to the knowledge base. The assistant opens a"
+                        + " window this way, and so does a request from outside Komet, such as a link.",
+                "Open a component only when the person asks to see it in Komet, never on your own"
+                        + " initiative. Each run opens a new window. Refuse when the subject is not in this"
+                        + " knowledge base or is a STAMP. Report the name of what was opened; nothing is"
+                        + " written.");
+
+        navigateAction(set, inception, "Open document",
+                "Opens a stored document on a card of a journal, at one of its blocks, under a given view,"
+                        + " so the card shows the document as that view shows it and the block is in sight."
+                        + " The subject is the block. Opening writes nothing to the knowledge base. A request"
+                        + " from outside Komet, such as a link to a block, asks for it.",
+                "Open a document only when the person asks to see it in Komet, never on your own initiative."
+                        + " Each run opens a new card. Refuse when the subject is not a block of a document this"
+                        + " knowledge base has stored. Report the document and the block that was opened;"
+                        + " nothing is written.");
+
+        readAction(set, inception, "Copy link",
+                "Makes a Komet link to a concept, a pattern or a semantic, under a given view: a web link"
+                        + " that opens the same component, in the same view, in the Komet of whoever clicks"
+                        + " it, to be posted in a message. The link names the knowledge base and its build."
+                        + " When what the link shows has changes that are not yet shared, the person who"
+                        + " copies it is told that the recipient will not see them. Making a link writes"
+                        + " nothing to the knowledge base. It is not a navigate action, so a link cannot ask"
+                        + " for it.",
+                "Make a link only when the person asks for one. Give the person the link whole, as it is"
+                        + " written, and say what the link names. When the result says that changes are not"
+                        + " yet shared, tell the person that the recipient will not see them until they are"
+                        + " published and synced. Nothing is written.");
 
         // ── Storage: removing, sharing, exporting and importing groups of data (#1313) ──
         // A person performs each of these; the assistant offers them. The policy on patient data in
@@ -543,7 +707,7 @@ final class ActionModelSet {
      * reports the outcome concept in the {@code Version change result pattern}'s version field, as a
      * refusal does.
      */
-    private static void storageAction(KnowledgeSet set, ActiveStamp stamp, String name, String inputPattern,
+    static void storageAction(KnowledgeSet set, ActiveStamp stamp, String name, String inputPattern,
                                       String definition, String modelInstructions) {
         set.concept(fqn(name)).at(stamp)
                 .synonym(name)
@@ -560,7 +724,7 @@ final class ActionModelSet {
      * A read action whose input takes the named pattern. It writes nothing to the knowledge base, so
      * its result reports no version.
      */
-    private static void readAction(KnowledgeSet set, ActiveStamp stamp, String name, String inputPattern,
+    static void readAction(KnowledgeSet set, ActiveStamp stamp, String name, String inputPattern,
                                    String definition, String modelInstructions) {
         set.concept(fqn(name)).at(stamp)
                 .synonym(name)
@@ -574,14 +738,14 @@ final class ActionModelSet {
     }
 
     /** A change action that takes only its subject and reports the version it wrote. */
-    private static void changeAction(KnowledgeSet set, ActiveStamp stamp, String name, String definition,
-                                     String modelInstructions) {
+    static void changeAction(KnowledgeSet set, ActiveStamp stamp, String name, String definition,
+                             String modelInstructions) {
         changeAction(set, stamp, name, "Component action input pattern", definition, modelInstructions);
     }
 
     /** A change action whose input takes the named pattern and that reports the version it wrote. */
-    private static void changeAction(KnowledgeSet set, ActiveStamp stamp, String name, String inputPattern,
-                                     String definition, String modelInstructions) {
+    static void changeAction(KnowledgeSet set, ActiveStamp stamp, String name, String inputPattern,
+                             String definition, String modelInstructions) {
         set.concept(fqn(name)).at(stamp)
                 .synonym(name)
                 .definition(definition)
@@ -589,6 +753,33 @@ final class ActionModelSet {
                 .semantic(set.patternRef(fqn("Action definition pattern")),
                         PublicIds.of(set.uuidFor("Action definition: " + name)),
                         set.patternRef(fqn(inputPattern)),
+                        set.patternRef(fqn("Version change result pattern")),
+                        modelInstructions);
+    }
+
+    /**
+     * A read action that takes only its subject. It writes nothing, so its result reports no version,
+     * as a navigate action's does.
+     */
+    private static void readAction(KnowledgeSet set, ActiveStamp stamp, String name, String definition,
+                                   String modelInstructions) {
+        readAction(set, stamp, name, "Component action input pattern", definition, modelInstructions);
+    }
+
+    /**
+     * A navigate action that takes only its subject. It writes nothing, so its result reports no
+     * version: the {@code Version change result pattern}'s version field holds the outcome concept,
+     * as it does for a refusal.
+     */
+    private static void navigateAction(KnowledgeSet set, ActiveStamp stamp, String name, String definition,
+                                       String modelInstructions) {
+        set.concept(fqn(name)).at(stamp)
+                .synonym(name)
+                .definition(definition)
+                .isA(set.conceptRef(fqn("Navigate action")))
+                .semantic(set.patternRef(fqn("Action definition pattern")),
+                        PublicIds.of(set.uuidFor("Action definition: " + name)),
+                        set.patternRef(fqn("Component action input pattern")),
                         set.patternRef(fqn("Version change result pattern")),
                         modelInstructions);
     }

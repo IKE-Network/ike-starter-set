@@ -58,8 +58,8 @@ import dev.ikm.tinkar.terms.KernelConcept;
  * outcome each hold the ANF statements they are, referenced by identity under one Statement key;
  * a statement says what kind it is, a request for the alternative, a performance or a narrative
  * for what happens. A node names its concept through the kernel's concept reference key. A measure says where its
- * value comes from: estimated, cited from a source, or derived by an ELM definition from other
- * measures.
+ * value comes from: estimated, cited from a source, derived by an ELM definition from other
+ * measures, or counted.
  */
 final class DecisionTreeSet {
 
@@ -197,7 +197,8 @@ final class DecisionTreeSet {
                 "The quantities a derived measure reads, in the order its derivation kind takes them:"
                         + " references to the concepts the tree's parameters are named by.");
         property(set, inception, "Measure basis",
-                "What a measure's value rests on: a basis kind concept, estimated, cited or derived.");
+                "What a measure's value rests on: a basis kind concept, estimated, cited, derived or"
+                        + " counted.");
         property(set, inception, "Basis source",
                 "The source a cited measure's value is taken from: a reference to the citation or the"
                         + " document.");
@@ -237,13 +238,27 @@ final class DecisionTreeSet {
                         + " that carries it, where the group is checked. A percentage is how a"
                         + " rendering draws a share, never a second semantic.");
         semantic(set, inception, "Money semantic",
-                "The measure semantic of a money cost: a currency at a price year, fixed together by"
-                        + " one concept beneath this one, so that two money costs on the same semantic"
-                        + " add and two on different ones are first brought to the valuation"
+                "The measure semantic of a money cost: a currency, or a currency at a price year,"
+                        + " fixed by one concept beneath this one, so that two money costs on the same"
+                        + " semantic add and two on different ones are first brought to the valuation"
                         + " coordinate's price year.");
+        // The first money semantic (IKE-Network/ike-issues#1468, row MU2; KEC 2026-12-12: "No year,
+        // reword definition"). A year's dollar goes beneath it when a document first states a
+        // price year.
+        concept(set, inception, "US dollar", fqn("Money semantic"),
+                "A money semantic: a cost counted in United States dollars. It names the currency and"
+                        + " no price year; a cost on it is read at the price year its document states.");
         semantic(set, inception, "Health semantic",
                 "The measure semantic of a health cost: a unit of healthy life, the quality-adjusted"
                         + " life year or another, fixed by one concept beneath this one.");
+        // The first health semantic (IKE-Network/ike-issues#1468, row MU3).
+        set.concept(fqn("Quality-adjusted life year")).at(inception)
+                .synonym("Quality-adjusted life year")
+                .synonym("QALY")
+                .definition("A health semantic: a unit of healthy life. A year lived in full health"
+                        + " counts 1, a year in a lesser state of health counts less than 1, and death"
+                        + " counts 0.")
+                .isA(set.conceptRef(fqn("Health semantic")));
 
         // ── The valuation coordinate ─────────────────────────────────────────────
         // One more constituent of the view, mirroring the stamp, edit and navigation
@@ -283,7 +298,7 @@ final class DecisionTreeSet {
         // ── Basis kinds ──────────────────────────────────────────────────────────
         concept(set, inception, "Basis kind", ROOT_FQN,
                 "What a measure's value rests on, the value of the Measure basis key: estimated,"
-                        + " cited or derived.");
+                        + " cited, derived or counted.");
         basis(set, inception, "Estimated basis", "Estimated",
                 "The value is the authors' own estimate, open to proposals for revision: the basis"
                         + " a model assumption has when it names no source.");
@@ -293,6 +308,11 @@ final class DecisionTreeSet {
                 "The value is computed from other measures of the tree by the derivation kind or the"
                         + " ELM definition the measure names through Derived from, and is never entered"
                         + " by hand.");
+        // The basis of a number that was counted (IKE-Network/ike-issues#1468, row MU5): the
+        // numbers on an arm of an effects table are counts of subjects and of events.
+        basis(set, inception, "Counted basis", "Counted",
+                "The value was counted: a number of subjects or of events as observed, and neither an"
+                        + " estimate nor a value computed from others.");
 
         // ── Derivation kinds ─────────────────────────────────────────────────────
         concept(set, inception, "Derivation kind", ROOT_FQN,
@@ -343,6 +363,32 @@ final class DecisionTreeSet {
                         + " its root is the decision, its vertices are the nodes and the measures they"
                         + " carry, and its vertex identities persist across versions, so a revised"
                         + " probability or cost is a new version of one vertex, never a new tree.");
+
+        // ── The graphlet model: a pattern of its own (IKE-Network/ike-issues#1468, row BP1) ──
+        // KEC, 2026-12-12: "Its own pattern", and the draft "Accept as drafted". Its vertices and
+        // keys are the decision tree's; only the pattern and its three concepts are new.
+        concept(set, inception, "Graphlet model", ROOT_FQN,
+                "A decision model stated in a document: the structure of a decision tree with its"
+                        + " parameters, where a parameter may read one of the document's ANF statements"
+                        + " and give the value the tree runs at. The decision tree and the tornado"
+                        + " diagram of a document are drawn from it. The meaning of the graphlet model"
+                        + " pattern.");
+        concept(set, inception, "Graphlet model structure", ROOT_FQN,
+                "Carrying a graphlet model as a tree: the purpose of the graphlet model pattern and its"
+                        + " field.");
+        concept(set, inception, "Graphlet model content", ROOT_FQN,
+                "The tree that is the model: the field of the graphlet model pattern.");
+        ConceptFacade graphletModelStructure = set.conceptRef(fqn("Graphlet model structure"));
+        set.pattern(fqn("Graphlet model pattern")).at(inception)
+                .meaning(set.conceptRef(fqn("Graphlet model")))
+                .purpose(graphletModelStructure)
+                .field(set.conceptRef(fqn("Graphlet model content")), graphletModelStructure, KernelConcept.DITREE_FIELD)
+                .synonym("Graphlet model pattern")
+                .definition("One graphlet model, as one tree about the decision concept at the model's"
+                        + " root: its vertices are the nodes of a decision tree and the measures they"
+                        + " carry, parameters among them, and their identities persist across versions."
+                        + " A decision tree block that states a tree of its own, and names no model, is"
+                        + " a semantic of the decision tree pattern.");
     }
 
     static String fqn(String name) {

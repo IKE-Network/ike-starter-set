@@ -116,7 +116,7 @@ final class Section70 {
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("fc5eedd2-db8b-4a1c-8375-27335d57a7bc")), KernelConcept.ENGLISH_LANGUAGE, "Semantic field field", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
                 .semanticOn(PublicIds.of(UUID.fromString("fc5eedd2-db8b-4a1c-8375-27335d57a7bc")), KernelPattern.US_DIALECT_PATTERN, PublicIds.of(UUID.fromString("174acfbb-5307-5650-afd7-8a8f9cd8ca4e")), KernelConcept.PREFERRED)
                 .statedAxioms(PublicIds.of(UUID.fromString("cc3d0c0d-de28-4b9c-905c-53c16cd189cd")), leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(EntityProxy.Concept.make("Field categories", PublicIds.of(UUID.fromString("ed230c7c-20f9-470d-8566-5057f92748a5")))))))
-                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("45395adb-9157-4710-8810-1a92b0bc1757")), KernelConcept.ENGLISH_LANGUAGE, "Semantic field field", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
+                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("45395adb-9157-4710-8810-1a92b0bc1757")), KernelConcept.ENGLISH_LANGUAGE, "Semantic's field value", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.REGULAR_NAME_DESCRIPTION_TYPE)
                 .semanticOn(PublicIds.of(UUID.fromString("45395adb-9157-4710-8810-1a92b0bc1757")), KernelPattern.US_DIALECT_PATTERN, PublicIds.of(UUID.fromString("5cdb0765-9e8e-5ccd-a2c9-5fc66321fe81")), KernelConcept.PREFERRED)
                 .semantic(KernelPattern.TINKAR_BASE_MODEL_COMPONENT_PATTERN, PublicIds.of(UUID.fromString("de300f46-a593-55b1-bb7d-194a4069b7ae")))
                 ;
@@ -137,12 +137,9 @@ final class Section70 {
                 .semanticOn(PublicIds.of(UUID.fromString("4296aed0-9607-464e-bb52-68eae3107a57")), KernelPattern.US_DIALECT_PATTERN, PublicIds.of(UUID.fromString("0fddbe5a-a098-5504-af37-cd1b1b3ead5c")), KernelConcept.PREFERRED)
                 ;
 
-        set.concept("Field value field", PublicIds.of(UUID.fromString("7e4a96fc-0522-4d74-a7d1-ca74be3bc236"))).at(inception)
-                .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("5e9aa5cb-6888-4582-a474-38d4c63fc445")), KernelConcept.ENGLISH_LANGUAGE, "Field value field", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
-                .semanticOn(PublicIds.of(UUID.fromString("5e9aa5cb-6888-4582-a474-38d4c63fc445")), KernelPattern.US_DIALECT_PATTERN, PublicIds.of(UUID.fromString("b28da9fb-273b-553a-98f0-de1b4200c188")), KernelConcept.PREFERRED)
-                .statedAxioms(PublicIds.of(UUID.fromString("6df7921f-6132-41be-9013-4e7f477eeafe")), leb -> leb.NecessarySet(leb.And(leb.ConceptAxiom(EntityProxy.Concept.make("Field categories", PublicIds.of(UUID.fromString("ed230c7c-20f9-470d-8566-5057f92748a5")))))))
-                .semantic(KernelPattern.TINKAR_BASE_MODEL_COMPONENT_PATTERN, PublicIds.of(UUID.fromString("5564945a-baa2-5642-8d40-6138561216d5")))
-                ;
+        // Field value field is no longer in the set's source (IKE-Network/ike-issues#1468, row KC1;
+        // KEC 2026-12-12): Semantic field field says the same, is the one kept, and is shown as
+        // "Semantic's field value". Registered in FoundationFidelityIT.DELIBERATELY_NOT_RESTATED.
 
         set.concept("Pattern versions set", PublicIds.of(UUID.fromString("a254ccee-ef02-4504-9645-0a2ed7af955d"))).at(inception)
                 .semantic(KernelPattern.DESCRIPTION_PATTERN, PublicIds.of(UUID.fromString("9ff7977c-e27d-4ebb-a494-f8e01f590d61")), KernelConcept.ENGLISH_LANGUAGE, "Pattern versions set", KernelConcept.DESCRIPTION_NOT_CASE_SENSITIVE, KernelConcept.FULLY_QUALIFIED_NAME_DESCRIPTION_TYPE)
