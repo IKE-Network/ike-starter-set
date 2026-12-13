@@ -75,14 +75,14 @@
         that can be used to harmonize other standards based models.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">cff35ec131046f2e356be6c5b26b4801</hash>
-        <hash alg="SHA-1">d4b5960ecb17c88fd8fda52c5da6aa7c7399075f</hash>
-        <hash alg="SHA-256">b1c5c5caee71e7e08f55dc49d941da740497a8dc5b0e3e2d28901e4562ca3107</hash>
-        <hash alg="SHA-512">11b3b8bae541161340822b9c9390aef5091d5e029d738fb223971486c00cd2636d963b84e533e1f0e5784f0f54e1eedeafaaffd040f8d4a07ba24163bbd1c2db</hash>
-        <hash alg="SHA-384">de014afde30b003e5ff8fe8df01433812d11863958a4a277f884246e72d72421de3a9c9ded534f4351ace03b7f14c3ed</hash>
-        <hash alg="SHA3-384">4b964cf955f40f2560ac0bd520f0547eeffe644bd3ae15b49efd2b9779f7d1e7d3ac2dae312a951bea455fb9fc910a3e</hash>
-        <hash alg="SHA3-256">e44cb310b46286921c3b9c1b04808b2dc345cb23fb8d67ef395c5f0581295b26</hash>
-        <hash alg="SHA3-512">77501d55ac4edf0717f563d7196b5e4a36dcb3c760e50ca4897c13be5cc22d64b470f18339057331a29f9c80d42cef7add27d05211599ba85426d2f988ec6aee</hash>
+        <hash alg="MD5">fccf7f9f203f0fd0199a99430ef1bee9</hash>
+        <hash alg="SHA-1">c7f5241b58a05fb16a5538ba5716f86e74381d0e</hash>
+        <hash alg="SHA-256">6904a67818296decfb2200f91b75d43f7fe28c809936cd6461d19cec871ad86f</hash>
+        <hash alg="SHA-512">0eb6e8e1556a6cc8e927e9cc89f67f948c569a77cccdeb1cd0e03cb8926471abebfbbb98599a7b4dc45ac240b08f0becfc8531ad24cfea3b19bf68855e80deb7</hash>
+        <hash alg="SHA-384">a5f1c8004d81ea9b764e355ff611bb999791e52912feb9ec77215d76351606e7337809dbf4c21b78f3364a75a055df5b</hash>
+        <hash alg="SHA3-384">20fb98297170ca9962f0af0df2d7f1a666f3f371ef840723cc88037c23f8e235f8d0ff324634bce69a5afb314506f648</hash>
+        <hash alg="SHA3-256">f5f3fdede3d2383c8b300322190dabae6634fc4b64f0eaa9956050df0f267117</hash>
+        <hash alg="SHA3-512">60ac4bcc7529adf41d16416612b83e783ea39ee36a39d7c3979c7d194d8da72a156d18e46afe3ac3c42d3b8f2b54b7d6ae20b82266a4c97a8b2806a16ef86e90</hash>
       </hashes>
       <licenses>
         <license>
@@ -206,14 +206,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">db8c57951527bff1af3aa53048fa544d</hash>
-        <hash alg="SHA-1">bfac72de065bfae88292cb7730eb3fe5f2587c18</hash>
-        <hash alg="SHA-256">9171b2730bba37e4d7a9931a3a1c185dc01c7742bb1b87985014a2c7c04183c7</hash>
-        <hash alg="SHA-512">ec58d36fd12ff5ca8cf86fdc5f11da7cba45cf593731c738e432da95a4e04c0b817612f6560d1b2fd3bbd90c4defeccba974f473c7360ff21bab6861297181f4</hash>
-        <hash alg="SHA-384">146ec34cf41c2df74156dea435c6e33a41799cad27cb80d055cded41fce66b3521d3586b4fb8d8d9bcea83cc73c805d5</hash>
-        <hash alg="SHA3-384">f2aa212a8f4d975ccfa74b7bfb6a8dd2de1fc6c1e64c32a74eac14a65c1280a365891fb59d47ba7f5bafd130b8e5362b</hash>
-        <hash alg="SHA3-256">d524f7646fa96f5174ad1971e07037a2f04ba8547e93b879f94c9b6395db963d</hash>
-        <hash alg="SHA3-512">216daaf618c88c117b7374da126c6816aac3c960133ffa304cf6c8d56289d7c2c1ee7a0e3c2e3b2952ecfa8a8814669f26936ea88063d1ba6dd0361ca838175c</hash>
+        <hash alg="MD5">c63c0eba1b08660d3ab9a5c0d15988cc</hash>
+        <hash alg="SHA-1">b054a4c5feb69cf75c18701d8beff2eddea69b43</hash>
+        <hash alg="SHA-256">3090dfdbf6600ce35ebec57dbba7d498f832b7937563a9efa91f1c2977f4e0f8</hash>
+        <hash alg="SHA-512">c2aaa901110f7024cc4d6f365358eff739c49d997e8167b804d98bb5360be6c6e27001426acf57fef8dff23ba8edcd38960334dbc2f90f9b1eb879acb36cf49d</hash>
+        <hash alg="SHA-384">b0b7eb25b78be32f545dfb8d856dd34dc435b2ba3c1e69a69aeb8ac4525c0902ef4e17228bcc720572c7195d71ed3a21</hash>
+        <hash alg="SHA3-384">d4f7f272955775b28e056dc877f4d5f25c70230dd3c8aa43f53cb80a2e01765960a1e6a32504f9c324ae612bcd974382</hash>
+        <hash alg="SHA3-256">f2b6e9fc346094920615c5f0395af5722a5f69d2c61c77920613ada8463ccae4</hash>
+        <hash alg="SHA3-512">904efa4b26ed7c245e589dae38f317db12a18849db7d82cff990f717224ea33dcba6b9eae5bd9800f6965c6f5caa9eb200c6ef5e11cf8f980ecc78a0b6fe943c</hash>
       </hashes>
       <licenses>
         <license>
@@ -247,14 +247,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">3f71757597aaf7e7de889f01e881427f</hash>
-        <hash alg="SHA-1">5918e757ce1bfd9f855c16b7e9d4ab7504fedd69</hash>
-        <hash alg="SHA-256">90c24e42e1210664c3d904a6b1e290db2ff6af72c805fa27c68166478fcf5a6e</hash>
-        <hash alg="SHA-512">53a5cfc35efbaac1c8a63b564ca537d41b4ed43e4edcb88b87f3d31504a9e7466079e62d9160d36901b1e0d06c96c968ea06e770bb69a70aae590380e6deba87</hash>
-        <hash alg="SHA-384">88a7d52f737544072ec892495c0f5a84be883d630e78bd000dcb05654c9835e37e3ad042a21db668ce6943b4362ccb57</hash>
-        <hash alg="SHA3-384">812847df1e608b5ee84820e9768de4cb1582472c2faf4ef7e1d5afbb5769c241d275355508b657f5da4c39a7d54c6e0f</hash>
-        <hash alg="SHA3-256">6c896d71f1832880c78d02a827d8a52fc9465da8ee7509fd5943c4dec0ba7d12</hash>
-        <hash alg="SHA3-512">aac72285b021f363767ea1f2d29ea21b6bbe1b39aba1b97582f7b78f862dc132f07acf6a6bb4591fdbe5dc26bcf075769c7eb495f18b346e412312d9fecfb0ee</hash>
+        <hash alg="MD5">ed9869cfb2ec524ea77d44da0b0949ae</hash>
+        <hash alg="SHA-1">6b9690ecfd9add31c8908ae9012e11fcc6faad2c</hash>
+        <hash alg="SHA-256">faa9c39eeceb09dc19dde80911d382618585b641a5c0f3c16ce74638245ddc13</hash>
+        <hash alg="SHA-512">f89fecff74f4f25c42ef32accb636d26cdc6fa5cb1725e0ed9a55681b791225f00f0e7aa5ead5f5a26979040c8d75648ee09931ef457c57eaa2a8e7fe491edcc</hash>
+        <hash alg="SHA-384">6edd57abb29d1d7342b100e376cff4772e0f7dc97e1756c68cc28370f54113c089f5e279f4bd50e15eefc20fa384d6f0</hash>
+        <hash alg="SHA3-384">bd90f8af206e9a433b3dd7bb9fbfc4836965d27580147046633f85722e03782074716e2fb39ebcd6007c1fb76ce5cf0b</hash>
+        <hash alg="SHA3-256">b51420098f61f7dc93916decfae38f058323ad255a67a395d330a89ebd4acf4e</hash>
+        <hash alg="SHA3-512">236527de1a9e979b6a79f57426b39a75522e168efa60811928027ed67ecb6af3aaf65a27bb591d4185209af1fca39beabfd32c62f062f702ca9816e4999c32f2</hash>
       </hashes>
       <licenses>
         <license>
@@ -397,14 +397,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         change-set module consumes this ledger.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">7a61ac0bf75e4e6893cbce8dd83aa450</hash>
-        <hash alg="SHA-1">d072e07bec5e4bf48fdcec45333dc99e74ae1879</hash>
-        <hash alg="SHA-256">43bcf0dab6db6bc91a8108f561802576db8d76000b8e9e0e28f85942798d6e37</hash>
-        <hash alg="SHA-512">2d19d3b0c93e3d14dd4d4ad4a844b7492d7898cf2e004dc43a8b4f6913d541ef51dc3f888463d78efef2d436033f647f240b229fbc20965a6ac9748042cf738e</hash>
-        <hash alg="SHA-384">86e5c6c271e54a7c958fb65e8c6c60c6a23ec673224843fd906ffbe707ef13d32291dcdc883c5bf9f6eba5187bd1ee57</hash>
-        <hash alg="SHA3-384">0fe36e13b83dc0ac5819580f3af2502a2d29ab35331837e8002a9473ea9696ee80f83c13f2d23797c2c4630d6bca3d62</hash>
-        <hash alg="SHA3-256">612b8549bd91f5a5c1ac032e206f7ef0e55c96a8980334638cb55fca664ebcc1</hash>
-        <hash alg="SHA3-512">4cc751ce846d0bd2e9af565fcab2f0c8874fae63240b76d8dc6a70ad2e16015245706ff678a119d8b440bd4c0ee6529af7006238ad4e6fbbdb6305cfab1c9ed2</hash>
+        <hash alg="MD5">fdd9fbd4758d46b8aca5d38e6fd0371a</hash>
+        <hash alg="SHA-1">cf9a4f7881258aab64f81d9a1bcfce529653b681</hash>
+        <hash alg="SHA-256">4965b28d068c0fe7143ff3b54a84d79dbc43d42ecf3f8df8dde63d7c8d6d9476</hash>
+        <hash alg="SHA-512">6ea9a33d813d2bbb37656ee30804bb967a66f2b67d553f67267d49bfaa4ea1b3401b8d052382a4d07c222eb85239802e8990c8eeddfcbd21f269d625c948496b</hash>
+        <hash alg="SHA-384">30ab3978daf040c0dbd32d8af25a16c66a1a86b255bcbaa1ea3f80e94a75b5d747770d5093b7f0ce7299f099ce07c938</hash>
+        <hash alg="SHA3-384">7f9ff4a4231d614a598134b6ae3c21d4bc2eace5c50aed6611d65075560b052c0e6172518db5e1ae6974ff40333a181c</hash>
+        <hash alg="SHA3-256">f64346214d18723630d707b632a662e53762f2efe5741f52867589627438dfb7</hash>
+        <hash alg="SHA3-512">577d79d5c64bf7288e4d80daa288aace9dc5059c093b09d60d2f50e815cddb8bb6677221aa5df038d59788fc72d23d4a515553b4b435198be8851b74eae90e4e</hash>
       </hashes>
       <licenses>
         <license>
@@ -439,14 +439,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">786ab0007860ee9642abd970dad2bac2</hash>
-        <hash alg="SHA-1">90bec15ae6a9d4963a2b56e3bc9940a2fa057cb7</hash>
-        <hash alg="SHA-256">feb97bc1504c27fb9346ad2c336b36fb5bdf307839c8192694cccec0d7fa04c7</hash>
-        <hash alg="SHA-512">dd597f6f424d4eda94f2e1830202f3fb49e867077404d8a126f44ab124796e17df7208de890e474ac8fa16b2511f299216bfc68eaeaed334257ba3a9d95bde2b</hash>
-        <hash alg="SHA-384">0e0826162082aa63fd32b00307020bacebfc4d1b321e157b5510c53143a486f095690cab7419f4525b17e643aa0b2940</hash>
-        <hash alg="SHA3-384">39cbb19ec2fefe9e599b985e0c28028f8d1c4df4001caa0259531f28d78dcc706ed95bf81eb22b97306635f0a9ddd849</hash>
-        <hash alg="SHA3-256">9ba1e60100c8006d1df38e09c623734335870da2c0cc33feea03ae337cd1f870</hash>
-        <hash alg="SHA3-512">2a17dfa227c4f950c312c95eb8bb065b4c149f9807d139879c4dfc2838c2a11f35ac0c1d184aebe96bdca8b017d3aba4194950f292445beb232cfcb6b3c98876</hash>
+        <hash alg="MD5">e2ebd58496b9d8a167e8273e9a513347</hash>
+        <hash alg="SHA-1">c8d895b247f256d724fb964a61a8f9649950640c</hash>
+        <hash alg="SHA-256">2db2b12c97de3a020e36c512c63d7b88db085c566dfae7e551aac6aab35b2d4a</hash>
+        <hash alg="SHA-512">ad8d1113071289b8ae3fb4ce71498d7c23ec86127cbeba812ac252da44ce8f277b9fb55c878ab9ed0f3ee1a8f976cd26a8124e6bf2e747b14d8017d9601188e6</hash>
+        <hash alg="SHA-384">043aa09f2a858615ea37deda72902c6c3bcba35e4ba1d9c7440b2f7b1b6ff0f529ae8bab3557a9e31eeb9237c6ac4ad2</hash>
+        <hash alg="SHA3-384">4cc653325feae7f63d686dbdcefd6fd5685c7b2a429a20566856c33114cef6800d694c5def4d14416987b0071121939f</hash>
+        <hash alg="SHA3-256">746f6293ae451ddb3177dbfedcb5377cd5505f5779f9cb467f1788c25d2f398a</hash>
+        <hash alg="SHA3-512">6d97de339faf01fb49b37236bb8673d10d7f4229ff03fd3452cbb2b12e4af31b550e43ef459ca72f5b48d6e21a90dff9fda8d44bcb81b03c457b4134be784226</hash>
       </hashes>
       <licenses>
         <license>
@@ -483,14 +483,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         ike-doc custom packaging type to external doc projects.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">8a61cd22340b41730e410250d4b223ca</hash>
-        <hash alg="SHA-1">43e7b747104c7309cea848785f7ec2df8c7e7e3d</hash>
-        <hash alg="SHA-256">8dc3b7d85bf1b8304ecd0d4fbd16d7571cde46dc0631639effca89b1ced5335d</hash>
-        <hash alg="SHA-512">e5027f3787ad9b46057440a97cb9f871087f211503aaabc84cf3ab9584050e057bcd0db4dabc46430403cd856b0818b55a44aeb39de3b8f33f2d2ce3efa97c9c</hash>
-        <hash alg="SHA-384">4269976dd76bb0b2f3eb3f64c086e380f1f7527b4e142342653e2f834630d7da1ea9421e2c705b05e284fc3f477a6b85</hash>
-        <hash alg="SHA3-384">4c44ceebae81709337a61fff0c6accc1d4443cdc498133b62b81f2ff2d3074a419baca452c089b3653d0408b15f7c8c5</hash>
-        <hash alg="SHA3-256">701f424439625490d5f726c10b6d79e16bb28c19ad657e46d435fdb34668c706</hash>
-        <hash alg="SHA3-512">32be9cd98cff8faf14a2fb60d4d8875f50e1a07f4a048085f1ec19f6e1b20a0a9b114a6e8416414c44f0692af2c9d88eba114ff6a93bd687f79cadcedd048824</hash>
+        <hash alg="MD5">0899ebf421b8574949997c28967fb633</hash>
+        <hash alg="SHA-1">59d0ed3f671d072ed46e373230893093af33f4ac</hash>
+        <hash alg="SHA-256">f5838edd12001617bbebea34e7dcff4e06ec21e2452584135d29bf96d6479161</hash>
+        <hash alg="SHA-512">70542e317b53d210b0b0dad16fde9af6527f2b2debafa64024e8950db881c7195eda7eb9f165fbcd7c9bfac7a93fee575ec1fde4c02f74d1a8eaca0c09a6407b</hash>
+        <hash alg="SHA-384">90acfb74ee9e507377274d06f4586fe669c8f3d971679c9bbbca46a86e80977b50df2ece05548a11b255c29fe8876a42</hash>
+        <hash alg="SHA3-384">bfe129db44bc31b6236f397412af9df10d2647bd638da43bf0e66c59a7b7f459dd289bab6b4138268aa2d360447add04</hash>
+        <hash alg="SHA3-256">04a7a08533db457f2af2d048330fa8942d9a3dd494cd77210858b210f534ad61</hash>
+        <hash alg="SHA3-512">85d71219285dd2c0141c9538d95a2d0c6d83945674a9fd812172c23a75013bb4593c3123b2fce015cdead1873e1e656c71fb7c747ced98da40d6b9468e5d034f</hash>
       </hashes>
       <licenses>
         <license>
@@ -774,14 +774,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         composing the engine's capability libraries behind the stable IKE contract.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">3ef8416b48f98c91ca19f7ad01b94465</hash>
-        <hash alg="SHA-1">9a2d4c503d11893f865f97aa5f85a34e0a0d8bf8</hash>
-        <hash alg="SHA-256">7f8a4c2cd5c25ecc26b152f22cd24f1713a58ba513ea1a1b0a43c18851091748</hash>
-        <hash alg="SHA-512">2169de91c14e4ae246bf2b46e231eeb6bc4b7eaff87d494b2297d191bc6bb4318805853c2b0cdbce4e33c181a92e61ed57e1e6cd581dfe6139956dbead2dcc90</hash>
-        <hash alg="SHA-384">ef3af5a899c08006b6fb4d2587e44f909024f1c84ba96d888f4967f7fee78946928158bb6d5bfe5b4878e2e685848b63</hash>
-        <hash alg="SHA3-384">1ee02d15fe2cc63cefca1d493af06eb9c0382c59efef6edb117a78e6b9d3797c840a3f1e9f9117eecd27b456dda28f35</hash>
-        <hash alg="SHA3-256">e192b04a4d620fbef41c876bf96ea1c2a95cd57697c03311c9590402a613cdee</hash>
-        <hash alg="SHA3-512">0b92ba21ca7fb51cea1c08309d2c4c68a5ca9f87b2c5e325597f0028c5d35160407f34a25716c701d3ce0ee2c94d457aab8076d256a329eff8a33b558ca47c9a</hash>
+        <hash alg="MD5">6c592e8a976051c75ab3f2c921d44ce3</hash>
+        <hash alg="SHA-1">031a68182889e6f309cd5615ec1517f7d778e8e7</hash>
+        <hash alg="SHA-256">f7e4414f94d59de5912c6e17e5d4e630815cbedffcd7565be55029b1a44d86a5</hash>
+        <hash alg="SHA-512">b4092399be502800492bf1677b482d0e005a2126435d513ed480e61d7b53b1714fd593748f549f5b09c16377f1ee87c548ae625c9c849524a44e0b6d0308a6d7</hash>
+        <hash alg="SHA-384">e75664443fe6de6c09e31561d6b3c9b20c3b960371436cd5f33c258b05c176abe8fb83ae45cca0d4a60e220ca428abb7</hash>
+        <hash alg="SHA3-384">98aa050c6f09dc616d75e8de7c3aed12100d220ab46317a122aab7714c2fe913ec8d38505eef1d4d57fcc0551fa3721a</hash>
+        <hash alg="SHA3-256">9583f6572320eba65205d866e798d028e9114a58689aa9249fa92926d5f4f66d</hash>
+        <hash alg="SHA3-512">a1f85c40f8294b431e456c005699b19b8c0e5e7185107337765dfd81a71a8a2d6422437be61692ba0475311f92d876f7c6b11c5134b7db49a279d7988642e3ba</hash>
       </hashes>
       <licenses>
         <license>
@@ -895,14 +895,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
 		importers write through.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">9c17934e4bd2f1a259c55c44068c664c</hash>
-        <hash alg="SHA-1">b8e0f8860977a26d05519c3796e8fde9a3291db7</hash>
-        <hash alg="SHA-256">20322c2d2effb5f6276ad93c55339b67040bd65926a49bc7fbd332da5b27a350</hash>
-        <hash alg="SHA-512">9f3d277f323b79767a9dc44044e0bfbb6a06b689d76f76398b258fd80182a74f590a07f6c072015c2279bb146d95a836fda8e4de70679e0d6a210baec32aca06</hash>
-        <hash alg="SHA-384">e704013b6f8b6d3731d65a92218a5600346f1e21c01dbd502de8ba63d9bc645e0fa86f58cda75c6b1bc1d048ca1c85aa</hash>
-        <hash alg="SHA3-384">cb8d0716f165f6e4eec05d4db2c394f529139f736f3729c924d798fe741be7e06e2cdca22ef0a4a309ed11c89c837966</hash>
-        <hash alg="SHA3-256">4709ecca19d22a130fcebe22824e2e2c2edb381fb426efd18a43a2165f73b5ae</hash>
-        <hash alg="SHA3-512">f50917ee4466454b150e2669c4088d55f7ac02d2d021675e451decaf8b7c9659db6bb9b682ae8da7d7a7b19b6d095d6d43434058d7c36106191536f9a6691186</hash>
+        <hash alg="MD5">d177384de959c823340bbd0f15e9ab92</hash>
+        <hash alg="SHA-1">72ac3aae07c9b1803828ef7349d25d9b79189080</hash>
+        <hash alg="SHA-256">589271b8c5e4f99af6953d37e27d20c4c64234e6f702fe20af8e36ae96028318</hash>
+        <hash alg="SHA-512">6ed3fa80a004489a709a9140ced1382e8a7c4cfe38a93dbd61c5dff50902cf32d35cc8238741dad34af0ee2051050251bd464e62270f97614155b9e816596595</hash>
+        <hash alg="SHA-384">58494774c90648c1301e27834ad411dffc839af7da8a07c267331cda9c5a3834f2197f16d55c6c842e5ec4f87fcdba6f</hash>
+        <hash alg="SHA3-384">6bfa46d5d8c64602f54b51ffbfe04dc5705d87837c385d28ab1f2ea7f2b8611cd8dc2f04393fd6c159ee8f11e8dce6ae</hash>
+        <hash alg="SHA3-256">fd2ee66fd8681d6f6e0af477987bcf7b441fbc27b7cc6b8b594b8eb2ba71dffe</hash>
+        <hash alg="SHA3-512">639957579b57faca0453ea850e19b4486663182818f77b74ebee1e8ba8fb1f431e397e26fc2c5d96585820d545a4faae2f7536a0c21ff19fce0218c3e48f3476</hash>
       </hashes>
       <licenses>
         <license>
@@ -936,14 +936,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">97c78dc9883c570af32c7a359559a5c9</hash>
-        <hash alg="SHA-1">f0dc4b185ca810b57780a2faeda190541042c5f4</hash>
-        <hash alg="SHA-256">cf6fd9ab003dbaaf521a14c4780979bf77cd3ea62e545c78282c53d135c09acb</hash>
-        <hash alg="SHA-512">a81b469ab7d72e5576ff6f4f5000d35804d8ce645007c90c5c7de869e1a6baba40bfd11e7e0323f28d8343fff427fddd0f8b274ffcbbaa9beeeaabd890887f3a</hash>
-        <hash alg="SHA-384">e35884123ca554081e7359a24f2faa455a75d3d3fe8c6d2f371f7dbfbcf971675102204069fb30a8eeb158e4f8f315a2</hash>
-        <hash alg="SHA3-384">3735f7d407b69ad7c0f1db9285394515c686616ea43329e9ab3f0b2c096339705a05e429dbddb0d8acafe700376dc317</hash>
-        <hash alg="SHA3-256">cec2cb632d379322bd8333259a5ef99a5e7ad23257903366c28fa54e62d61be4</hash>
-        <hash alg="SHA3-512">82a64c6b84e38d7c7a2afcc3e5e93f3a301810fa7388a2e498b13c562cc3f6ef0cca949d643cd2f7cc31950188f0d38c5dce5bdc2e3a531dc22245cffd9a3c07</hash>
+        <hash alg="MD5">afe667d3b4ba9ae4544d99b005bb47c2</hash>
+        <hash alg="SHA-1">8e1b027a0e79e8b0e0086050ff2086b6fd035aa3</hash>
+        <hash alg="SHA-256">8e8f268de3e2db41c6de5de7831fd0a383f8c7aa074a9cbbd50470302d7ee22c</hash>
+        <hash alg="SHA-512">7c91c02963e16d63348e539be0a4e196f952fd0fc4b4bc5f674be05e24d5a06660a02c69dc3f055df54969e0f6cea0e96762e3e2c924235789b7a189fa910a7a</hash>
+        <hash alg="SHA-384">dc5bdf5a2f07e5afdbcf7ca126a241ade5a5b87477dbf371f48a190518a4790d3a91a858c53fc2301725ceb610f55062</hash>
+        <hash alg="SHA3-384">e4c193cd71e06d393c99708cb95ce7da757ae08cc7cb62c7eab55f5c8811938a5bd5ad3b877224eff5ccf4a130f89b11</hash>
+        <hash alg="SHA3-256">789c644863078f9f9e2fe98deee35e2eba0f770d314ebb681682d49ba7825dec</hash>
+        <hash alg="SHA3-512">6dd4de0f24548932ab08523893275e4fcdaa616855de2ecc4d6340b78e919dd5c839418fb965cfc9639931a2db30262df2d581c71896113cc8f80791a5147f3b</hash>
       </hashes>
       <licenses>
         <license>
@@ -977,14 +977,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">7e8d5ff9819458cdecc88ee76cab2de8</hash>
-        <hash alg="SHA-1">2938f2b92d60f48f1ed265ab401df50ed6c13998</hash>
-        <hash alg="SHA-256">5c57e73aaa68b7bcd7f93a0f187174ac884d86c3fb8a5c748fb83d3623a8ad71</hash>
-        <hash alg="SHA-512">955bedebe927df33193e22e1eb4a635aa429c4c4f5f7a8b39c4c43d56dd4eac1c243a9b065c1cc596ab0a69306d99af7046388167fa4561099f5e3b301916620</hash>
-        <hash alg="SHA-384">fcc7e25061facf833c21847001df5ef58b4b9608f7e89d7c138b761adfd78ce8477e2329adb166920abc5935cc3ea45b</hash>
-        <hash alg="SHA3-384">38815672001dc76e66ca507f154a2334b6ffbc8f1c56c6b7b3d786c11490eac8bd5d3fabbb52e957641017c9877c17bc</hash>
-        <hash alg="SHA3-256">a171d2442df7dd058099f3575540f16440257f062a1f0b9d3a831270a1215f9a</hash>
-        <hash alg="SHA3-512">9a4a2f9472fab26dd2581a0f9c671f6c15d9bc155ca5cb6a7fda50c44b37982ec76715810c2f8ec147994ff786f5eddfc243f1c560a0114305452cb90eb48900</hash>
+        <hash alg="MD5">bf98f15534e06fa5a64202e56fef3bfd</hash>
+        <hash alg="SHA-1">204cecbc11ee437aacfc202075fc97fe22ae1eed</hash>
+        <hash alg="SHA-256">bedd8b9a06f5b6f7c6e885758739bb4f96b417f9ef8ba090e57f266eba85031b</hash>
+        <hash alg="SHA-512">8876914d86c039f4b2799db53d35e5009ea359c526f95c3956cc1a3e7cb5e6f8f75e6050bb12b4a9f442a1825dc3d837d9ff585316e748edad9918e291512f01</hash>
+        <hash alg="SHA-384">b51e086c496ba30fc39f59ae61578076a9041e698ae7482852490d67aaa61b4c06f24cc599a42fac4726b9bdd4aee12a</hash>
+        <hash alg="SHA3-384">3e55722465008f52910e6b231dd41d5c6b0f4705d42d26d31e8e3741832ba176fcd4a65c29515d2fcddff2748b99b74c</hash>
+        <hash alg="SHA3-256">6ec120ba05b0bda159f8c1ac4a34557b9a3eb01acd3d3ed89a64820a195be8bb</hash>
+        <hash alg="SHA3-512">f999e7e54d85bd2c8c74857fb816cc98d0d7756143a318a8561bf3a69c099b84bd6e324156729c46d3ba8177f6c3978b0397ff85bdcc3d64dede0ff2b21bc937</hash>
       </hashes>
       <licenses>
         <license>
@@ -1018,14 +1018,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">87f0438cc72d17ebb0760dc9ba6d36e3</hash>
-        <hash alg="SHA-1">d300e30881141d8267ee2a79e99afc30f69dc5b1</hash>
-        <hash alg="SHA-256">9bf7a1ae77164a1a3971b2252b1487f7f806e54b5a658d2450e9d4489c3c80cb</hash>
-        <hash alg="SHA-512">d602b78183ce2d3a0ab014d2f99143134d5ba1e9d353d4797c1d6d1e686d309599a7245b17ec7964079f02d3311d2e56326317beccd2232678f9882a59563860</hash>
-        <hash alg="SHA-384">65def49f20a43c21f7da878d6051708816ebb988be664ea9bf11d7ebd30d24e9a00f67f28c7cb44ef9a9a9eff97bd171</hash>
-        <hash alg="SHA3-384">6fe1712f0764c126fb8e6213ca3a61492e42d81d6de3653503efbc140140a533bb8a53968449925f2110148b0da28714</hash>
-        <hash alg="SHA3-256">08bd3e42d73e51287bc2a24054d0dd12ecddc14b865671a61c39db4c969efc05</hash>
-        <hash alg="SHA3-512">f3bbfb7fb1eb89881505ad5c3d0622b79c1718ceea51775f32dcd6204e66aa9d3c64cbecd78d7154dbd6ecc12ff4c2161d5e031251fbaa8f04734a9122471998</hash>
+        <hash alg="MD5">0e8896b0b324585ba143fdfc4f8659b8</hash>
+        <hash alg="SHA-1">b71c846650d60f11296624c87648c78e9b6e0f25</hash>
+        <hash alg="SHA-256">6947cb0c01bef8b7f4a21e64052e5467034fa1d91f4a42fea8f171803a8f8802</hash>
+        <hash alg="SHA-512">bb873ddf0eb1a9bbc0b6807479429ded9a3beb1cc5c3f367a55a11e1e5a69940e9fd955bc3c844bf486f7c5fd867049657fa9f777d772c67d7619de8cf912950</hash>
+        <hash alg="SHA-384">16f0e7b278899f0ac4d1e523530923a77b1de2ef5d09daaf557e4a31d8efe6ff99650e1788a7f440db519cd6baeef702</hash>
+        <hash alg="SHA3-384">5fc94ef3ec825c74268cbecf975dd959b6f94577dd6eb2b60e03ace09c3eed53694a4b5f1eb2c555a616ab0d2180971d</hash>
+        <hash alg="SHA3-256">fab8be1e7d31d453584c8ab21423e5efef27385b3edafb175abf8d7bd7b8c940</hash>
+        <hash alg="SHA3-512">5d1de964529bcfbddce07e87cd5dd3e4aed8877966774e3fc3bc8c45ffefb6625a21f315ac4f3bd2baccf3609197a922e7dda670506e550d428b5ad140e8de23</hash>
       </hashes>
       <licenses>
         <license>
@@ -1056,14 +1056,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>A Java-based OWL EL reasoner</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">a2e601b780e2de4440e8eb32efd7bed4</hash>
-        <hash alg="SHA-1">0c4bdf843ef6ec1ae8ce52c9b3eb117886224388</hash>
-        <hash alg="SHA-256">7e587f38c662ee1b765d47394ba72604c50ceed17a65489d18b443c7c19b62ad</hash>
-        <hash alg="SHA-512">5eba27e6add1cd7f2469c0951787b2f0fcc044a797a3f249e768fbce6094ee2a0db6b9bb5f4b9c4271c956528ab0164b7ef10d3b790c50c03a3d1b87d3f9e186</hash>
-        <hash alg="SHA-384">6c471f03eea42369cd51fee86710758b6bd2aec7a919708621c2bd60b33694dda6f207322e23e90833e3ef33400f666c</hash>
-        <hash alg="SHA3-384">e4c85050411046691f965cf01b54cc21480d9dc971cc54911e14542d8496c15eab7d143042ecdca504c47ee60ed7103b</hash>
-        <hash alg="SHA3-256">8bb7f57865c238f962534d0470560a328599327677231cb3c37a256586fb867d</hash>
-        <hash alg="SHA3-512">6fa4f81624d1edfb8e69522684ec342a9b036be468b00b159b9fc36383d8114774298411033c1fa0246abd1541b5fd6ba550ace6f1669303895b8281b629a41f</hash>
+        <hash alg="MD5">63556017e4cff73d2c9f302e6e8a1434</hash>
+        <hash alg="SHA-1">ae51b568735c19545b513cf6b1302178f0523232</hash>
+        <hash alg="SHA-256">44ab18e6b0239bcaad648d9f4a0f1d502ec2fa917806322b3b8e9036686286b2</hash>
+        <hash alg="SHA-512">ba5aa90bf99ce18061fb9864c064b2de9f1f3c91a7330ada704e6a7c3700e304898984abe9e89482c0319eee823ae78e6390111a308a75290d4526b555354c7b</hash>
+        <hash alg="SHA-384">e4f15ee0cfdaebe3326d80fd0372f8504cd7fd3b3a69fbb074bd57685ae03c13306bdb2d1f1c8bd53a3d510df5142a4c</hash>
+        <hash alg="SHA3-384">01c9a35a7688b0b2d05c16f8e9037fa84706c4294cf9e614cfbfd63ef018b2f569736d06ff9787787abf75b6988379fa</hash>
+        <hash alg="SHA3-256">1f4deb3479054c48ba83558ba52ed3711c78cf9c303b6bd733301ee922e1d201</hash>
+        <hash alg="SHA3-512">e6f056bb24a8942fd25d10fb496ee2b04863cad342537137cd40d47ee094be9ce6d7578731680dfbc2a0800127799784a92c2515ad8248558d3a80cd444d3ba8</hash>
       </hashes>
       <licenses>
         <license>
@@ -1129,14 +1129,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>A Java-based OWL EL reasoner</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">b272c655c4b1e2cc6ee30d920727c09d</hash>
-        <hash alg="SHA-1">b5bb49cf60449e9a2a40ae624e9b7468fff27f07</hash>
-        <hash alg="SHA-256">9309316cf192842825d7da4afa0bd31e53ad0368b00812f5a1d0824d22a1fe69</hash>
-        <hash alg="SHA-512">c12e84b5d353830047d7a45139ae80fef287f0ee543c9a8c838353c235e2f6fda1292e6fb011256a2a06a4daa4516bdf2fabdeb850979ac61fdc1de9099d8ac5</hash>
-        <hash alg="SHA-384">f586b4a12fdbfeb545d8b0835ddf0da1a7c0797cee1ce8e324bbb5c9faad92fbd1ab961cd5b0dd550fb6e2e26f85bb23</hash>
-        <hash alg="SHA3-384">a64fb47436dc312eca785c3af59f23092aa092e018e0a0cefb41010ff8470f8de50534abc53c65d8cac78d1d45e61bcd</hash>
-        <hash alg="SHA3-256">66a54470b5931629a6f7cb122d2d97b010b281ecfd849a18a3e057c07af55fd1</hash>
-        <hash alg="SHA3-512">b32c8c39d1b577a5b2922b2fe673e4fc5f9372fa3d6f9731e1910751df6779345759bfef79c5f95d8c298ee15bde8187d3c8584173ba265c1e60532c12aed16c</hash>
+        <hash alg="MD5">3ef20a1094a32b8367a73f1f7359939e</hash>
+        <hash alg="SHA-1">b3475eb429d98391b3d025176f2769047b3f55a9</hash>
+        <hash alg="SHA-256">f579ae6e234a06877319b6227dccc81eec132ca5d641e6ec01b5531fb2a30acb</hash>
+        <hash alg="SHA-512">db0d6c525ae387ee7091439c80fd7c12683fbb7327f4cee7ca8f16da1983c0b92f1299806352a8779893887138ffa16ed230b4640ba9904a2fe47f3fdcef1570</hash>
+        <hash alg="SHA-384">86fa9d693590a159dec0689fb7776738f85baca40cced34691a6531ba9abd8dec2d43642226b04d421336b060a4618ef</hash>
+        <hash alg="SHA3-384">82fbfe7c0e0f5197c86e36c9675728c391f47b72b746cb811c9d6063aaede3955e01eb29faad73018241c74da68644b4</hash>
+        <hash alg="SHA3-256">d2cc3468a465c92ea4dfdd58e66d4411f07950c11ecd8eda546cb55e18fc0281</hash>
+        <hash alg="SHA3-512">015f36347185d11c0bfbbb355d51bb5d061d97bfe041596c601d4189378328a2e76b8301c9e6b66f04e139335a7f9fdd7eda3877d957f5ce5061331e2bd478fa</hash>
       </hashes>
       <licenses>
         <license>
@@ -1164,14 +1164,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>General Interfaces for working with OWL objects</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">a14663810f491ad0810d4b60598f488d</hash>
-        <hash alg="SHA-1">5a8cf5dbb1eb03a461d30af4acc339d7cc972960</hash>
-        <hash alg="SHA-256">74f1bc34818b1ead8276697888484ed554fa3e22a662238c79e6985963612e5a</hash>
-        <hash alg="SHA-512">0c8d3bdfbcdf2cb88f7d61b27532e148b59abd6098790316972b844157198f8702983055bd037c6aaef5ba045547aa9543934c38a15c3c00a4cd34bd13ee262a</hash>
-        <hash alg="SHA-384">758fbc5481d56a5e36e7d4fc3cff5316023164b6c63048f388f38a2278592ca07a2241d4ab8cc35abf9fd9fbb7627d1f</hash>
-        <hash alg="SHA3-384">c8f1a7bbbb625556bd21bb9e5a49e823ff1b0f647a1601a54753f8c169609bf606dbb45431b1912423d9ad04ee77c060</hash>
-        <hash alg="SHA3-256">4ced6f4d9f4cec9c1109440e09ccb81f2e7a4ef181c96e56c6d35857ea101814</hash>
-        <hash alg="SHA3-512">1a55adab00132f88469ace5cc4c1fc3d3ab8a5f24ff52a58fb71bf392a297af83b85aa3b72cf42c7c2fd94d38be375ad66cef0334946bf8742d6bb117d97bbfa</hash>
+        <hash alg="MD5">32eff203ed0de70f3324bfe0dd9390de</hash>
+        <hash alg="SHA-1">d9f2f31b684c25a56040c7514fddb4e00a0a55fa</hash>
+        <hash alg="SHA-256">299b49e964bb91dd715047cd3094e2a5ca3f44ad0eb32e63bd80729f2d0d4582</hash>
+        <hash alg="SHA-512">c1586fbeefee865c26f969bce58092683810f4ab81a580ba8faa90424d289a2af96a55e07907c3e21a7e06b5acde9f24a132930a5d19dd86660bae56aae5042a</hash>
+        <hash alg="SHA-384">99c0d4bc9f15b6f88cac5d3693b09e1cf194de22e659789f4cba067ece8c7f2a2900e4824adbf168ebf7af508a22c113</hash>
+        <hash alg="SHA3-384">b3add996b545f661523dc873a92a67284bc7ab04c8f7b5199955082e883d4fe6767d1524aba44a865aaee9724a92f56c</hash>
+        <hash alg="SHA3-256">a0ddaac0f3c680e6b6595b43310b0dc6e36e83097c0e3515216c505adc9db054</hash>
+        <hash alg="SHA3-512">89ca6562ec14e0adee4454dd5846f5f91dbf734b955b416f0232e787d7e29f049cc5743f2dc1f7aa5db9bf9cbb70251df4cf31199ae55844a4d7f364f7240d05</hash>
       </hashes>
       <licenses>
         <license>
@@ -1199,14 +1199,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>ELK Utilities for Hashing</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">adebab22790e854594671df3fe23d885</hash>
-        <hash alg="SHA-1">2f29f658d9f3398605f9a03d2b38e8d98f7c6c5d</hash>
-        <hash alg="SHA-256">f9970e27484bc0b635ffb8b09c5eb76a52bf30919482153e9dcfac55ed39964c</hash>
-        <hash alg="SHA-512">a1009576123b8818dc86d0c45b1a50e5688ca99e78cf2db63e550834f45f0a13817ae08bad2f2aec7258d9070610d4a80135144d6197a27103d1f83fb43d5f85</hash>
-        <hash alg="SHA-384">86620536268e37e8a8d7a26bf12133698e9e075ade55b13b35cda46f674e3e25b7ad6e200292726a301d9dfd5bdcefdf</hash>
-        <hash alg="SHA3-384">1c9f0ea45ee62bd86a2937f7c9f353e0da1afe2cf8a8b9bd1fff3e5656f2edad756d3f03adba962446299bef248b800d</hash>
-        <hash alg="SHA3-256">120d49ac7a34413721491c03db033166146949592a5189de62b4c8cfb46a28de</hash>
-        <hash alg="SHA3-512">c9afbd73124ae7cd40082c27b90268bbdadba8ba300531a0fb815e1487163c922d2260a37e9c11395ad0c12b96e030d9ab76cd6eae580f7944187649a8b59e70</hash>
+        <hash alg="MD5">9928c27b24c2b7b8104fa8d60083592b</hash>
+        <hash alg="SHA-1">e08ecfe2d7f0853781304da2a23aab7de248d0e4</hash>
+        <hash alg="SHA-256">9db800506d5387d36ece829d6a9a3e832fe1f3513863151a70d473aedba81841</hash>
+        <hash alg="SHA-512">075022abe6cc9e4c82a485b6ceda27be1934f9988b2bddfe147ec31720f3010d0fb194d277ca0ac9e1a97defe3d5f22437d6ff27f8842b8facae7d54423b9014</hash>
+        <hash alg="SHA-384">a8c909480ab525781ce32ddae568e270003e042b2af519d3572fd888caf9930e341ddfcd24a6529cc39633ca28af53ac</hash>
+        <hash alg="SHA3-384">4757d9158de8260891e93bbf3ba854fd3e0c30932c8debe6e5f4de5b4abbf739f2429bce0f41c13dd141a4e775ac74f8</hash>
+        <hash alg="SHA3-256">d0698d20e35591bc04632431520dab710113eaceac1ecc017401778ca5ac56b8</hash>
+        <hash alg="SHA3-512">afb8315053598292bf023df9fb72e767b70dd8e2a60fde8a2a9e40777a294b55a6413259e5196152c3fe8daa97c511d78481a9799a49dcabb76ede5e8c35063e</hash>
       </hashes>
       <licenses>
         <license>
@@ -1234,14 +1234,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>The core ELK Reasoner package</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">bb866d026f1a4c551efdacc85636c4bb</hash>
-        <hash alg="SHA-1">f3a7fe9c9cac47fc461957fba429a05432413905</hash>
-        <hash alg="SHA-256">bfc7177f9a75aaf5f41a64c833014a343781bce6fd097275755f63bb976ea5cc</hash>
-        <hash alg="SHA-512">7826f17447ec3b545d0c56cac154f31337589ce8f3f25d6876080c8e9b93f0b6c049b10b49110ad29c042a0ed8e442dc4153d6a5c63df7c3d56d33a10b9b6092</hash>
-        <hash alg="SHA-384">ff4a40dc93747cf3340e7566919e6d201c66c965346f1296b9329102f39c0975020e68d5c65add1407702e9ae0cafff0</hash>
-        <hash alg="SHA3-384">5703cb72d55d34a8e765db8937dccb53f06670227daa59ee4b8ad2dbfbc8f2d503be52e48595d1d37b99e1e260068bc0</hash>
-        <hash alg="SHA3-256">6f37b4fc4995d8fc2805b814fe30451ac4a49d2e7a8ae344913228aa1ac80caa</hash>
-        <hash alg="SHA3-512">6be4ecd7b625bece07b7069fbd8d5c8eae3450eca9dfe987f37988715ba19bc789a5a623832d173470e47530e47d80fd1e3f22151eaf35d01660788ac4280cc8</hash>
+        <hash alg="MD5">fa9b338f5a62e571e64f97367a686f09</hash>
+        <hash alg="SHA-1">b9ac64be4d6370439260076005dc150cf49e0ec3</hash>
+        <hash alg="SHA-256">a9b872e775f99572969bc3529bc87129cad6e2dd1ea144bb6e6c971837ca2590</hash>
+        <hash alg="SHA-512">649c395ff3cf4cc5af044ae51aa435d41db86362b351b9b26d2069cb203d9cb7efd6eba75c5e716b5f60302e9a9016c6f56dd8a024d2e7fee875c3fbdbf04219</hash>
+        <hash alg="SHA-384">d9db17965b8254482fc4866fa6e6260d942eca1e01d5f96b7682846a5f514f8c228c58297f4760192bb2d13be4bb114d</hash>
+        <hash alg="SHA3-384">8409c1304ac586d5637b908a7acc477590b0f1639294031a76747062c9116240ac4b84fccc22cf01071124e36a685e54</hash>
+        <hash alg="SHA3-256">76a3c15f433ed3bea28fdf263d79dbf7e58cc8fa006eb367d5ef67ebf5ba9959</hash>
+        <hash alg="SHA3-512">59a142f1c4343623c4351bbbb06ee4454779ca713b0ba5b2c07eaa63ecfb2c7daaf067a18139f42097b72002809cb7d439018b7e137de30f6ffbdbc58b34b50f</hash>
       </hashes>
       <licenses>
         <license>
@@ -1269,14 +1269,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>Default implementation of ELK OWL interfaces</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">c8d325963d37f4d8cdac44364d41b58f</hash>
-        <hash alg="SHA-1">7865d10c7b3659669ef152c6b2713d96ba69da9a</hash>
-        <hash alg="SHA-256">47df0992c6f7f1d6b0956cf85b4c850743b3afbbbd93b1469159553138d51662</hash>
-        <hash alg="SHA-512">6155753f122e4ab0bb7c5f1ab6ebbdf8da8a8401e2c37540fb99d4721dcf8c834d6506a202b02fee63f04cc870f3adf0e42f6eded8c5ebf789322aa86aa12e3b</hash>
-        <hash alg="SHA-384">5b163a6b68777c050d92f7a442e0960c2bbbd995e8e730d309a80428c60400b43aeec56e0f90ed49c1a211167e43a627</hash>
-        <hash alg="SHA3-384">2dcfda2548ff28b94aca045b1f4eaa9e30c49fb3491c7b92005c49dca17932c6137c6fdff8321225ae9c1d5ee8596b37</hash>
-        <hash alg="SHA3-256">c9bb54b985509e7018749c22aefb2be271ba448950a5278d9d3d3c386e8c87e4</hash>
-        <hash alg="SHA3-512">b84f6aa31b8604a3e09336028b377b52c3bbfa367a5d66899990c5a854266c71011d77c138011a16fb06e25e614df07d4cad699655c8af8a310a4f93d590ba05</hash>
+        <hash alg="MD5">9b189ebc5ad1ea726c12f0738cca243a</hash>
+        <hash alg="SHA-1">5b5e88e86537fd4b5c5a3cad03353c471ef15bd0</hash>
+        <hash alg="SHA-256">5492ee82aa4ffa7b355044849eae5af225250f92c9c96622671d2b4e51d79e84</hash>
+        <hash alg="SHA-512">e90efb05ea625c5c40abffe40a6ea8cfa32862296e76fc3d4430cd5b6f6af022676921464f81c769e4f0917c559bcfd5dc9041837830e66a1c58cbed145b79d1</hash>
+        <hash alg="SHA-384">111fbd00257cd44f82c78a5b145d5dbd9e015e4fbc5f46950ea989ce4f1605bfce4fb7d2013e518d902f29a14baff5a1</hash>
+        <hash alg="SHA3-384">10f24eb8e116e35af2d4aa5b73b5b3046ed6b54444f886cfc532071b2eeb5fd703f724af93c10d96635863e43fbd3fa8</hash>
+        <hash alg="SHA3-256">d7e667842ec574f651dc194a948fa7af43daac84ba7f1acc29b778483398fd10</hash>
+        <hash alg="SHA3-512">1ea5d97ec21a1fa203be1eb1f1b153b6cb832454d269cf176d209d3fee106e359ae7e9a6edc8237b51dba8d088294d1c77c2c8acd774caf677d8a8c2f3dfcd67</hash>
       </hashes>
       <licenses>
         <license>
@@ -1304,14 +1304,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>ELK Utilities Collections</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">db5bca2cb3bfce64e63f5285d7a5320d</hash>
-        <hash alg="SHA-1">2770f208d7674569f2b7dc30d0f5ba966d068d7b</hash>
-        <hash alg="SHA-256">8db5b1b3f8f32727c5bb361dc2062c7fca7a24dfbc3a6f6fbced5485a6f4bacb</hash>
-        <hash alg="SHA-512">33c3081da4d0e86388798a43540e2c59b8764578364711d574d068c8a4497849bc4ce258102d6d0dcb0e3a3b137e1f01ab7dc08044c0cc48089e482897deb5a5</hash>
-        <hash alg="SHA-384">b78948a6194e874165bc6242c1d32ad699a82ecbe3d9fbda1c6b6a40250c025dcd0d9af69d8725f08a3a7bf314d64e4f</hash>
-        <hash alg="SHA3-384">ac4bc18540534bf58702a52ce06bbc7627c8a5b5e56c4c1045a13cf8db72febbddb2a5d676e0ff4ce1c3239586ef7335</hash>
-        <hash alg="SHA3-256">b65fc3cdbd9e23c15c353e88bb7cb69f0b7ad77d602e1992d664e0042496604b</hash>
-        <hash alg="SHA3-512">43f90d05a9ceb7dd609828eea5c7abf432f78377b5c3c4e4dfb252717aa1e6c24de931d57a808d79760948602e761ca4ee8676adbf8d5859e7a0200d8d8d74ec</hash>
+        <hash alg="MD5">27454c3e954447834d5d453d0cee730a</hash>
+        <hash alg="SHA-1">960449da6044f23697c258d8c5b2f30ddda4fb1c</hash>
+        <hash alg="SHA-256">ba27687cc656ee605c1a1ac7565a8a32a57e62304354adcd8e68a96a44dcb5ea</hash>
+        <hash alg="SHA-512">c483bbdfa5e0707c01e468630f752ddb77bbc8cd0d8ad95f5b73e537b3e7847b052a1b1bd638c533fc721b8bfd179a5fa52992a4afd8a528fe640e0bdd90cde5</hash>
+        <hash alg="SHA-384">98eeec15f55f15ac65ee70925c8aa0c70a7b3d2a6391bf53628c104753c78ae89fc81beae02d4014ea9d969bb48e1d8e</hash>
+        <hash alg="SHA3-384">675b8498ead7436c05eade876d9432b8d9bad2192efa239b99b175e1dab16947ff0a3861c176db20e4a12388af1bc733</hash>
+        <hash alg="SHA3-256">e287598da68aeb28c33b916e58f887390105a59a875d8db05dbd27bfe106a059</hash>
+        <hash alg="SHA3-512">4416500907b5b62963dc3c8dfb4f33dbfa4e1faa82c88ca1bc683dc5b4ffdce9220de6a97667f90226d8e9dc055a039cec31564706cd625ed11a627a35198bde</hash>
       </hashes>
       <licenses>
         <license>
@@ -1340,14 +1340,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
 		modules</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">af1ad459906e8271006b112607671afc</hash>
-        <hash alg="SHA-1">9e33002094c0dee7aa2db78e5559a468aa502099</hash>
-        <hash alg="SHA-256">d43a6905883866e121c0b880780ed66b12ae6e5ad99367672ba0d02b08cce79a</hash>
-        <hash alg="SHA-512">16a0bee139fcd29104270330f92e9d4af3a5239d33324e4eae8377484ef2541745013d5c8ecd5221df35a08ffc7aaadc395abd406e051bf694c6f6859de0968c</hash>
-        <hash alg="SHA-384">5dae6ae17f55159a90d253cc5e109038ae5809686a0bedfb08e944f8b2026a16b74b6fdd7706b55f17f4fae051aed09a</hash>
-        <hash alg="SHA3-384">22f89695fe750457ab526aa445fb18ef11ddf9468afaa66c3fdd430887f8bb5e6076cbc2970d74cfad6d22d4ffc4a611</hash>
-        <hash alg="SHA3-256">bc918a8accb0febd782e0c6bbae4f1d367b7b9c51ad50f40be077a9f588b536f</hash>
-        <hash alg="SHA3-512">30c12af803359733e450cc10a60604bf41c3e473dc75dd8b938de399ccbe5b91e29a91f3e525123c8a75da0f1c013935d124474b288d496ac0447020704cfde9</hash>
+        <hash alg="MD5">1d50a1b8afb919a9fc058709152e47a1</hash>
+        <hash alg="SHA-1">a6e9ccbc03b14fc83ad6ef5b8a375bba7e941430</hash>
+        <hash alg="SHA-256">756c630adc78cbb43ceb35eb0beb880bd25e8929ed43d53b82a352c7a185cc1d</hash>
+        <hash alg="SHA-512">3c24a04afc85a8117587e036aa334ae57a91bca65a3ef3c1441b11aa0cc06f593490aeb52559ebe0922361fae0328f1c0e125dfbcae4ac504a93fa0e19d07479</hash>
+        <hash alg="SHA-384">037ba7cf100abe54202af95af3418851f74dc742964e18d2ebbf6b3878ef917e15198d5ffd4650fd3dd837fa87ef035c</hash>
+        <hash alg="SHA3-384">a6fb6d141225d79896a3a3d290b46bb77ae9e12f4f857ab1f941579905ef890f3ed7c54f1d25b74f1c8bd71c74cacb71</hash>
+        <hash alg="SHA3-256">1996ca12b27cf7389231cc7e475fc6e15bfe0f0855d2b01f387ef29cd9f59f6b</hash>
+        <hash alg="SHA3-512">9c6f8682e3dfd1a27acdd96df45f2fad0554650a75bcc0b97be64a6c9549e788a32b4c0a656c453d64df927a84ba569bbc7218f27dbf54dfabba3319330772fb</hash>
       </hashes>
       <licenses>
         <license>
@@ -1375,14 +1375,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>ELK Utilities for Input-Output</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">919f5051d3875d329c819f8a0acf098f</hash>
-        <hash alg="SHA-1">4dfc68c8a5bff218dbc4121f6844fd1332bee634</hash>
-        <hash alg="SHA-256">6d05005d4fb1c7b174138e86b6962fc7e85a10218d917f85d94e60d9da70f777</hash>
-        <hash alg="SHA-512">77a51fbb783938f2a4b43a20fed700a9602a855bb5d47fff3a1bc75e96c6eeb223575cd549eea145cc8ebe5760285f3cc3ac9949fe5659719c4ccdd189253a24</hash>
-        <hash alg="SHA-384">1d1e49a6202c677c70b0af585db6d302b33606ed2529d0fe291c4b73563df02cc6a3469fdbf04f76bd18209a10f9dff4</hash>
-        <hash alg="SHA3-384">64fbbd623e379e6f09d5d32d276a3f69519858521f3eb93412f4a5d48b70cd811ac0effc558af31dec98fc5bd79f16bb</hash>
-        <hash alg="SHA3-256">5cc27882ace8a22b52d952610b47bda168162015990812597275f931c3140411</hash>
-        <hash alg="SHA3-512">705485b797cbf987193499167cb5d07c7d85da6d6de4fdb0f3a2228ee4c601d64ad63858d95ccb086ad930a63346ddb95d968fe2aae8310b643180b34edbff97</hash>
+        <hash alg="MD5">66f602708200f70628a6fd1bd1806bbc</hash>
+        <hash alg="SHA-1">e9bdd4a241cb83ba553b6580c996c4aa957b52c6</hash>
+        <hash alg="SHA-256">29e6fce60ae169161f4ab2fd4c29cd0ff5dcde0097463b3118bdec45464d186e</hash>
+        <hash alg="SHA-512">5cefe094030048b69d2f3e2d62c810153f3bf5f0368a152af6a1cfd7558a7db5e2882e48745b9ebe51ccce08452048ed7f734c7f53d436c4961b3e20802ac774</hash>
+        <hash alg="SHA-384">99a546a4d552db76a7c6f3c486c5ad01b80ab3deb041951eb638ea7507d9cac9b01b4186729369a21b0e7abc1dc77031</hash>
+        <hash alg="SHA3-384">3805e49002bccf4d9d6464a314d5395d0aeb174cdb18559dacfdee64ce0583dd519a0754a0261c139c610fdcc205fb41</hash>
+        <hash alg="SHA3-256">f9367bb85209401806a6b79b4480827a9ea1fd50f0524f263cfa0989d7cd5743</hash>
+        <hash alg="SHA3-512">17fd72ca0d1dbb1bcb66d6458a564147c18e2b7f035613d2213c7f899a5262c1c94a5f4ec25b7d3e31b879b12b2fc7cd1d87aeeae5f92a16be3b59879734afb2</hash>
       </hashes>
       <licenses>
         <license>
@@ -1410,14 +1410,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>ELK Utilities for Concurrency</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">5229af2189e6d10d34979cef88eec960</hash>
-        <hash alg="SHA-1">58a0f3c04b53e5606d980ffd0b0157c617708f2e</hash>
-        <hash alg="SHA-256">2c12a216a16c208d426896e2e428a861a557c410818bd5f695a0bbc13cd42946</hash>
-        <hash alg="SHA-512">d923f12e62b3712b3d8222e56a3db05b896f30d1d9418930c3571f8929e35a77deeee7ab338a4113cde93991a5846d2af1d8e971a182b0e1918df391df903e29</hash>
-        <hash alg="SHA-384">81a28bafcc1abe9ce70e3e238c275cc7faffe4d2d2a179867be4a029a16dfd629f9f4cbeedb6b456e00e54632916d00d</hash>
-        <hash alg="SHA3-384">ca32177cae4671a1af17db09ec76df1d2962d1556648b7bb51042cadf3f001bcc33a35afac59c7747ca3db29d2737509</hash>
-        <hash alg="SHA3-256">66b5dd2ff11c350aed3bdea13288052a391b1376cc76ab90abf6c7cbad83e237</hash>
-        <hash alg="SHA3-512">8a34436dcf4194996662709069476bd6193d504dadacd46e00d43ba97183f50b1e740bf60ee47240ef53589e4b856a6d7d49fba5fa951d1e14aa9d248854e0a3</hash>
+        <hash alg="MD5">205f061f3878ed32f894f563b0b99262</hash>
+        <hash alg="SHA-1">c35c938856f8856b6031a3aac6ebb63beedf44ad</hash>
+        <hash alg="SHA-256">efd3360374fd227d21d90fc2435c1cc0efa1587895e7d87c2b3e33eafdd6fda7</hash>
+        <hash alg="SHA-512">57cada4c7651668d02c2f23c1a007dcbbd8350d607ff716bb5f556ec1e4c24c2f2f465d8143f3776ae300eda20142b09d0d032025afa822b75686b3702f6942f</hash>
+        <hash alg="SHA-384">995b8edb0d4680ffbf2da62345935a03351d9119163d2bb978b5e14173c7eeb1eaf497148eabc899183e1873b7708cb1</hash>
+        <hash alg="SHA3-384">6b5a77237a22f9df1beb0ee808b680ead5793b96472107487415f9f52c4ab84030588c58f8aa6f051c2babacad430ea2</hash>
+        <hash alg="SHA3-256">39ac59ebd03b5d480530907ee992b9db36bdd74e90517e1b04cd534d0e99e655</hash>
+        <hash alg="SHA3-512">5922306daa589bd88c01de61fe376b5a8a66c36526bcf076d0b828e66d208f46b2d93b47a02aa9cae4317cee1fdc99bdbac36ea9d57466ac4d49ee7cdd9e2777</hash>
       </hashes>
       <licenses>
         <license>
@@ -1445,14 +1445,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>ELK Utilities for Logging</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">c20824e43c4854e3040f42944bf7ee36</hash>
-        <hash alg="SHA-1">414ba1f04f58de2f503306242b72f390fd2ddbf1</hash>
-        <hash alg="SHA-256">9d9ab547a50a62cea01e9a3e5a9482f6064511babbbfeb36b233a5516ee5300f</hash>
-        <hash alg="SHA-512">46bd65331a4c4665c38c70f35a9718d2fdf629512e43fb37964bce6483aff9bd53816c347b2be1a2d4947ef33d68db82543ab703017635862121755c298abf91</hash>
-        <hash alg="SHA-384">1e84edf967c34f1f0d3ee589f20e440df63ecc56a292839b8fef423e8163d3b750b0e9bcf8a6c5fd6f3e3aee645f88bb</hash>
-        <hash alg="SHA3-384">7d1f0a20b4a986d254375d7ab8add29d3841355d03b8a9e407dc34b20a7c6ef77b7661b73bcbccc39ee30147318982ba</hash>
-        <hash alg="SHA3-256">c6de3ec3bb547041cd9e4a415950ef18b3d97632340e93b104372a53aedafa66</hash>
-        <hash alg="SHA3-512">8a7e32370d049c4d98b04dd32f4b321f8ca6f753ade54307548f23322514e6806c31269ee3dc791634ed43d7fe2b0ab878d2e7ab9ef4773ffb846593471331b3</hash>
+        <hash alg="MD5">80d5cdf73fd14a8dfa618a32e6e0aef0</hash>
+        <hash alg="SHA-1">4e78ef7d0d702303a11ab84de7b2ae1160756e9b</hash>
+        <hash alg="SHA-256">7cb67210b3bd7b42671fe13d247dacde1d5ffd4243802e09455e6599a8a4541e</hash>
+        <hash alg="SHA-512">f64d170b8bc720d0a96f2533ea368ecd786b3407edd4479afcadddcd777fbe32c403bd7bb79979075d47ea56e361863bb661ae44b6b6bd4967f4ef9f52ea2292</hash>
+        <hash alg="SHA-384">b97e164a0372f8de5fedf228accf859a2e24bfefea4289a1c764952150cb8f5adfaee54fea3db3efc7d45a6ecf151beb</hash>
+        <hash alg="SHA3-384">c79b8a1756e5adf7d7d9bc673c9be9d849dd6ebdb06ee3518dc37bfaf84fa8089497c7debc312454e1a7a655a9ee0a90</hash>
+        <hash alg="SHA3-256">acb22993302e258c562186064362ef1e18f73d6aa7d85896b39340f37d39f271</hash>
+        <hash alg="SHA3-512">de08be85bf9f1da5e6d64baeb79ea1a5830c752dd0d2a65808129f6464e06c466f22668de559aaa31cc71dadef78ecc03ca65615d79977bbc50067975e9ffe18</hash>
       </hashes>
       <licenses>
         <license>
@@ -1480,14 +1480,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <description>A Java-based OWL EL reasoner</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">b602ecf6888372a9539c1196cfcdd5a6</hash>
-        <hash alg="SHA-1">528657de1ade2c362f9739a4efefb9570c379618</hash>
-        <hash alg="SHA-256">536d6f1450a363a09205268b490b58f26f600f069ef24ba935c011215726ec40</hash>
-        <hash alg="SHA-512">b845a86b1733bb3707be75fe75dfce96781db6e8a51f40c562ab506ffea90d5ae166ad55d4ff4e97f6494adbffe1ff12c7ca3255c2e356e932b7cfe7f90605c4</hash>
-        <hash alg="SHA-384">680dffc220b1fe6fda3eecca59bc7c7085e0b3d0fc928d8301351d5926811a7b8533b86167477423e4c3c703e170fcda</hash>
-        <hash alg="SHA3-384">7aad8ff7292eb73e81c71edb16b64d85f242c37fcd6f7925d87e00b767b01e511571b0ba2b9a3e9427a3bcf69ef888cd</hash>
-        <hash alg="SHA3-256">4e92c9756b7e9c89df5628c08f22dedf4eb7acc4fd32a9243cfdaf9b79caab9d</hash>
-        <hash alg="SHA3-512">378e2ee0fc288a1ac3d42375a0bb53e1ced85e17e26f9f3f8d5fa84942fd4c99e66574d85b21bd6edc5f6916d01de17befea07fa9ee809039a142a401498f3a6</hash>
+        <hash alg="MD5">024312bb4f0d4228a9afbef4f5eb8085</hash>
+        <hash alg="SHA-1">878968aafc27cd858f5690573030607c07a4aa12</hash>
+        <hash alg="SHA-256">78925b24ffc0b8fcd33199922370fa7405d54687aad9ee8c6204e94aa6a5c5f3</hash>
+        <hash alg="SHA-512">2b33f90fe49625cd35c8ee7dd5c01098a474ce32d34874c615a8b316207c2bbc8b5e1928975b43a5147ecf99e5308ba5d4bb7176d48f03e448f80baa2983eff7</hash>
+        <hash alg="SHA-384">8f4ba69081a00211330d2144bad67afdf6567738bdf022338ffd598ea4adedee4457b8e2fd0ec5b8a7d0e7124fa8d8aa</hash>
+        <hash alg="SHA3-384">f620b5c22f7a77709d0bd0e7a3c75b8068741256d627045b858c06b6d9b4d230bb5b03fb6b03f2b2d307ec97a91f1d40</hash>
+        <hash alg="SHA3-256">80d44fd3dd79561a6506ca0db0806f6acd7624acd5d4c805b1ca4989dbe020c2</hash>
+        <hash alg="SHA3-512">a55e0b180fb055929270a2ba5af631f6729c1650c3471080b291b413bdbdfe85043343de5d10680972cf39cd2646bd2f5f08d8addee1948c7b025326f2918dab</hash>
       </hashes>
       <licenses>
         <license>
@@ -1518,14 +1518,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">ecc98750d898661916313083ac587e62</hash>
-        <hash alg="SHA-1">d816d936994f46d7596143f48ee1768a5809d20f</hash>
-        <hash alg="SHA-256">f60048370c64d947ad83c80f29fc7e9f626289474c782ebb807609171f462ecf</hash>
-        <hash alg="SHA-512">1e9f1f950ff95741aa673a9a235144e7ae3fe8b6d97b668eb79182320a035d8088b3f3fa915b3e52585167656ca22f9c37497f0e7b228af877f7ce7d77da07ec</hash>
-        <hash alg="SHA-384">fb19a9f635564b4aee4d02dbb802c0c532d058e35d8af94230d365845f7fc179287966caca4ffc0ed4da7f1c3c8e5736</hash>
-        <hash alg="SHA3-384">e036d40540be0adad55d03ed9b6ef0a4666650aa95d85eb645e0c056497368d6a05f0ba1dfbfc4b4794b9c2e56ba3aff</hash>
-        <hash alg="SHA3-256">75317a5ef2050a864d7146e7b25d0d6e7d5bfbef92c1ab586edeed0e574880d8</hash>
-        <hash alg="SHA3-512">63243aa14ec6650eb8f7b26327f6710e14d36d69890c75bd66519281f2cf89a458755ad75d90be5f84d3d14803ad80665ffe4658d32c56893cd688182275b256</hash>
+        <hash alg="MD5">43a84b4fa67bb638643d99de18afba69</hash>
+        <hash alg="SHA-1">07ba2489b82a452eb61833c0e8668692ee8b4653</hash>
+        <hash alg="SHA-256">d55adb83d66793dad663c6b0d4c6b69acff406ea5d66c239296bc99b6572fb6b</hash>
+        <hash alg="SHA-512">66f9813d151601ed5db845a4c28961c1ff434146650bc6f1c867ea46996a202951d3e4074e060139b28d076f6e18df9fdbdd546994921fd2231dd1a4934e3154</hash>
+        <hash alg="SHA-384">8ea88fb5af024973925e04db651c172b03b53c8464d6d08b98d3520aa328bfc0a8001257929386904cb3ddbcdf8d14ad</hash>
+        <hash alg="SHA3-384">6f4d1787d6535c9f87e46d98f7f6ff462cd4e74b1a7f750f94de966ccec3c8630450f349f27ad792ed2e7089d6e92f57</hash>
+        <hash alg="SHA3-256">69bcaf74804db1244782e4645d07b57e5e6518aa5df4be4e2839dd9d96bcf7a3</hash>
+        <hash alg="SHA3-512">6b32045bcb2b570c17800451c130642f03f457f01b330120633cfbc6832d1949ccc637cc20023b5ff30cb3159facdd6ac7cd1a249bcfae40389b03501578c0a9</hash>
       </hashes>
       <licenses>
         <license>
@@ -1559,14 +1559,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">4b656350c08f7c8a687926f2d93b579a</hash>
-        <hash alg="SHA-1">c3a59af2da9b044abf3b8cfc5a8d51d8f5f5213d</hash>
-        <hash alg="SHA-256">08891c3a45c6853a46ba3ba34b1f96627b826c1903484e194f8f087e621bba52</hash>
-        <hash alg="SHA-512">ea0b636038c04ed396065baef78eeb01509ed529a41bcd6a1144f0fb8331bf748747771a8519232203269061713f1989d240843b491fabe1a926317846da8dfa</hash>
-        <hash alg="SHA-384">fec8c033b8b7763d67055bc1b4878b98e9e76aec28e5fd1751bae3ab112f2c0adf86559e120373e15fcd6d872a64f54b</hash>
-        <hash alg="SHA3-384">07b766f355505c52eedf78fd193473bdc9493a4983a1b6be0bcf61ad839ec800bff10bc2da9338225f324429cca982df</hash>
-        <hash alg="SHA3-256">ca242b6ab051fdc92b7ad9ed0bb49da8066535a89ce034aec3860bcce0c204c8</hash>
-        <hash alg="SHA3-512">e52e5edc6638a16a69c711382a6596e244c4b19316561a0d354fa0d3592ef03352b4700c6637921ad427b98c8a07167c0e9b35829f35005cc118046ea2c6b4f3</hash>
+        <hash alg="MD5">d2144a1f188ec4790ff280a5d17ee1ed</hash>
+        <hash alg="SHA-1">bcc60492357466dbc00ac969f7ee3aa674b1b62b</hash>
+        <hash alg="SHA-256">156248a328fd4b67f0b43281ed7745c6fbfa3b9d796f4906dd6713163fcb131b</hash>
+        <hash alg="SHA-512">27625bd69fe0a8c8e1f2d8981cff0650898a66c6f6af3b033f4b82691a065097900de5573f5269618eac1d6fd697882bf8c3235b87b494693059d0e34787f32c</hash>
+        <hash alg="SHA-384">0129d601acc206ed099cd17523f1da0f87174edec905b1bc4174977c1f53770488b01bc769d13e4ee61511ec4802cfdd</hash>
+        <hash alg="SHA3-384">eea8fa0b056f99d88ec2839037e988327a63e45ab11f0bd2eb16fd6630daaa3ef71ca620dd09887d97fcf14fe36beb99</hash>
+        <hash alg="SHA3-256">fdf3680ea85ef7a930aafd95bbfc4772c7f910e3f83f2a1ddfedbdcfc64fdd93</hash>
+        <hash alg="SHA3-512">032f33a7cf88f3b2d2cb9a11d31aadc95866b0893a8e5ad2204d6aa859963f87c7d3e0cfe899384c85c77cbc0334f9a59d9f798e669e61546406007e2ca6cf56</hash>
       </hashes>
       <licenses>
         <license>
@@ -1880,14 +1880,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">02dd493ebb51ffdeb70390d77e251f4a</hash>
-        <hash alg="SHA-1">27e121588ec81d47a8bb6a9a8dbe5ac01d3cee9d</hash>
-        <hash alg="SHA-256">9aa3815ff8a500f4d2ba326d599300693a37a1afda9e6d9dedd2b8c11d287b2f</hash>
-        <hash alg="SHA-512">4795a04a34999c546966d231da51467e021b90dd9f0ef7af5711f9bd53cb19da014b6b2e5d84da04b83c1458d55c56e9e5b08844ec5e5befb1470a83cf66db63</hash>
-        <hash alg="SHA-384">7237461bd56fd9830f2ff7680d11277485a44714bea7a1f97b4fd297cabac2e90bf0a1b52320e7bcc89c5632f8d75554</hash>
-        <hash alg="SHA3-384">b160f6873a17e111e907021af2a6ad828fc1645b70158505d386108c64a9617b4f97ed04cfa7e2f128219b95188d4359</hash>
-        <hash alg="SHA3-256">bcd2d85f24da400b5b3ffd40660e5dce0fd79bd75939b0154f20e27e4142d8c1</hash>
-        <hash alg="SHA3-512">ad7a1e811b0cf969f23adda1247e64966f4c0219b8aecf65c7dbedfab8dd69fed03de04288fe7df39fa43b205a60df9aa5fb2e0352a65a8c83e33c714b76bca2</hash>
+        <hash alg="MD5">7ac64befb00a05863d0130662dbd51fa</hash>
+        <hash alg="SHA-1">c853fa006e245e73bc3e30549a15f7310ef40773</hash>
+        <hash alg="SHA-256">3bc9703b5a79c4796b2bc0d17b6dca7a5ce3706944cd76dcb7f3b70adf0580e2</hash>
+        <hash alg="SHA-512">729bd0d8f1a3edd95f39733be78bd722e686b42df3bfb03c31784aacb82da14718f12708b74bad406db011cbffa83f34fc83a01e3ba2dc698b15ab955b15eff6</hash>
+        <hash alg="SHA-384">0d6e6f9aa95c93e3fbddc5ffd4e56b75d6aa71cc285e13cd64da1e1b166c0a55df3c664790564d0f5d5c327ad6aeafb2</hash>
+        <hash alg="SHA3-384">71fddd8fb89317904bd4515f8d556db70b8b5d80901842de5ca78381d829595627d48ef895927a132621b6834d174058</hash>
+        <hash alg="SHA3-256">a16e8e7bf5e5b77345de2c9a86056e007cccb1ba42e062a1225a296cee8f5efd</hash>
+        <hash alg="SHA3-512">08714d41cc4413586f2335903a3ba615035fbc2b3821ddfb625c84618c8a129d9e1a862c76612d002fbce380c5386aa7357282b023ac3a9ab0a7a4f4df08d191</hash>
       </hashes>
       <licenses>
         <license>
@@ -1921,14 +1921,14 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         that can be used to harmonize other standards based models.</description>
       <scope>optional</scope>
       <hashes>
-        <hash alg="MD5">89864124392c799fc501e1e0d5f2d269</hash>
-        <hash alg="SHA-1">9cf8bf2c287c18a16d30ae1048596044b015da46</hash>
-        <hash alg="SHA-256">b384b81d1088fb801ed59667ba992ea1c957b1402812dc4e0c68d4ad2fbe46c0</hash>
-        <hash alg="SHA-512">aa29a2ef4ac25cbad1eff44af3bebb2cd77c0eac8565eafc448d2dca9e1d0ed0e38662588201971abea4e24c1740dec8f2316bad7faeaa029ce41b314debaa71</hash>
-        <hash alg="SHA-384">98931f132ca8bef915fac258d5f41d00cb27c014635ec24f0d68802b5f4cb1724d33703108c7f2b95646ac51a6d5c79f</hash>
-        <hash alg="SHA3-384">9824339396e3637d934790499f4ee942a96e6f4da98220c8a467ed29044cf92726eb9715b9148ad1a9f83e59cd2b7926</hash>
-        <hash alg="SHA3-256">d6d6e33183626d86423d35d7d538b33f8c7924a4faab9a97acf239908dbf93d7</hash>
-        <hash alg="SHA3-512">c11a649c3521388dc735265843b68eed4113b156e647560d2a2d6206e0b04abd41604b9afde7b708679224de474e0310787e76788e77cb37e41068db5da68cc9</hash>
+        <hash alg="MD5">7de0b406671bf425c1b594a849bca87f</hash>
+        <hash alg="SHA-1">69e48470bb78d01e8db3791d82f1d835dbb0e14f</hash>
+        <hash alg="SHA-256">efddbc1b7d8ed3c00e02ce5ade34bd2e2996f139c4bb1053a1c3ac93d8ca3910</hash>
+        <hash alg="SHA-512">357daa62b5d90c9d18afdf2df6d36aa3c00ddcc423aeae9d5a46db940a135edf7e6013c4c9fbfbe5d2ac9953438404ada02db8cfb2b0b183d046a07a69dec9b8</hash>
+        <hash alg="SHA-384">42ec4b0525ae074dd0ede6f5923915d98bf4835da2c61f1260dafec22a24366c86210be84731ec86c1f01399fa65ac83</hash>
+        <hash alg="SHA3-384">58fb9415f18b15e1bcae1e5e99b7181f0e43a68435d697205c051a2e2268e6e95558091580f339d0fc1cbacf2920c94a</hash>
+        <hash alg="SHA3-256">20fba1698c143d63a2cea13a567633f882a711d122c0b56c500f00e69286e3b6</hash>
+        <hash alg="SHA3-512">41d67289280a3980b48eb25dcbd6436eec26ed52600790362795f68c18df473e764b6a4c24e408347ea9221a1abd8061587a41bcf1dabdc9e2dbe0a368c7c5f7</hash>
       </hashes>
       <licenses>
         <license>
@@ -1951,31 +1951,31 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         </reference>
       </externalReferences>
     </component>
-    <component type="library" bom-ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=claude&amp;type=zip">
+    <component type="library" bom-ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip">
       <publisher>IKE Network</publisher>
       <group>network.ike.tooling</group>
       <name>ike-build-standards</name>
-      <version>268</version>
+      <version>287</version>
       <description>Versioned Claude instruction files for IKE projects.
         Modular standards (Maven, Java, IKE-specific) distributed
         as a classified Maven artifact.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">b53d7df505f3a4c179c23148cfc70c1d</hash>
-        <hash alg="SHA-1">4698fa5e91db54dd596f926ec242f8886b723d8c</hash>
-        <hash alg="SHA-256">85b8109638fa29987bca728d16c5bc62435823f265196fca716da2c3d04a1d43</hash>
-        <hash alg="SHA-512">d5ceea47302e0e9c51f381d24f68cf51e6b52354375dd5484623563e21c4a8f9cf421865b16e42aff5e6448f35e44e089949f19c33b3e31f356258b323575f93</hash>
-        <hash alg="SHA-384">909fd0a94bee51dae27ccf4b703d2d5cba43c8a02f770e0fbc9200589b6bd9eaefac3dffd13e1585c551ba6f912b6739</hash>
-        <hash alg="SHA3-384">0c7d26217f1b72cae3f9815b8903f8f20045ea7dc1ad0498233638eeda7a8f5a228a625b979dc89a932ce16f9b218639</hash>
-        <hash alg="SHA3-256">f11ba51ad18c0f379d4904367b050866f179208748a1e4e52c9cf0b7bea71c95</hash>
-        <hash alg="SHA3-512">59ff7fffbc8d75d3435afc23309dc74ee83a448bc7df881082de958267b96d92b73eb37596b8a219738f2b4aed981eb6338aea721bafbc4404706b6f88764e15</hash>
+        <hash alg="MD5">813cd80add3850b572ccc5ed1da47f56</hash>
+        <hash alg="SHA-1">ee496f660fd349160a6c2719d3abf92b158e7929</hash>
+        <hash alg="SHA-256">83e5d6e1c42787b76614003ce4d5f11c4cb3410e747360cc0cc139684cac71bb</hash>
+        <hash alg="SHA-512">04ee1b328b60cc6a0ef149f69f9a91c99d5b3664034ff217f30f9caf5cb183a17f917bb1a9169be12b4fd725903c491c691bdbfaafd443d3e2b758d6d41c2e3b</hash>
+        <hash alg="SHA-384">ceb28e819e9ef69156e14bcd54f871da517dd96f544f187c668b17acdc4e89a4b78e081a15868c1ee88932e57b6d8ac2</hash>
+        <hash alg="SHA3-384">15e1b1323e07589cf43288a71c65e6bfb93bdb597d0b665d42a234ad23ffa041eb8b669fd18a6f0cefea44851bbd652d</hash>
+        <hash alg="SHA3-256">a6fcad7e4530fe7552668fdd72a51278dcf2cdc4ed0132795cb17d2b475667ad</hash>
+        <hash alg="SHA3-512">5b3877b4141e2e740073780518a9d8c80abdb80b77a60d0dab873d1df2fb4f72b0db19a2e713eebaea5c5c8483908d3c9a5b2c7795cdc6e9bbc08dcf145d5adf</hash>
       </hashes>
       <licenses>
         <license>
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=claude&amp;type=zip</purl>
+      <purl>pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-tooling/ike-build-standards/</url>
@@ -1988,31 +1988,31 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         </reference>
       </externalReferences>
     </component>
-    <component type="library" bom-ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=config&amp;type=zip">
+    <component type="library" bom-ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip">
       <publisher>IKE Network</publisher>
       <group>network.ike.tooling</group>
       <name>ike-build-standards</name>
-      <version>268</version>
+      <version>287</version>
       <description>Versioned Claude instruction files for IKE projects.
         Modular standards (Maven, Java, IKE-specific) distributed
         as a classified Maven artifact.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">0657fb50c3e047aff56aaced82fcceab</hash>
-        <hash alg="SHA-1">486627f6fdec9e5066ef7980309df7d0d8551e19</hash>
-        <hash alg="SHA-256">af487daee6442e3cdfb1b5215d493b8de44b4aef25c8777abbe0167d70cf225c</hash>
-        <hash alg="SHA-512">b28322054bedf9a1ee49308799a4156b38705de2cb721d5642ec5c7eb149da47522e9b77fd5209aeec8e4584a376b43894f4a5eab16974424c964bf545cf1026</hash>
-        <hash alg="SHA-384">58a334e6ce3fdddacef358552e7264b41806f59738ce375f72a1abb81fdbfe52caad9e06628779d0bd03b14837dae030</hash>
-        <hash alg="SHA3-384">785a708db2e7de5829fcdb67ddc6c2b69bc6bef453412c5913f9aac49c924b6f0c651c86ef0d9925f7682d21805c046f</hash>
-        <hash alg="SHA3-256">14331eb982645926cc1c243eb69120cc96620065a8b8ac33f5f0f7b3537c8a67</hash>
-        <hash alg="SHA3-512">56a25e224a4b06ce025913a26447da81922f9e68ebb06e14b0c85512265a3a2e9eda2ef366745d6f8932e3eda7b43b1d072f792ae1aab4fea3d0adfd07a34cc4</hash>
+        <hash alg="MD5">c517676fc816090d28cea2ec643508e0</hash>
+        <hash alg="SHA-1">930ff9d06549f52282d059b47dafffd3ff4820fb</hash>
+        <hash alg="SHA-256">9278bf9ee46839af46cbf486e88017fb309c81bd9e0d2e3dcd1be395d0786fc9</hash>
+        <hash alg="SHA-512">2d06c7ac1fc21dfe6ce3dce18ff08852b90c8c82386af8758d9324a9de3f64da8282a6d1a95ad1ac29959b2071abbacd3ba8ebfc938ebc35cdbb37a2e83526c8</hash>
+        <hash alg="SHA-384">1ce4de15601918a201fe1ddb9c30900a159327666092e850324a28a051a9aab288eba3e664d9dcf375fa6258039638e4</hash>
+        <hash alg="SHA3-384">140c1249b10541ae9a59ec1f67b60abd49305fa2af1e857ddff8cb5ce3b9c76571e1ac59a5be7cddfe6bedb1e5823e79</hash>
+        <hash alg="SHA3-256">3a701f473ada95af69c08e8f222d15e981aa4cb455897ac99f704360c980a959</hash>
+        <hash alg="SHA3-512">18c653c8dfbb2dafcbb28704ae622bce18b7bb2cb0625feff25711f7a44008c3eaa0b3baf876e6a47b7fa763bc8c54151b57098b5b57aaaf4507009e896a8fee</hash>
       </hashes>
       <licenses>
         <license>
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=config&amp;type=zip</purl>
+      <purl>pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-tooling/ike-build-standards/</url>
@@ -2025,31 +2025,31 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
         </reference>
       </externalReferences>
     </component>
-    <component type="library" bom-ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=scaffold&amp;type=zip">
+    <component type="library" bom-ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip">
       <publisher>IKE Network</publisher>
       <group>network.ike.tooling</group>
       <name>ike-build-standards</name>
-      <version>268</version>
+      <version>287</version>
       <description>Versioned Claude instruction files for IKE projects.
         Modular standards (Maven, Java, IKE-specific) distributed
         as a classified Maven artifact.</description>
       <scope>required</scope>
       <hashes>
-        <hash alg="MD5">1f89bdad00db12d279901b65a09a725d</hash>
-        <hash alg="SHA-1">fc72b1ab3ace0da21dcde2a869ffc7686092e1fe</hash>
-        <hash alg="SHA-256">63e7e6f58be81dddb540d1e2a1ffed64f0a608515d62d05d67c5774230f8d80e</hash>
-        <hash alg="SHA-512">ada4d165709f953f73ad1a1a3ff4604308c3059bf67dd60afb49a92f6ff1ae906dd3dd8e3dc15d32d26d43c123ba272ca6587b8d55674db484d66426a95af28d</hash>
-        <hash alg="SHA-384">7d79a09b09c2c8814c881f551e498f07dd618379753ce5be9bb0d5232e67bd79e444b67cca1d50ead31c34c0f23444fd</hash>
-        <hash alg="SHA3-384">6073ec50ed1085ff609cabd915d7e7092444a343a18d9ab357dba4f1b0351947a46cd8ae6f0a54bc2d32b7ea717932c7</hash>
-        <hash alg="SHA3-256">5d13b12b1a41a256c4e852857e543214cdace19441bd3fe2ddc8218231fe401a</hash>
-        <hash alg="SHA3-512">d037a22aa17fe8ce02ffe3ec967123697c9593fda617fbe2bd3fd307931e2e05875296281b97acb2d82e9255d56d75a8266dbb1625a6abc3602ea321f530e4e6</hash>
+        <hash alg="MD5">331c4492d0a06d7f98165647d2b34489</hash>
+        <hash alg="SHA-1">4629834fa26a9a24e3294b97c7256270a176208a</hash>
+        <hash alg="SHA-256">e7b5474a2c0a2c046b4dc9571bc477e9e823d6deaa1251cfd0cc35a3316455bc</hash>
+        <hash alg="SHA-512">0b7b2ebd6fa3c60b35c7a171ce679d65b0b8b086be704d1bcc0b957e4de9e7fcd7b352f8429ac1496bf2d47a665e554c051db5914bf5ab14b00542191a02af10</hash>
+        <hash alg="SHA-384">34f97ff9fd7b05185e8db3234923dc6e936525669de02fcd333499ba1e2a6563738e2c037544616ac3a0d79f06e3d81a</hash>
+        <hash alg="SHA3-384">45945cdb7231d4528de34a9393f6e3c799bc18568963909414a9989ca26dfecb4cb439960d58e9fb4a3b6bac65af8458</hash>
+        <hash alg="SHA3-256">92fd3a5073791266dff7bd7086c6576ec69e5e532864aab7da7bc61aca42a53a</hash>
+        <hash alg="SHA3-512">c9f2fd089192d084ef6ff66ab307eb34e046ea61112a1dde7ba21dff56a9759f9f694f4eb60a2144397596006b994ec0af9e5db754997d816643234db0c227d9</hash>
       </hashes>
       <licenses>
         <license>
           <id>Apache-2.0</id>
         </license>
       </licenses>
-      <purl>pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=scaffold&amp;type=zip</purl>
+      <purl>pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip</purl>
       <externalReferences>
         <reference type="website">
           <url>https://ike.network/ike-tooling/ike-build-standards/</url>
@@ -2233,9 +2233,9 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <dependency ref="pkg:maven/dev.ikm.tinkar/common@1.127.7-SNAPSHOT?type=jar"/>
       <dependency ref="pkg:maven/network.ike.foundation/ike-terms@1-SNAPSHOT?type=jar"/>
       <dependency ref="pkg:maven/network.ike.knowledge/ike-knowledge-provider@7-SNAPSHOT?type=jar"/>
-      <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=claude&amp;type=zip"/>
-      <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=config&amp;type=zip"/>
-      <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=scaffold&amp;type=zip"/>
+      <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip"/>
+      <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip"/>
+      <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip"/>
       <dependency ref="pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"/>
       <dependency ref="pkg:maven/network.ike/ike-base-parent@16?classifier=site-theme&amp;type=zip"/>
     </dependency>
@@ -2487,9 +2487,9 @@ Arrays, Maps or Strings. The iteration protocol was inspired by the Smalltalk co
       <dependency ref="pkg:maven/org.eclipse.collections/eclipse-collections-api@13.0.0?type=jar"/>
       <dependency ref="pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"/>
     </dependency>
-    <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=claude&amp;type=zip"/>
-    <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=config&amp;type=zip"/>
-    <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@268?classifier=scaffold&amp;type=zip"/>
+    <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=claude&amp;type=zip"/>
+    <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=config&amp;type=zip"/>
+    <dependency ref="pkg:maven/network.ike.tooling/ike-build-standards@287?classifier=scaffold&amp;type=zip"/>
     <dependency ref="pkg:maven/network.ike/ike-base-parent@16?classifier=site-theme&amp;type=zip"/>
   </dependencies>
 </bom>
